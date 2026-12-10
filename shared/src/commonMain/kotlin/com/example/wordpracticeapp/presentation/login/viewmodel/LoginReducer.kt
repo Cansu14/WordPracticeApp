@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.login.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.auth.AuthError
+import com.example.wordpracticeapp.domain.auth.PasswordPolicy
 
 class LoginReducer : Reducer<LoginIntent, LoginState, LoginEffect> {
     override fun reduce(
@@ -74,7 +75,7 @@ class LoginReducer : Reducer<LoginIntent, LoginState, LoginEffect> {
         }
         val passwordError = when {
             state.password.isBlank() -> LoginPasswordValidationError.Blank
-            state.password.length < MIN_PASSWORD_LENGTH -> LoginPasswordValidationError.TooShort
+            state.password.length < PasswordPolicy.MIN_LENGTH -> LoginPasswordValidationError.TooShort
             else -> null
         }
 
@@ -126,7 +127,4 @@ class LoginReducer : Reducer<LoginIntent, LoginState, LoginEffect> {
         return at > 0 && lastIndexOf('.') > at + 1
     }
 
-    private companion object {
-        const val MIN_PASSWORD_LENGTH = 6
-    }
 }

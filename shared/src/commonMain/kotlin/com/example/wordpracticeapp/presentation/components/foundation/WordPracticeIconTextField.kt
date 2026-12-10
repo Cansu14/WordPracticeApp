@@ -42,6 +42,7 @@ fun WordPracticeIconTextField(
     enabled: Boolean = true,
     isError: Boolean = false,
     errorMessage: String? = null,
+    helperText: String? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     passwordHidden: Boolean = false,
@@ -129,13 +130,26 @@ fun WordPracticeIconTextField(
                 trailingContent?.invoke()
             }
         }
-        if (isError && errorMessage != null) {
-            Text(
-                text = errorMessage,
-                modifier = Modifier.padding(top = WordPracticeDimens.labelFieldGap),
-                style = WordPracticeTypography.fieldLabel,
-                color = colors.favorite,
-            )
+        when {
+            isError && errorMessage != null -> {
+                Text(
+                    text = errorMessage,
+                    modifier = Modifier.padding(top = WordPracticeDimens.labelFieldGap),
+                    style = WordPracticeTypography.fieldLabel,
+                    color = colors.favorite,
+                )
+            }
+
+            helperText != null -> {
+                Text(
+                    text = helperText,
+                    modifier = Modifier.padding(
+                        top = WordPracticeDimens.registerFieldHintTop,
+                        start = WordPracticeDimens.registerFieldHintStart,
+                    ),
+                    style = WordPracticeTypography.fieldHint,
+                )
+            }
         }
     }
 }

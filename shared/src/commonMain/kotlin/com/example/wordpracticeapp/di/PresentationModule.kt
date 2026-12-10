@@ -4,6 +4,8 @@ import com.example.wordpracticeapp.presentation.home.viewmodel.HomeReducer
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginReducer
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginViewModel
+import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterReducer
+import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterViewModel
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootReducer
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootViewModel
 import org.koin.core.module.dsl.viewModel
@@ -27,6 +29,14 @@ val presentationModule = module {
         LoginViewModel(
             getUiLanguage = get(),
             signIn = get(),
+            reducer = get(),
+        )
+    }
+    factory { RegisterReducer() }
+    viewModel {
+        RegisterViewModel(
+            getUiLanguage = get(),
+            signUp = get(),
             reducer = get(),
         )
     }

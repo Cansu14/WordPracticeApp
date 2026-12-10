@@ -127,6 +127,18 @@ object WordPracticeTypography {
             lineHeight = 22.sp,
         ).uiTrimmed()
 
+    val fieldHint: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
     val fieldInput: TextStyle
         @Composable get() = TextStyle(
             fontFamily = WordPracticeFontFamily.nunito,

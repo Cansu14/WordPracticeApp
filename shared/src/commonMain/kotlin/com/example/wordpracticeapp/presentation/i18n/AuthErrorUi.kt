@@ -17,10 +17,35 @@ fun AuthError.toLoginDisplay(strings: UiStrings): AuthErrorDisplay = when (this)
         formError = strings.loginErrorNetwork,
     )
 
-    is AuthError.Unknown,
-    is AuthError.EmailTaken,
-    is AuthError.WeakPassword,
-    -> AuthErrorDisplay(
+    is AuthError.Unknown -> AuthErrorDisplay(
         formError = strings.loginErrorUnknown,
+    )
+
+    is AuthError.EmailTaken -> AuthErrorDisplay(
+        formError = strings.loginErrorUnknown,
+    )
+
+    is AuthError.WeakPassword -> AuthErrorDisplay(
+        formError = strings.loginErrorUnknown,
+    )
+}
+
+fun AuthError.toRegisterDisplay(strings: UiStrings): AuthErrorDisplay = when (this) {
+    is AuthError.EmailTaken -> AuthErrorDisplay(
+        formError = strings.registerEmailTakenError,
+    )
+
+    is AuthError.WeakPassword -> AuthErrorDisplay(
+        passwordError = strings.registerWeakPasswordError,
+    )
+
+    is AuthError.Network -> AuthErrorDisplay(
+        formError = strings.registerErrorNetwork,
+    )
+
+    is AuthError.InvalidCredentials,
+    is AuthError.Unknown,
+    -> AuthErrorDisplay(
+        formError = strings.registerErrorUnknown,
     )
 }

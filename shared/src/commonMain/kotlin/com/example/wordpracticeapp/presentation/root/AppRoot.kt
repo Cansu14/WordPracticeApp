@@ -16,7 +16,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.wordpracticeapp.presentation.home.HomeScreen
 import com.example.wordpracticeapp.presentation.login.LoginScreen
-import com.example.wordpracticeapp.presentation.login.RegisterPlaceholder
+import com.example.wordpracticeapp.presentation.register.RegisterScreen
 import com.example.wordpracticeapp.presentation.i18n.LocalUiLanguage
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
@@ -102,7 +102,18 @@ internal fun AppRootContent(
             )
         }
         composable(AppRoute.Register) {
-            RegisterPlaceholder()
+            RegisterScreen(
+                onNavigateToHome = {
+                    navController.navigate(AppRoute.Home) {
+                        popUpTo(AppRoute.Login) { inclusive = true }
+                    }
+                },
+                onNavigateToLogin = {
+                    navController.navigate(AppRoute.Login) {
+                        popUpTo(AppRoute.Register) { inclusive = true }
+                    }
+                },
+            )
         }
         composable(AppRoute.Home) {
             HomeScreen()

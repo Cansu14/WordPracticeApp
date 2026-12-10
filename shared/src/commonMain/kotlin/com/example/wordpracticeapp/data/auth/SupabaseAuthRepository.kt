@@ -2,15 +2,39 @@ package com.example.wordpracticeapp.data.auth
 
 import com.example.wordpracticeapp.domain.auth.AuthRepository
 import com.example.wordpracticeapp.domain.auth.AuthUser
+import com.example.wordpracticeapp.domain.auth.SignUpResult
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 class SupabaseAuthRepository(
     private val client: SupabaseClient,
 ) : AuthRepository {
     override suspend fun hasActiveSession(): Boolean =
         client.auth.currentSessionOrNull() != null
+
+    override suspend fun signUp(
+        email: String,
+        password: String,
+        uiLanguageCode: String,
+    ): SignUpResult {
+        try {
+            client.auth.signUpWith(Email) {
+                this.email = email
+                this.password = password
+                data = buildJsonObject {
+                    put("ui_language", uiLanguageCode)
+                }
+            }
+            client.auth.awaitInitialization()
+            return currentUser()?.let { SignUpResult.LoggedIn(it) }
+                ?: SignUpResult.EmailConfirmationRequired
+        } catch (throwable: Throwable) {
+            throw throwable.toAuthError()
+        }
+    }
 
     override suspend fun signIn(email: String, password: String): AuthUser {
         try {

@@ -43,6 +43,9 @@ object WordPracticeDimens {
     val loginTitleSubtitleGap = 4.dp
     val loginFormTop = 32.dp
     val loginSubmitTop = 8.dp
+    val registerSubmitTop = 12.dp
+    val registerFieldHintTop = 6.dp
+    val registerFieldHintStart = 18.dp
     val loginFooterPromptLinkGap = 6.dp
     val loginEyeIconEndInset = 6.dp
     val loginIconSize = 22.dp
