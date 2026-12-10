@@ -1,0 +1,30 @@
+---
+description: Locked mobile stack — Kotlin, CMP, MVI reducers, clean architecture
+alwaysApply: true
+---
+
+# Stack lock
+
+This is the Word Practice app. Do not change the stack on a feature card.
+
+## Required
+
+- **Kotlin** only for shared and Android app code.
+- **Compose Multiplatform** for iOS and Android. One shared UI in `shared`.
+- **MVI with reducers**: one intent in, one immutable state out. **All** screens use `Reducer` + `BaseViewModel`; **all** domain operations use `BaseUseCase` via `*UseCaseImpl`. Reducers are the only place that updates state. No hand-rolled Stores. No exceptions.
+- **Clean architecture** layers: `presentation` / `domain` / `data`.
+- **Koin** for dependency injection: `initWordPracticeKoin()` at bootstrap; modules `dataModule`, `domainModule`, `presentationModule`, `platformModule()`.
+- **UI copy:** all user-facing strings live in `presentation/i18n/UiStrings.kt` (via `uiStrings()` / `LocalUiStrings`). No hardcoded product copy in Composables, reducers, ViewModels, or state defaults.
+- **UI color:** use token palette from `presentation/theme/` (`WordPracticeColors` light/dark sets; read with `WordPracticeTheme.colors.<token>`). Token names and values: `docs/design.md` §7. No inline hex or raw `Color(0x…)` in product UI outside token files.
+
+## Forbidden
+
+- Two-UI native rewrite (SwiftUI screens + Android XML/Views as the product UI).
+- Talking to a remote API from a Composable.
+- Inventing a second module layout or flat `domain/` / `data/` roots.
+- Hardcoded user-facing strings outside `presentation/i18n/`.
+- Hardcoded colors outside theme tokens in screen code.
+
+## Native expect/actual
+
+Use `expect`/`actual` for platform engines: secure local storage (`SecureStringStore`), and future speech/TTS or notification hooks when those cards start.

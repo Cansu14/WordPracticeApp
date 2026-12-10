@@ -1,0 +1,147 @@
+---
+description: MVI and clean-architecture boundaries for screens and data
+globs:
+  - "**/presentation/**"
+  - "**/domain/**"
+  - "**/data/**"
+  - "**/common/base/**"
+  - "**/*ViewModel*"
+  - "**/*Reducer*"
+  - "**/*UseCase*"
+alwaysApply: false
+---
+
+# Architecture
+
+One intent in. One immutable state out. **Reducers** are the only place that compute the next state. **ViewModels** route intents through reducers and run async work via domain use cases. **No exceptions.**
+
+## Layers
+
+| Layer | May depend on | Owns |
+| --- | --- | --- |
+| `presentation` | `domain` | Composables, ViewModels, intents, state, effects, reducers |
+| `domain` | nothing from `data` or UI | Models, repository interfaces, `*UseCaseImpl` |
+| `data` | `domain` interfaces | DTOs, mappers, repository impls, local/remote infra |
+
+Feature code lives under `com.example.wordpracticeapp` in `shared`.
+
+### Package layout (required)
+
+```
+domain/
+  appearance/    models, AppearanceRepository, *UseCaseImpl
+  language/      UiLanguage, DefaultUiLanguage
+  <feature>/     models, *Repository, *UseCaseImpl
+
+data/
+  appearance/    LocalAppearanceRepository
+  local/         SecureStringStore, platform stores
+  <feature>/     repository impls, dto/, mapper/
+  remote/        HTTP client factory (when added)
+  bootstrap/     platform init (androidMain / iosMain)
+
+presentation/
+  root/
+    AppRoot.kt
+    AppRoute.kt
+    viewmodel/
+      AppRootIntent.kt
+      AppRootState.kt
+      AppRootEffect.kt
+      AppRootReducer.kt
+      AppRootViewModel.kt
+  <feature>/
+    <Feature>Screen.kt
+    viewmodel/
+      <Feature>Intent.kt
+      <Feature>State.kt
+      <Feature>Effect.kt
+      <Feature>Reducer.kt
+      <Feature>ViewModel.kt
+
+common/base/     Reducer, BaseViewModel, BaseUseCase
+di/              Koin modules (dataModule, domainModule, presentationModule)
+```
+
+Do not invent a second module layout or flat `domain/` / `data/` roots.
+
+## Base classes (mandatory — no exceptions)
+
+All MVI and domain operation code uses these bases in `com.example.wordpracticeapp.common.base`:
+
+| Base | Who extends / implements | Rule |
+| --- | --- | --- |
+| `Reducer<Intent, State, Effect>` | Every screen reducer | Implements `reduce(state, intent): Pair<State, Effect?>` |
+| `Reducer.Intent` | Every `{Feature}Intent` | Sealed class or interface hierarchy |
+| `Reducer.State` | Every `{Feature}State` | Immutable data class (`@Immutable`) |
+| `Reducer.Effect` | Every `{Feature}Effect` | Sealed class for one-shot UI / side-effect signals |
+| `BaseViewModel<Intent, State, Effect>` | Every screen ViewModel | Holds `StateFlow<State>`, `SharedFlow<Effect>`, `sendIntent()` |
+| `BaseUseCase<P, R>` | Every domain `*UseCaseImpl` | `execute(params): Flow<R>`; call via `invoke(params)` |
+
+**Forbidden:** hand-rolled stores, standalone reducer functions, ViewModels not extending `BaseViewModel`, use cases not extending `BaseUseCase`, bypassing `sendIntent()` to mutate state.
+
+## MVI contract (strict flow)
+
+Reference implementations: `presentation/home/viewmodel/` (`Home*`) and `presentation/root/viewmodel/` (`AppRoot*`).
+
+### Per-screen types (all five required)
+
+| Type | Name | Extends |
+| --- | --- | --- |
+| Intent | `{Feature}Intent` | `Reducer.Intent` |
+| State | `{Feature}State` | `Reducer.State` |
+| Effect | `{Feature}Effect` | `Reducer.Effect` |
+| Reducer | `{Feature}Reducer` | `Reducer<Intent, State, Effect>` |
+| ViewModel | `{Feature}ViewModel` | `BaseViewModel<Intent, State, Effect>` |
+
+### Intent → reducer → state + effect
+
+1. UI calls **`viewModel.sendIntent(intent)`**.
+2. **`sendIntent`** runs **`reducer.reduce(currentState, intent)`** and applies the returned state.
+3. Reducer is **pure**: no I/O, no use cases, no coroutines.
+4. Non-null **Effect** values are emitted on **`effect`** (`SharedFlow`).
+5. Async work uses **result intents** fed back through **`sendIntent()`**. When overriding `sendIntent`, call **`super.sendIntent(event)` first**.
+
+### UI wiring
+
+- ViewModel: **`koinViewModel()`** from `presentationModule`.
+- State: **`collectAsStateWithLifecycle()`** on `viewModel.state`.
+- Intents: **`viewModel.sendIntent(...)`**.
+- Effects: collect `viewModel.effect` for navigation / one-shot UI.
+
+## State shape — no boolean soup (mandatory)
+
+Model mutually exclusive lifecycle phases as **one sealed `{Feature}Status` field**, not independent booleans. Reference: `presentation/home/viewmodel/HomeStatus.kt`. Dispatch on `status` with an **exhaustive `when`** from `{Feature}Screen`.
+
+## UI strings (mandatory)
+
+- Product copy in `presentation/i18n/UiStrings.kt`, keyed by `UiLanguage` (currently `en` / `tr`).
+- Composables: **`LocalUiStrings.current`** (provided from `AppRoot`).
+- Do not store formatted strings in state; derive copy at render time.
+
+## Screen composition (mandatory)
+
+- One stateless composable per `status` case (e.g. `HomeLoading`, `HomeContent`).
+- Case composables take only the primitives they need — not the whole `{Feature}State`.
+- `@Preview` each case composable inside `WordPracticeTheme { }`.
+
+## UI color tokens (mandatory)
+
+- Read **`WordPracticeTheme.colors.<token>`** in screen code. Token definition: `WordPracticeColors.kt`. Names: `docs/design.md` §7.
+- **Forbidden in `presentation/**` (except token files):** hex literals, `Color(0xFF…)`, theme branching in screens.
+- **Appearance:** `AppearanceMode` in domain; saved in `LocalAppearanceRepository`; applied by `WordPracticeTheme(appearance = …)` in `AppRoot`; change via `LocalAppearanceSelection`.
+
+## Domain use cases
+
+- Class name: **`{Operation}UseCaseImpl`** extending **`BaseUseCase`**.
+- Register in **`di/DomainModule.kt`** as `factory { … }`.
+- ViewModels inject `*UseCaseImpl` from Koin — not repositories directly.
+
+## Data and DI
+
+- Repository impls under **`data/<feature>/`** implement **`domain`** interfaces.
+- Koin bootstrap: **`initializeWordPractice(...)`** on Android, **`initializeWordPractice()`** on iOS; calls **`initWordPracticeKoin()`**.
+
+## When adding a screen
+
+Follow `.cursor/skills/add-mvi-screen/SKILL.md`.
