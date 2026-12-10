@@ -16,6 +16,36 @@ import androidx.compose.ui.unit.dp
 private const val TAB_STROKE = 1.8f
 
 @Composable
+fun WordPracticeSearchIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = searchIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun WordPracticeFabAddIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = fabAddIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier.size(28.dp),
+    )
+}
+
+@Composable
+fun WordPracticeCategorySettingsIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = categorySettingsIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier.size(20.dp),
+    )
+}
+
+@Composable
 fun WordPracticePlusIcon(tint: Color, modifier: Modifier = Modifier) {
     Icon(
         imageVector = plusIcon,
@@ -99,6 +129,55 @@ private fun ImageVector.Builder.strokeTabPath(
     ) {
         block()
     }
+}
+
+private val searchIcon: ImageVector by lazy {
+    ImageVector.Builder(name = "Search", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
+        strokeTabPath {
+            moveTo(15.25f, 10.75f)
+            arcTo(4.75f, 4.75f, 0f, false, true, 6.25f, 10.75f)
+            arcTo(4.75f, 4.75f, 0f, false, true, 15.25f, 10.75f)
+            moveTo(14.5f, 14.5f)
+            lineTo(17.75f, 17.75f)
+        }
+    }.build()
+}
+
+private val fabAddIcon: ImageVector by lazy {
+    ImageVector.Builder(name = "FabAdd", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
+        path(
+            fill = SolidColor(Color.Transparent),
+            fillAlpha = 0f,
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2.6f,
+            strokeLineCap = StrokeCap.Round,
+            pathFillType = PathFillType.NonZero,
+        ) {
+            moveTo(12f, 5f)
+            verticalLineTo(19f)
+            moveTo(5f, 12f)
+            horizontalLineTo(19f)
+        }
+    }.build()
+}
+
+private val categorySettingsIcon: ImageVector by lazy {
+    ImageVector.Builder(name = "CategorySettings", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
+        strokeTabPath {
+            moveTo(4f, 7f)
+            horizontalLineTo(14f)
+            moveTo(18f, 7f)
+            horizontalLineTo(20f)
+            moveTo(4f, 17f)
+            horizontalLineTo(6f)
+            moveTo(10f, 17f)
+            horizontalLineTo(20f)
+            moveTo(16f, 7f)
+            arcTo(2f, 2f, 0f, true, true, 16.01f, 7f)
+            moveTo(8f, 17f)
+            arcTo(2f, 2f, 0f, true, true, 8.01f, 17f)
+        }
+    }.build()
 }
 
 private val plusIcon: ImageVector by lazy {

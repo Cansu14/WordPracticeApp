@@ -106,7 +106,7 @@ object WordPracticeShadows {
     @Composable
     fun Modifier.wordCard(): Modifier {
         val colors = WordPracticeTheme.colors
-        val shape = RoundedCornerShape(WordPracticeRadii.xl)
+        val shape = RoundedCornerShape(WordPracticeRadii.wordCard)
         return if (colors.isDark) {
             shadow(
                 elevation = 6.dp,

@@ -18,6 +18,7 @@ object WordPracticeRadii {
     val md = 14.dp
     val lg = 24.dp
     val xl = 28.dp
+    val wordCard = 32.dp
     val pill = 26.dp
     val tabBar = 32.dp
     val chip = 18.dp
@@ -65,4 +66,10 @@ object WordPracticeDimens {
     /** Set category bottom sheet — fixed height (chips area scrolls inside). */
     val setCategorySheetHeight = 360.dp
     val setCategoryChipsFadeHeight = 28.dp
+    val wordsHeaderTop = 56.dp
+    val wordsListBottomPadding = 104.dp
+    val wordsFabBottomInset = 120.dp
+    val wordsSearchIconSize = 24.dp
+    val wordsCountBadgeHeight = 28.dp
+    val wordsCategorySettingsButtonSize = 36.dp
 }

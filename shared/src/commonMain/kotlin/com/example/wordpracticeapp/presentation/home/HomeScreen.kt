@@ -20,11 +20,11 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = koinViewModel(),
     onNavigateToPractice: () -> Unit = {},
     onNavigateToWords: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
 ) {
-    val viewModel: HomeViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) {
         viewModel.sendIntent(HomeIntent.Opened)
@@ -36,7 +36,6 @@ fun HomeScreen(
                 HomeEffect.NavigateToPractice -> onNavigateToPractice()
                 HomeEffect.NavigateToWords -> onNavigateToWords()
                 HomeEffect.NavigateToProfile -> onNavigateToProfile()
-                is HomeEffect.NavigateToMainTab -> Unit
             }
         }
     }
@@ -60,14 +59,8 @@ fun HomeScreen(
                         SetCategorySheet(
                             launch = launch,
                             onDismiss = { viewModel.sendIntent(HomeIntent.SetCategoryDismissed) },
-                            onSaved = { wordId, categoryId, categoryName ->
-                                viewModel.sendIntent(
-                                    HomeIntent.SetCategorySaved(
-                                        wordId = wordId,
-                                        categoryId = categoryId,
-                                        categoryName = categoryName,
-                                    ),
-                                )
+                            onSaved = { _, _, _ ->
+                                viewModel.sendIntent(HomeIntent.SetCategoryDismissed)
                             },
                         )
                     }

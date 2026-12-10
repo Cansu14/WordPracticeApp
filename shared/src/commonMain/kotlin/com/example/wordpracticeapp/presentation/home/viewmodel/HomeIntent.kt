@@ -10,6 +10,8 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 sealed class HomeIntent : Reducer.Intent {
     data object Opened : HomeIntent()
 
+    data object ScreenResumed : HomeIntent()
+
     data object RetryClicked : HomeIntent()
 
     data class LoadSucceeded(val summary: HomeSummary) : HomeIntent()
@@ -22,8 +24,6 @@ sealed class HomeIntent : Reducer.Intent {
 
     data class DeleteWordClicked(val wordId: String) : HomeIntent()
 
-    data class DeleteWordSucceeded(val wordId: String) : HomeIntent()
-
     data class DeleteWordFailed(val wordId: String) : HomeIntent()
 
     data class BottomTabSelected(val tab: WordPracticeMainTab) : HomeIntent()
@@ -33,10 +33,4 @@ sealed class HomeIntent : Reducer.Intent {
     data class WordCardClicked(val wordId: String) : HomeIntent()
 
     data object SetCategoryDismissed : HomeIntent()
-
-    data class SetCategorySaved(
-        val wordId: String,
-        val categoryId: String?,
-        val categoryName: String?,
-    ) : HomeIntent()
 }

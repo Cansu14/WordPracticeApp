@@ -323,6 +323,21 @@ object WordPracticeTypography {
             ).uiTrimmed()
         }
 
+    val wordsScreenTitle: TextStyle
+        @Composable get() = loginTitle
+
+    val wordsCountBadge: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 13.sp,
+                lineHeight = 16.sp,
+                color = colors.onPrimaryContainer,
+            ).uiTrimmed()
+        }
+
     val wordCardCategory: TextStyle
         @Composable get() {
             val colors = WordPracticeTheme.colors

@@ -14,11 +14,12 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         HomeIntent.RetryClicked,
         -> state.copy(status = HomeStatus.Loading) to null
 
+        HomeIntent.ScreenResumed -> state to null
+
         is HomeIntent.LoadSucceeded -> {
-            val previousReady = state.status as? HomeStatus.Ready
             val content = intent.summary.toReadyContent().copy(
                 wotdToggleInFlight = false,
-                deletingWordIds = previousReady?.content?.deletingWordIds ?: emptySet(),
+                deletingWordIds = emptySet(),
                 setCategoryLaunch = null,
             )
             state.copy(status = HomeStatus.Ready(content)) to null
@@ -38,17 +39,6 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
 
         is HomeIntent.DeleteWordClicked -> updateReady(state) { content ->
             content.copy(deletingWordIds = content.deletingWordIds + intent.wordId)
-        } to null
-
-        is HomeIntent.DeleteWordSucceeded -> updateReady(state) { content ->
-            val removed = content.recentWords.find { it.id == intent.wordId }
-            val removedTodayWotd = removed?.sourcePoolWordId != null &&
-                removed.sourcePoolWordId == content.wordOfTheDayPoolWordId
-            content.copy(
-                deletingWordIds = content.deletingWordIds - intent.wordId,
-                recentWords = content.recentWords.filterNot { it.id == intent.wordId },
-                wotdInMyWords = if (removedTodayWotd) false else content.wotdInMyWords,
-            )
         } to null
 
         is HomeIntent.DeleteWordFailed -> updateReady(state) { content ->
@@ -76,21 +66,6 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
             content.copy(setCategoryLaunch = null)
         } to null
 
-        is HomeIntent.SetCategorySaved -> updateReady(state) { content ->
-            content.copy(
-                setCategoryLaunch = null,
-                recentWords = content.recentWords.map { word ->
-                    if (word.id != intent.wordId) {
-                        word
-                    } else {
-                        word.copy(
-                            categoryId = intent.categoryId,
-                            categoryName = intent.categoryName,
-                        )
-                    }
-                },
-            )
-        } to null
     }
 
     private fun updateReady(

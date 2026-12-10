@@ -6,6 +6,7 @@ import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseI
 import com.example.wordpracticeapp.domain.setcategory.UpdateWordCategoryParams
 import com.example.wordpracticeapp.domain.setcategory.UpdateWordCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.toSetCategoryLoadError
+import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -13,6 +14,7 @@ class SetCategoryViewModel(
     launch: SetCategoryLaunch,
     private val listCategories: ListUserCategoriesUseCaseImpl,
     private val updateWordCategory: UpdateWordCategoryUseCaseImpl,
+    private val notifyUserWordsChanged: NotifyUserWordsChangedUseCaseImpl,
     reducer: SetCategoryReducer,
 ) : BaseViewModel<SetCategoryIntent, SetCategoryState, SetCategoryEffect>(
     initialState = SetCategoryState(
@@ -68,6 +70,7 @@ class SetCategoryViewModel(
                     ),
                 ).first()
             }.onSuccess {
+                notifyUserWordsChanged(Unit).first()
                 sendIntent(SetCategoryIntent.SaveSucceeded)
             }.onFailure { throwable ->
                 sendIntent(SetCategoryIntent.SaveFailed(throwable.toSetCategoryLoadError()))

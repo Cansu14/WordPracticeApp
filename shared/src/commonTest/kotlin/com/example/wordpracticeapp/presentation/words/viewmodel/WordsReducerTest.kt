@@ -1,0 +1,101 @@
+package com.example.wordpracticeapp.presentation.words.viewmodel
+
+import com.example.wordpracticeapp.domain.words.LibraryCategory
+import com.example.wordpracticeapp.domain.words.LibraryWord
+import com.example.wordpracticeapp.domain.words.WordsLibrary
+import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
+import kotlin.test.Test
+import kotlin.test.assertNotNull
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class WordsReducerTest {
+    private val reducer = WordsReducer()
+
+    private val library = WordsLibrary(
+        words = listOf(
+            LibraryWord("w1", "world", "dünya", "c1", "Time"),
+            LibraryWord("w2", "practice", "pratik", "c2", "Work"),
+        ),
+        categories = listOf(
+            LibraryCategory("c1", "Time"),
+            LibraryCategory("c2", "Work"),
+        ),
+    )
+
+    @Test
+    fun loadSucceeded_defaultsToAllFilter() {
+        val (next, _) = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library))
+        val ready = next.status as WordsStatus.Ready
+        assertTrue(ready.content.categoryFilter is WordsCategoryFilter.All)
+        assertEquals(2, ready.content.visibleWords.size)
+    }
+
+    @Test
+    fun searchQuery_filtersByTermOrTranslation() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val (next, _) = reducer.reduce(
+            loaded,
+            WordsIntent.SearchQueryChanged("pratik"),
+        )
+        val ready = next.status as WordsStatus.Ready
+        assertEquals(1, ready.content.visibleWords.size)
+        assertEquals("w2", ready.content.visibleWords.single().id)
+    }
+
+    @Test
+    fun categoryChip_multiSelectWhenAllOff() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val afterCat = reducer.reduce(loaded, WordsIntent.CategoryChipClicked("c1")).first
+        val readyCat = afterCat.status as WordsStatus.Ready
+        assertEquals(WordsCategoryFilter.Categories(setOf("c1")), readyCat.content.categoryFilter)
+        assertEquals(1, readyCat.content.visibleWords.size)
+
+        val afterSecond = reducer.reduce(afterCat, WordsIntent.CategoryChipClicked("c2")).first
+        val multi = afterSecond.status as WordsStatus.Ready
+        assertEquals(WordsCategoryFilter.Categories(setOf("c1", "c2")), multi.content.categoryFilter)
+        assertEquals(2, multi.content.visibleWords.size)
+    }
+
+    @Test
+    fun wordCardClicked_opensSetCategorySheet() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val (next, _) = reducer.reduce(loaded, WordsIntent.WordCardClicked("w1"))
+        val ready = next.status as WordsStatus.Ready
+        val launch = ready.content.setCategoryLaunch
+        assertNotNull(launch)
+        assertEquals("w1", launch.wordId)
+        assertEquals("c1", launch.categoryId)
+    }
+
+    @Test
+    fun loadSucceeded_clearsDeletingWordIds() {
+        val withDeleting = reducer.reduce(
+            WordsState(
+                status = WordsStatus.Ready(
+                    WordsReadyContent(
+                        allWords = emptyList(),
+                        categories = emptyList(),
+                        searchQuery = "",
+                        categoryFilter = WordsCategoryFilter.All,
+                        visibleWords = emptyList(),
+                        deletingWordIds = setOf("w1"),
+                    ),
+                ),
+            ),
+            WordsIntent.LoadSucceeded(library),
+        ).first
+        val ready = withDeleting.status as WordsStatus.Ready
+        assertTrue(ready.content.deletingWordIds.isEmpty())
+    }
+
+    @Test
+    fun categoryChip_allResetsSelection() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val filtered = reducer.reduce(loaded, WordsIntent.CategoryChipClicked("c1")).first
+        val (next, _) = reducer.reduce(filtered, WordsIntent.CategoryChipClicked(WORDS_FILTER_ALL_ID))
+        val ready = next.status as WordsStatus.Ready
+        assertTrue(ready.content.categoryFilter is WordsCategoryFilter.All)
+        assertEquals(2, ready.content.visibleWords.size)
+    }
+}

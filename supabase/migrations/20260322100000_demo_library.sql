@@ -1,4 +1,27 @@
--- More demo categories for Set Category chip scroll testing. Re-run safe.
+-- Demo categories + ensure_demo_user_words (tops up to 10 user_words from pool).
+-- Safe to re-run (create or replace + idempotent inserts).
+
+insert into public.pool_words (term, translation)
+select v.term, v.translation
+from (
+  values
+    ('hello', 'merhaba'),
+    ('world', 'dünya'),
+    ('practice', 'pratik'),
+    ('dictionary', 'sözlük'),
+    ('memory', 'hafıza'),
+    ('fluent', 'akıcı'),
+    ('travel', 'seyahat'),
+    ('coffee', 'kahve'),
+    ('journey', 'yolculuk'),
+    ('focus', 'odak'),
+    ('curious', 'meraklı'),
+    ('polite', 'nazik'),
+    ('forest', 'orman')
+) as v(term, translation)
+where not exists (
+  select 1 from public.pool_words pw where pw.term = v.term
+);
 
 create or replace function public.ensure_demo_user_words()
 returns void
@@ -12,7 +35,11 @@ declare
   v_cat_time uuid;
   v_cat_personality uuid;
   v_cat_communication uuid;
+  v_cat_travel uuid;
+  v_cat_work uuid;
+  v_cat_nature uuid;
   v_pool record;
+  v_demo_target int := 10;
 begin
   if v_uid is null then
     return;
@@ -39,19 +66,21 @@ begin
   select id into v_cat_time from public.user_categories where user_id = v_uid and name = 'Time';
   select id into v_cat_personality from public.user_categories where user_id = v_uid and name = 'Personality';
   select id into v_cat_communication from public.user_categories where user_id = v_uid and name = 'Communication';
+  select id into v_cat_travel from public.user_categories where user_id = v_uid and name = 'Travel';
+  select id into v_cat_work from public.user_categories where user_id = v_uid and name = 'Work';
+  select id into v_cat_nature from public.user_categories where user_id = v_uid and name = 'Nature';
 
-  select count(*)::int into v_word_count
-  from public.user_words
-  where user_id = v_uid;
-
-  if v_word_count < 5 then
-    for v_pool in
+  for v_pool in
       select pw.id, pw.term, pw.translation
       from public.pool_words pw
       order by pw.created_at asc, pw.id asc
-      limit 8
+      limit 20
     loop
-      exit when (select count(*) from public.user_words where user_id = v_uid) >= 5;
+      select count(*)::int into v_word_count
+      from public.user_words
+      where user_id = v_uid;
+
+      exit when v_word_count >= v_demo_target;
 
       if exists (
         select 1
@@ -82,11 +111,19 @@ begin
           when 'memory' then v_cat_time
           when 'practice' then v_cat_personality
           when 'dictionary' then v_cat_communication
+          when 'fluent' then v_cat_personality
+          when 'travel' then v_cat_travel
+          when 'journey' then v_cat_travel
+          when 'coffee' then v_cat_work
+          when 'focus' then v_cat_work
+          when 'curious' then v_cat_personality
+          when 'polite' then v_cat_communication
+          when 'forest' then v_cat_nature
+          when 'hello' then v_cat_communication
           else null
         end
       );
     end loop;
-  end if;
 
   update public.user_words uw
   set category_id = v_cat_time
@@ -98,13 +135,31 @@ begin
   set category_id = v_cat_personality
   where uw.user_id = v_uid
     and uw.category_id is null
-    and uw.term = 'practice';
+    and uw.term in ('practice', 'fluent', 'curious');
 
   update public.user_words uw
   set category_id = v_cat_communication
   where uw.user_id = v_uid
     and uw.category_id is null
-    and uw.term = 'dictionary';
+    and uw.term in ('dictionary', 'polite', 'hello');
+
+  update public.user_words uw
+  set category_id = v_cat_travel
+  where uw.user_id = v_uid
+    and uw.category_id is null
+    and uw.term in ('travel', 'journey');
+
+  update public.user_words uw
+  set category_id = v_cat_work
+  where uw.user_id = v_uid
+    and uw.category_id is null
+    and uw.term in ('coffee', 'focus');
+
+  update public.user_words uw
+  set category_id = v_cat_nature
+  where uw.user_id = v_uid
+    and uw.category_id is null
+    and uw.term = 'forest';
 end;
 $$;
 

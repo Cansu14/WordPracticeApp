@@ -49,7 +49,7 @@ fun WordPracticeWordCard(
     cardClickEnabled: Boolean = true,
 ) {
     val colors = WordPracticeTheme.colors
-    val shape = RoundedCornerShape(WordPracticeRadii.xl)
+    val shape = RoundedCornerShape(WordPracticeRadii.wordCard)
     val cardInteractionSource = remember { MutableInteractionSource() }
     val cardContentMinHeight =
         WordPracticeDimens.homeWordCardMinHeight - WordPracticeSpacing.space4 * 2

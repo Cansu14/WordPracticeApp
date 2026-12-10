@@ -388,7 +388,7 @@ begin
     from public.user_words
     where user_id = v_uid
     order by created_at desc
-    limit 5
+    limit 10
   ) uw
   left join public.user_categories uc on uc.id = uw.category_id;
 
@@ -420,6 +420,13 @@ from (
     ('memory', 'hafıza'),
     ('fluent', 'akıcı'),
     ('travel', 'seyahat'),
-    ('coffee', 'kahve')
+    ('coffee', 'kahve'),
+    ('journey', 'yolculuk'),
+    ('focus', 'odak'),
+    ('curious', 'meraklı'),
+    ('polite', 'nazik'),
+    ('forest', 'orman')
 ) as v(term, translation)
-where not exists (select 1 from public.pool_words limit 1);
+where not exists (
+  select 1 from public.pool_words pw where pw.term = v.term
+);

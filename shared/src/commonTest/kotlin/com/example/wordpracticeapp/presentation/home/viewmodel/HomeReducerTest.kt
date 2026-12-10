@@ -71,24 +71,23 @@ class HomeReducerTest {
     }
 
     @Test
-    fun deleteWordSucceeded_removesCard() {
+    fun loadSucceeded_clearsDeletingWordIds() {
+        val summary = HomeSummary(
+            practiceDate = "2026-03-20",
+            dailyPracticeCount = 0,
+            wordOfTheDay = WordOfTheDay("pool", "hello", "merhaba"),
+            wotdInMyWords = false,
+            recentlyAddedWords = emptyList(),
+        )
         val (next, _) = reducer.reduce(
             HomeState(
                 status = HomeStatus.Ready(
-                    previewReady().copy(
-                        recentWords = listOf(
-                            HomeRecentWord("keep", "a", "b", null),
-                            HomeRecentWord("drop", "c", "d", null),
-                        ),
-                        deletingWordIds = setOf("drop"),
-                    ),
+                    previewReady().copy(deletingWordIds = setOf("drop")),
                 ),
             ),
-            HomeIntent.DeleteWordSucceeded("drop"),
+            HomeIntent.LoadSucceeded(summary),
         )
         val ready = next.status as HomeStatus.Ready
-        assertEquals(1, ready.content.recentWords.size)
-        assertEquals("keep", ready.content.recentWords.single().id)
         assertTrue(ready.content.deletingWordIds.isEmpty())
     }
 
@@ -117,34 +116,6 @@ class HomeReducerTest {
         val launch = ready.content.setCategoryLaunch
         assertEquals("w1", launch?.wordId)
         assertEquals("cat-time", launch?.categoryId)
-    }
-
-    @Test
-    fun deleteWordSucceeded_clearsWotdInMyWords_whenDeletedWordWasTodayWotd() {
-        val (next, _) = reducer.reduce(
-            HomeState(
-                status = HomeStatus.Ready(
-                    previewReady().copy(
-                        wordOfTheDayPoolWordId = "pool-wotd",
-                        wotdInMyWords = true,
-                        recentWords = listOf(
-                            HomeRecentWord(
-                                id = "wotd-copy",
-                                term = "hello",
-                                translation = "merhaba",
-                                categoryName = null,
-                                sourcePoolWordId = "pool-wotd",
-                            ),
-                        ),
-                        deletingWordIds = setOf("wotd-copy"),
-                    ),
-                ),
-            ),
-            HomeIntent.DeleteWordSucceeded("wotd-copy"),
-        )
-        val ready = next.status as HomeStatus.Ready
-        assertEquals(false, ready.content.wotdInMyWords)
-        assertTrue(ready.content.recentWords.isEmpty())
     }
 
     private fun previewReady() = HomeReadyContent(

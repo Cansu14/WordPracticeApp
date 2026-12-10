@@ -1,25 +1,32 @@
 # Supabase migrations
 
-Run via **Supabase Dashboard → SQL Editor** (in order). Files in this folder are the only ones you need in git.
+**Supabase Dashboard → SQL Editor:** her dosyayı **sırayla** aç, tüm içeriği yapıştır, **Run**. Dosya başına bir kez yeter; 2 ve 3 tekrar çalıştırılabilir.
 
-| Order | File | Run when |
-|-------|------|----------|
-| 1 | `20260310120000_initial_word_practice_schema.sql` | **Once** — profiles, auth trigger, legacy `word_decks` / `words`. Skip if `profiles` already exists. |
-| 2 | `20260320140000_home_repair_idempotent.sql` | **Once** (safe to re-run) — pool, WOTD, user words, practice, `get_home_summary`, RLS, pool seed |
-| 3 | `20260322100000_demo_preview_library.sql` | **Once** (safe to re-run) — `ensure_demo_user_words` (sample words for Home preview) |
-| 4 | `20260323100000_demo_more_categories.sql` | **Once** (safe to re-run) — extends demo to **11 categories** (Set Category scroll) |
+| Sıra | Dosya | Ne yapar |
+|------|--------|----------|
+| 1 | `20260310120000_initial_word_practice_schema.sql` | `profiles`, auth trigger, eski `word_decks` / `words` |
+| 2 | `20260320140000_home_repair_idempotent.sql` | pool, WOTD, `user_words`, `user_categories`, practice, RLS, RPC’ler, **13 pool kelime** |
+| 3 | `20260322100000_demo_library.sql` | **13 pool kelime** (eksikleri ekler) + `ensure_demo_user_words` — kütüphane **10’dan azsa** pool’dan tamamlar |
 
-## Removed from repo (do not restore)
+## `profiles already exists` hatası
 
-| File | Why |
-|------|-----|
-| `20260320130000_home_pool_user_words_practice.sql` | Replaced by `20260320140000` (idempotent). |
-| `20260321120000_set_category_and_demo_words.sql` | Merged into `20260322100000`; app uses PostgREST on `user_categories` / `user_words`, not those RPCs. |
+**1. dosyayı atla.** Muhtemelen 2 zaten uygulandı; yine de **2’yi** bir kez çalıştırmak güvenli (idempotent). Sonra mutlaka **3**.
 
-Delete any duplicate snippets in the SQL Editor that were copied from removed files.
+## Eski / silinen migration’lar
 
-## If `profiles already exists`
+Aşağıdakileri SQL Editor’da **tekrar çalıştırma** (repo’dan kaldırıldı, 3. dosyada birleşti):
 
-Skip file 1. You likely already ran 2; run **3** then **4** for demo data, or re-run **4** anytime to add categories and refresh the function.
+- `20260323100000_demo_more_categories.sql`
+- `20260324100000_demo_seed_only_empty_library.sql`
+- `20260325100000_demo_ten_pool_words.sql`
 
-After SQL changes, wait a few seconds so PostgREST reloads (`get_home_summary`, `add_today_wotd_to_my_words`, `ensure_demo_user_words`, …).
+Run sonrası birkaç saniye bekle (PostgREST şema yeniler).
+
+## Uygulamada demo kelimeleri görmek
+
+1. **3. dosyayı** SQL Editor’da tekrar **Run** et (güncel `ensure_demo_user_words` yüklensin).
+2. Uygulamayı **yeniden yükle** (demo flag `v2` — bir kez daha RPC çalışır).
+3. Home veya Words aç; kelime sayısı **10’a kadar** tamamlanır (`user_words` zaten 10+ ise dokunmaz).
+
+Hâlâ az kelime varsa: Dashboard → **Authentication** ile aynı kullanıcıyla giriş yapıp SQL’de  
+`select public.ensure_demo_user_words();` çalıştır (JWT’li oturum gerekir; alternatif: uygulamayı açıp Home’a gir).

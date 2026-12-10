@@ -15,6 +15,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.wordpracticeapp.presentation.home.HomeScreen
+import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
+import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
+import com.example.wordpracticeapp.presentation.words.WordsScreen
+import com.example.wordpracticeapp.presentation.words.viewmodel.WordsIntent
+import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
 import com.example.wordpracticeapp.presentation.login.LoginScreen
 import com.example.wordpracticeapp.presentation.register.RegisterScreen
 import com.example.wordpracticeapp.presentation.i18n.LocalUiLanguage
@@ -116,7 +121,36 @@ internal fun AppRootContent(
             )
         }
         composable(AppRoute.Home) {
-            HomeScreen()
+            val homeViewModel: HomeViewModel = koinViewModel()
+            LaunchedEffect(currentRoute) {
+                if (currentRoute == AppRoute.Home) {
+                    homeViewModel.sendIntent(HomeIntent.ScreenResumed)
+                }
+            }
+            HomeScreen(
+                viewModel = homeViewModel,
+                onNavigateToWords = {
+                    navController.navigate(AppRoute.Words) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(AppRoute.Words) {
+            val wordsViewModel: WordsViewModel = koinViewModel()
+            LaunchedEffect(currentRoute) {
+                if (currentRoute == AppRoute.Words) {
+                    wordsViewModel.sendIntent(WordsIntent.ScreenResumed)
+                }
+            }
+            WordsScreen(
+                viewModel = wordsViewModel,
+                onNavigateToHome = {
+                    navController.navigate(AppRoute.Home) {
+                        launchSingleTop = true
+                    }
+                },
+            )
         }
     }
 }

@@ -9,6 +9,8 @@ import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterViewM
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryReducer
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryViewModel
+import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReducer
+import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootReducer
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootViewModel
 import org.koin.core.module.dsl.viewModel
@@ -28,9 +30,23 @@ val presentationModule = module {
     factory { HomeReducer() }
     viewModel {
         HomeViewModel(
+            ensureDemoPreview = get(),
             getHomeSummary = get(),
             toggleTodayWotd = get(),
             deleteUserWord = get(),
+            observeUserWordsChanges = get(),
+            notifyUserWordsChanged = get(),
+            reducer = get(),
+        )
+    }
+    factory { WordsReducer() }
+    viewModel {
+        WordsViewModel(
+            ensureDemoPreview = get(),
+            getWordsLibrary = get(),
+            deleteUserWord = get(),
+            observeUserWordsChanges = get(),
+            notifyUserWordsChanged = get(),
             reducer = get(),
         )
     }
@@ -40,6 +56,7 @@ val presentationModule = module {
             launch = launch,
             listCategories = get(),
             updateWordCategory = get(),
+            notifyUserWordsChanged = get(),
             reducer = get(),
         )
     }

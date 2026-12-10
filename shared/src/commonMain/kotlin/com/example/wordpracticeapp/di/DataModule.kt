@@ -2,8 +2,12 @@ package com.example.wordpracticeapp.di
 
 import com.example.wordpracticeapp.data.appearance.LocalAppearanceRepository
 import com.example.wordpracticeapp.data.auth.SupabaseAuthRepository
+import com.example.wordpracticeapp.data.demo.DemoPreviewPreferences
 import com.example.wordpracticeapp.data.home.SupabaseHomeRepository
 import com.example.wordpracticeapp.data.setcategory.SupabaseSetCategoryRepository
+import com.example.wordpracticeapp.data.library.UserWordsChangeNotifierImpl
+import com.example.wordpracticeapp.data.words.SupabaseWordsRepository
+import com.example.wordpracticeapp.domain.library.UserWordsChangeNotifier
 import com.example.wordpracticeapp.data.language.LocalUiLanguageRepository
 import com.example.wordpracticeapp.data.local.sessionManagerFor
 import com.example.wordpracticeapp.data.remote.createWordPracticeSupabaseClient
@@ -12,6 +16,7 @@ import com.example.wordpracticeapp.domain.auth.AuthRepository
 import com.example.wordpracticeapp.domain.home.HomeRepository
 import com.example.wordpracticeapp.domain.language.UiLanguageRepository
 import com.example.wordpracticeapp.domain.setcategory.SetCategoryRepository
+import com.example.wordpracticeapp.domain.words.WordsRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.SessionManager
 import org.koin.dsl.module
@@ -22,6 +27,13 @@ val dataModule = module {
     single<AppearanceRepository> { LocalAppearanceRepository(get()) }
     single<UiLanguageRepository> { LocalUiLanguageRepository(get()) }
     single<AuthRepository> { SupabaseAuthRepository(get()) }
-    single<HomeRepository> { SupabaseHomeRepository(get()) }
+    single<HomeRepository> {
+        SupabaseHomeRepository(
+            client = get(),
+            demoPreviewPreferences = DemoPreviewPreferences(get()),
+        )
+    }
     single<SetCategoryRepository> { SupabaseSetCategoryRepository(get()) }
+    single<WordsRepository> { SupabaseWordsRepository(get()) }
+    single<UserWordsChangeNotifier> { UserWordsChangeNotifierImpl() }
 }
