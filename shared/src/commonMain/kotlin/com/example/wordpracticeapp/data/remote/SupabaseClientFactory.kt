@@ -8,6 +8,8 @@ import io.github.jan.supabase.auth.SessionManager
 import io.github.jan.supabase.auth.SettingsCodeVerifierCache
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.serializer.KotlinXSerializer
+import kotlinx.serialization.json.Json
 
 internal fun createWordPracticeSupabaseClient(
     sessionManager: SessionManager,
@@ -20,10 +22,16 @@ internal fun createWordPracticeSupabaseClient(
     require(!anonKey.contains("service_role", ignoreCase = true)) {
         "service_role keys are not allowed in the app"
     }
+    val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        explicitNulls = false
+    }
     return createSupabaseClient(
         supabaseUrl = url,
         supabaseKey = anonKey,
     ) {
+        defaultSerializer = KotlinXSerializer(json)
         install(Auth) {
             this.sessionManager = sessionManager
             this.codeVerifierCache = SettingsCodeVerifierCache(StringSettings(MemoryStringStore()))

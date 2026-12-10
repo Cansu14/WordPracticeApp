@@ -5,6 +5,9 @@ import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignInUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignUpUseCaseImpl
+import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
+import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
+import com.example.wordpracticeapp.domain.home.ToggleTodayWotdUseCaseImpl
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
 import org.koin.dsl.module
@@ -17,4 +20,7 @@ val domainModule = module {
     factory { HasActiveSessionUseCaseImpl(get()) }
     factory { SignInUseCaseImpl(get()) }
     factory { SignUpUseCaseImpl(get(), get()) }
+    factory { GetHomeSummaryUseCaseImpl(get()) }
+    factory { ToggleTodayWotdUseCaseImpl(get()) }
+    factory { DeleteUserWordUseCaseImpl(get()) }
 }

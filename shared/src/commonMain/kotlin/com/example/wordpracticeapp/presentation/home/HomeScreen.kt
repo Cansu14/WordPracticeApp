@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeEffect
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeStatus
@@ -16,6 +17,8 @@ import org.koin.compose.viewmodel.koinViewModel
 fun HomeScreen(
     modifier: Modifier = Modifier,
     onNavigateToPractice: () -> Unit = {},
+    onNavigateToWords: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {},
 ) {
     val viewModel: HomeViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -27,6 +30,9 @@ fun HomeScreen(
         viewModel.effect.collectLatest { effect ->
             when (effect) {
                 HomeEffect.NavigateToPractice -> onNavigateToPractice()
+                HomeEffect.NavigateToWords -> onNavigateToWords()
+                HomeEffect.NavigateToProfile -> onNavigateToProfile()
+                is HomeEffect.NavigateToMainTab -> Unit
             }
         }
     }
@@ -34,9 +40,20 @@ fun HomeScreen(
     when (val status = state.status) {
         HomeStatus.Loading -> HomeLoading(modifier = modifier)
 
-        HomeStatus.Ready -> HomeContent(
+        is HomeStatus.Ready -> HomeContent(
             modifier = modifier,
-            onStartPractice = { viewModel.sendIntent(HomeIntent.StartPracticeClicked) },
+            content = status.content,
+            onWotdActionClick = { viewModel.sendIntent(HomeIntent.WotdActionClicked) },
+            onPracticeSummaryClick = { viewModel.sendIntent(HomeIntent.PracticeSummaryClicked) },
+            onDeleteWordClick = { viewModel.sendIntent(HomeIntent.DeleteWordClicked(it)) },
+            onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
+        )
+
+        is HomeStatus.Error -> HomeError(
+            modifier = modifier,
+            error = status.error,
+            onRetryClick = { viewModel.sendIntent(HomeIntent.RetryClicked) },
+            onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
         )
     }
 }

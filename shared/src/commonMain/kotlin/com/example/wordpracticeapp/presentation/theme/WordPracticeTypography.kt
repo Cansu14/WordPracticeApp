@@ -127,6 +127,19 @@ object WordPracticeTypography {
             lineHeight = 22.sp,
         ).uiTrimmed()
 
+    /** WOTD hero CTA — Nunito 15/22, extra bold (no +/- icon). */
+    val homeWotdCtaLabel: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.onHeroButton,
+            ).uiTrimmed()
+        }
+
     val fieldHint: TextStyle
         @Composable get() {
             val colors = WordPracticeTheme.colors
@@ -198,6 +211,152 @@ object WordPracticeTypography {
                 lineHeight = 22.sp,
                 color = colors.primary,
             ).uiTrimmed(trim = LineHeightStyle.Trim.None)
+        }
+
+    val homeWotdEyebrow: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                letterSpacing = 0.12.em,
+                color = colors.heroText,
+            ).uiTrimmed()
+        }
+
+    val homeWotdTerm: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 38.sp,
+                lineHeight = 44.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.heroText,
+            ).uiTrimmed()
+        }
+
+    val homeWotdTranslation: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp,
+                lineHeight = 24.sp,
+                color = colors.heroText,
+            ).uiTrimmed()
+        }
+
+    val homeSectionTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 24.sp,
+                lineHeight = 30.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val homePracticeTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 22.sp,
+                lineHeight = 28.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val homePracticeRingCount: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 30.sp,
+                lineHeight = 32.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val homePracticeRingCaption: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                lineHeight = 14.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    val wordCardTerm: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 26.sp,
+                lineHeight = 32.sp,
+                color = colors.invText,
+            ).uiTrimmed()
+        }
+
+    val wordCardTranslation: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.invSub,
+            ).uiTrimmed()
+        }
+
+    val wordCardCategory: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                color = colors.invText,
+            ).uiTrimmed()
+        }
+
+    val bottomNavLabelActive: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                lineHeight = 14.sp,
+                color = colors.onPrimary,
+            ).uiTrimmed()
+        }
+
+    val bottomNavLabelInactive: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 11.sp,
+                lineHeight = 14.sp,
+                color = colors.text2,
+            ).uiTrimmed()
         }
 
 }

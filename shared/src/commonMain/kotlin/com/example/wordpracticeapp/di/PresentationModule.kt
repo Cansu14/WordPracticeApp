@@ -23,7 +23,14 @@ val presentationModule = module {
         )
     }
     factory { HomeReducer() }
-    viewModel { HomeViewModel(reducer = get()) }
+    viewModel {
+        HomeViewModel(
+            getHomeSummary = get(),
+            toggleTodayWotd = get(),
+            deleteUserWord = get(),
+            reducer = get(),
+        )
+    }
     factory { LoginReducer() }
     viewModel {
         LoginViewModel(

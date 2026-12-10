@@ -1,7 +1,8 @@
 -- WordPracticeApp — initial schema (run once in Supabase SQL Editor)
+-- Safe to skip if you already see "relation profiles already exists".
 
 -- Profiles (1:1 with auth.users)
-create table public.profiles (
+create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text,
   ui_language text not null default 'en',

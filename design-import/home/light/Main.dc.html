@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lexi Home</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="850905ce-3e3a-4eae-b5b4-097b92098ad0" data-page="Main.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);color:var(--t1);font-family:Nunito,system-ui,sans-serif;position:relative;overflow:hidden;{{themeVars}}">
+
+  <div style="flex:1;min-height:0;padding:40px 20px 16px;display:flex;flex-direction:column;overflow-y:auto">
+
+    <header>
+      <h1 style="margin:0;font-family:Fredoka,system-ui,sans-serif;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.01em;color:var(--t1)">Your learning journey</h1>
+    </header>
+
+    <section aria-label="Word of the day" style="position:relative;overflow:hidden;flex:none;margin-top:20px;background:var(--hero);color:var(--onhero);border-radius:28px;padding:20px;box-shadow:var(--shhero)">
+      <span style="position:absolute;right:-36px;bottom:-44px;width:150px;height:150px;border-radius:75px;background:var(--herochip);opacity:0.55"></span>
+      <span style="position:absolute;right:70px;bottom:-14px;width:44px;height:44px;border-radius:22px;background:var(--herobtn);opacity:0.35"></span>
+      <div style="position:relative;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:11px;line-height:16px;font-weight:700;letter-spacing:0.12em">WORD OF THE DAY</span>
+        </div>
+        <div style="margin-top:6px;font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:44px;font-weight:600;letter-spacing:-0.01em">serendipity</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+          <span style="font-size:16px;line-height:24px;font-weight:600">şans eseri güzel keşif</span>
+        </div>
+        <a href="{{ goAdd }}" style="text-decoration:none;margin-top:16px;height:48px;border:0;border-radius:24px;background:var(--herobtn);color:var(--onherobtn);font-family:Nunito,system-ui,sans-serif;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;box-shadow:0 4px 12px rgba(59,42,74,.25)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Add to my words
+        </a>
+      </div>
+    </section>
+
+    <section aria-label="Today’s practice" style="flex:none;margin-top:20px">
+      <div style="position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;box-sizing:border-box;background:var(--goalbg);border-radius:28px;padding:18px;box-shadow:var(--shsoft)">
+          <span style="position:absolute;right:-30px;top:-34px;width:120px;height:120px;border-radius:60px;background:var(--goaltrack);opacity:0.55"></span>
+          <div style="position:relative;width:92px;height:92px;flex:none"><svg width="92" height="92" viewBox="0 0 92 92" fill="none" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="46" cy="46" r="38" stroke="var(--goaltrack)" stroke-width="10"></circle><circle cx="46" cy="46" r="38" stroke="var(--goalring)" stroke-width="10" stroke-linecap="round" stroke-dasharray="143.3 238.76"></circle></svg><div style="position:absolute;left:0;top:0;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-family:Fredoka,system-ui,sans-serif;font-size:30px;line-height:32px;font-weight:600;color:var(--t1)">6</span><span style="font-size:11px;line-height:14px;font-weight:700;color:var(--t2)">of 10</span></div></div>
+          <div style="position:relative;flex:1;min-width:0">
+            <div style="font-family:Fredoka,system-ui,sans-serif;font-size:22px;line-height:28px;font-weight:600;color:var(--t1)">Today’s Practice</div>
+            <div style="margin-top:2px;font-size:13px;line-height:18px;color:var(--t2)">4 more to reach your goal</div>
+          </div>
+        </div>
+    </section>
+
+    <section aria-label="Recently added words" style="flex:none;margin-top:20px">
+      <div style="display:flex;align-items:center;justify-content:space-between;height:48px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <h2 style="margin:0;font-family:Fredoka,system-ui,sans-serif;font-size:24px;line-height:30px;font-weight:600;color:var(--t1)">Recently added words</h2>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:4px">
+        <sc-for list="{{ favorites }}" as="w" hint-placeholder-count="4">
+        <div data-card="" data-cat="{{ w.cat }}" style="box-sizing:border-box;min-height:112px;background:var(--inv);color:var(--oninv);border-radius:28px;padding:16px 16px 16px 20px;display:flex;justify-content:space-between;align-items:stretch;gap:12px;box-shadow:var(--shcard)">
+          <a href="{{ w.href }}" style="min-width:0;flex:1;display:block;color:inherit;text-decoration:none">
+            <div style="font-family:Fredoka,system-ui,sans-serif;font-size:26px;line-height:32px;font-weight:600">{{ w.en }}</div>
+            <div style="margin-top:2px;font-size:15px;line-height:22px;color:var(--inv2)">{{ w.tr }}</div>
+          </a>
+          <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between">
+            <span style="height:24px;box-sizing:border-box;padding:0 10px;border-radius:12px;background:var(--invbtn);color:var(--oninv);font-size:12px;line-height:24px;font-weight:700">{{ w.cat }}</span>
+            <div style="display:flex;gap:8px;margin:-5px">
+              <button type="button" onclick="var c=this.closest('[data-card]');if(c)c.remove()" aria-label="Delete word" style="width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0"><span style="width:34px;height:34px;border-radius:17px;background:var(--invbtn);box-shadow:var(--shchip);color:var(--oninv);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></span></button>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      </div>
+    </section>
+
+  </div>
+
+  <nav aria-label="Main" style="flex:none;padding:8px 16px 18px;background:var(--bg)">
+    <div style="box-sizing:border-box;height:64px;background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:5px;display:flex;gap:4px;box-shadow:var(--shnav)"><a href="{{ navHome }}" aria-current="page" style="text-decoration:none;flex:1;min-width:0;height:52px;border:0;border-radius:26px;background:var(--pri);color:var(--onpri);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Nunito,system-ui,sans-serif;font-size:11px;line-height:14px;font-weight:700;padding:0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg>Home</a><a href="{{ navWords }}" style="text-decoration:none;flex:1;min-width:0;height:52px;border:0;border-radius:26px;background:transparent;color:var(--t2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Nunito,system-ui,sans-serif;font-size:11px;line-height:14px;font-weight:600;padding:0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h10"></path></svg>Words</a><a href="{{ navPractice }}" style="text-decoration:none;flex:1;min-width:0;height:52px;border:0;border-radius:26px;background:transparent;color:var(--t2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Nunito,system-ui,sans-serif;font-size:11px;line-height:14px;font-weight:600;padding:0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2.5"></rect><path d="M8 4h11a2 2 0 0 1 2 2v11"></path></svg>Practice</a><a href="{{ navProfile }}" style="text-decoration:none;flex:1;min-width:0;height:52px;border:0;border-radius:26px;background:transparent;color:var(--t2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Nunito,system-ui,sans-serif;font-size:11px;line-height:14px;font-weight:600;padding:0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Profile</a></div>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const L = '--bg:#FFF7F2;--surface:#FFFFFF;--surface2:#F8EDF3;--line:#F3DDE6;--track:#F3E6F2;--t1:#3B2A4A;--t2:#6E5A7E;--t3:#85739A;--pri:#6C47D9;--onpri:#FFFFFF;--pric:#EFE7FF;--onpric:#4B2BB0;--acc:#FF8FB1;--accc:#FFE3EC;--onaccc:#8A1F4A;--fav:#E8457C;--hero:#6C47D9;--onhero:#FFFFFF;--hero2:#F1EBFF;--herochip:#7A59E0;--herobtn:#FFE08A;--onherobtn:#3B2A4A;--inv:#3B2A4A;--oninv:#FFF7F2;--inv2:#D9CBEA;--invbtn:#53406A;--invfav:#FF9CBB;--bubA:#FFD6E5;--bubB:#CDEFE0;--bubC:#FFE9A8;--onbub:#3B2A4A;--goalbg:#EFE7FF;--goalring:#6C47D9;--goaltrack:#FFFFFF;--ok:#1F8A5B;--shhero:0 10px 24px rgba(108,71,217,.25);--shnav:0 8px 24px rgba(108,71,217,.18);--shcard:0 6px 16px rgba(59,42,74,.16);--shchip:0 2px 6px rgba(0,0,0,.22);--shsoft:0 4px 14px rgba(108,71,217,.14);--shsearch:0 2px 8px rgba(108,71,217,.10)';
+    const D = '--bg:#1B1426;--surface:#261C35;--surface2:#32264A;--line:#3A2D52;--track:#3A2D52;--t1:#FFF3F7;--t2:#CDBFE0;--t3:#A798BD;--pri:#B9A2FF;--onpri:#1B0F3F;--pric:#3A2B6B;--onpric:#E6DCFF;--acc:#FF9CBB;--accc:#4A2236;--onaccc:#FFC6D8;--fav:#FF8AAE;--hero:#3A2B6B;--onhero:#FFF3F7;--hero2:#D9CCF5;--herochip:#4E3C8A;--herobtn:#FFE08A;--onherobtn:#3B2A4A;--inv:#FFF3F7;--oninv:#3B2A4A;--inv2:#6E5A7E;--invbtn:#F6DDE8;--invfav:#E8457C;--bubA:#FF9CBB;--bubB:#7FD8B0;--bubC:#FFCF5C;--onbub:#3B2A4A;--goalbg:#2E2350;--goalring:#B9A2FF;--goaltrack:#4A3B75;--ok:#4CC38A;--shhero:0 0 0 1px #4E3C8A;--shnav:0 8px 24px rgba(0,0,0,.45);--shcard:0 6px 16px rgba(0,0,0,.40);--shchip:0 2px 6px rgba(59,42,74,.22);--shsoft:0 4px 14px rgba(0,0,0,.30);--shsearch:0 2px 8px rgba(0,0,0,.25)';
+    const EX = {"Eloquent": "She gave an eloquent speech.", "Ephemeral": "Fame is ephemeral, but kindness lasts.", "Meticulous": "He is meticulous about every detail.", "Resilient": "Children are often more resilient than we think.", "Serendipity": "Finding the café was pure serendipity."};
+    const edit = dark ? 'AddWord-Edit-Dark.dc.html' : 'AddWord-Edit.dc.html';
+    const mk = ([en, tr, cat, saved, ex]) => ({ en, tr, cat, saved, ex: ex || '', href: edit, fill: saved ? 'var(--invfav)' : 'none', label: saved ? 'Remove from favorites' : 'Add to favorites' });
+    const fav = [
+      ['Ephemeral', 'geçici', 'Time', true, EX['Ephemeral']],
+      ['Resilient', 'dirençli', 'Personality', true, EX['Resilient']],
+      ['Meticulous', 'titiz', 'Personality', true],
+      ['Eloquent', 'belagatli', 'Communication', true, EX['Eloquent']]
+    ].map(mk);
+    return {
+      navHome: dark ? 'Home-Dark.dc.html' : 'Main.dc.html', navWords: dark ? 'Words-Dark.dc.html' : 'Words.dc.html', navPractice: dark ? 'Practice-Dark.dc.html' : 'Practice.dc.html', navProfile: dark ? 'Profile-Dark.dc.html' : 'Profile.dc.html', goAdd: dark ? 'AddWord-Dark.dc.html' : 'AddWord.dc.html', goLogin: dark ? 'Login-Dark.dc.html' : 'Login.dc.html', goSheet: dark ? 'AddWord-Sheet-Dark.dc.html' : 'AddWord-Sheet.dc.html', goWords: dark ? 'Words-Dark.dc.html' : 'Words.dc.html', goHome: dark ? 'Home-Dark.dc.html' : 'Main.dc.html', themeVars: dark ? D : L,
+      favorites: fav
+    };
+  }
+}
+</script>
+</body>
+</html>

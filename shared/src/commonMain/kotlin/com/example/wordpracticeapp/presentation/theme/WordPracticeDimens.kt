@@ -48,6 +48,17 @@ object WordPracticeDimens {
     val registerFieldHintStart = 18.dp
     val loginFooterPromptLinkGap = 6.dp
     val loginEyeIconEndInset = 6.dp
+    val homeHeaderTop = 40.dp
+    val homeSectionGap = 20.dp
+    val homeWotdHeroPadding = 20.dp
+    val homePracticeRingSize = 92.dp
+    val homePracticeRingStroke = 14.dp
+    val homePracticeCardPadding = 18.dp
+    val homeWordCardMinHeight = 112.dp
+    val homeBottomNavOuterPaddingTop = 8.dp
+    val homeBottomNavOuterPaddingBottom = 18.dp
+    val homeBottomNavInnerHeight = 52.dp
+    val bottomNavItemIconLabelGap = 2.dp
     val loginIconSize = 22.dp
     val loginIconGap = 10.dp
     val loginFieldTrailingPaddingEnd = 6.dp
