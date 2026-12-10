@@ -1,8 +1,11 @@
 package com.example.wordpracticeapp.presentation.home
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
@@ -10,6 +13,7 @@ import com.example.wordpracticeapp.presentation.home.viewmodel.HomeEffect
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeStatus
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
+import com.example.wordpracticeapp.presentation.setcategory.SetCategorySheet
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -37,23 +41,45 @@ fun HomeScreen(
         }
     }
 
-    when (val status = state.status) {
-        HomeStatus.Loading -> HomeLoading(modifier = modifier)
+    Box(modifier = modifier) {
+        when (val status = state.status) {
+            HomeStatus.Loading -> HomeLoading(modifier = Modifier.fillMaxSize())
 
-        is HomeStatus.Ready -> HomeContent(
-            modifier = modifier,
-            content = status.content,
-            onWotdActionClick = { viewModel.sendIntent(HomeIntent.WotdActionClicked) },
-            onPracticeSummaryClick = { viewModel.sendIntent(HomeIntent.PracticeSummaryClicked) },
-            onDeleteWordClick = { viewModel.sendIntent(HomeIntent.DeleteWordClicked(it)) },
-            onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
-        )
+            is HomeStatus.Ready -> {
+                HomeContent(
+                    modifier = Modifier.fillMaxSize(),
+                    content = status.content,
+                    onWotdActionClick = { viewModel.sendIntent(HomeIntent.WotdActionClicked) },
+                    onPracticeSummaryClick = { viewModel.sendIntent(HomeIntent.PracticeSummaryClicked) },
+                    onWordCardClick = { viewModel.sendIntent(HomeIntent.WordCardClicked(it)) },
+                    onDeleteWordClick = { viewModel.sendIntent(HomeIntent.DeleteWordClicked(it)) },
+                    onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
+                )
+                status.content.setCategoryLaunch?.let { launch ->
+                    key(launch.wordId) {
+                        SetCategorySheet(
+                            launch = launch,
+                            onDismiss = { viewModel.sendIntent(HomeIntent.SetCategoryDismissed) },
+                            onSaved = { wordId, categoryId, categoryName ->
+                                viewModel.sendIntent(
+                                    HomeIntent.SetCategorySaved(
+                                        wordId = wordId,
+                                        categoryId = categoryId,
+                                        categoryName = categoryName,
+                                    ),
+                                )
+                            },
+                        )
+                    }
+                }
+            }
 
-        is HomeStatus.Error -> HomeError(
-            modifier = modifier,
-            error = status.error,
-            onRetryClick = { viewModel.sendIntent(HomeIntent.RetryClicked) },
-            onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
-        )
+            is HomeStatus.Error -> HomeError(
+                modifier = Modifier.fillMaxSize(),
+                error = status.error,
+                onRetryClick = { viewModel.sendIntent(HomeIntent.RetryClicked) },
+                onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
+            )
+        }
     }
 }

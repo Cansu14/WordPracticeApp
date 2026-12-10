@@ -62,4 +62,7 @@ object WordPracticeDimens {
     val loginIconSize = 22.dp
     val loginIconGap = 10.dp
     val loginFieldTrailingPaddingEnd = 6.dp
+    /** Set category bottom sheet — fixed height (chips area scrolls inside). */
+    val setCategorySheetHeight = 360.dp
+    val setCategoryChipsFadeHeight = 28.dp
 }

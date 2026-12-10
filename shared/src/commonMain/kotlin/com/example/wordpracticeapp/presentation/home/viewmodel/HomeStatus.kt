@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.home.HomeLoadError
+import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
 @Immutable
 sealed interface HomeStatus {
@@ -22,6 +23,7 @@ data class HomeReadyContent(
     val recentWords: List<HomeRecentWord>,
     val wotdToggleInFlight: Boolean = false,
     val deletingWordIds: Set<String> = emptySet(),
+    val setCategoryLaunch: SetCategoryLaunch? = null,
 )
 
 @Immutable
@@ -30,5 +32,6 @@ data class HomeRecentWord(
     val term: String,
     val translation: String,
     val categoryName: String?,
+    val categoryId: String? = null,
     val sourcePoolWordId: String? = null,
 )

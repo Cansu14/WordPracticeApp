@@ -29,4 +29,14 @@ sealed class HomeIntent : Reducer.Intent {
     data class BottomTabSelected(val tab: WordPracticeMainTab) : HomeIntent()
 
     data object PracticeSummaryClicked : HomeIntent()
+
+    data class WordCardClicked(val wordId: String) : HomeIntent()
+
+    data object SetCategoryDismissed : HomeIntent()
+
+    data class SetCategorySaved(
+        val wordId: String,
+        val categoryId: String?,
+        val categoryName: String?,
+    ) : HomeIntent()
 }

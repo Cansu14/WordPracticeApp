@@ -9,6 +9,8 @@ import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdUseCaseImpl
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
+import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseImpl
+import com.example.wordpracticeapp.domain.setcategory.UpdateWordCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
 import org.koin.dsl.module
 
@@ -23,4 +25,6 @@ val domainModule = module {
     factory { GetHomeSummaryUseCaseImpl(get()) }
     factory { ToggleTodayWotdUseCaseImpl(get()) }
     factory { DeleteUserWordUseCaseImpl(get()) }
+    factory { ListUserCategoriesUseCaseImpl(get()) }
+    factory { UpdateWordCategoryUseCaseImpl(get()) }
 }

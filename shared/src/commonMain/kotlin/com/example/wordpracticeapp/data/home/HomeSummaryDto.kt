@@ -46,6 +46,7 @@ internal fun HomeSummaryDto.toDomain() = com.example.wordpracticeapp.domain.home
             id = word.id,
             term = word.term,
             translation = word.translation,
+            categoryId = word.categoryId,
             categoryName = word.categoryName,
             sourcePoolWordId = word.sourcePoolWordId,
         )

@@ -28,7 +28,7 @@ class HomeReducerTest {
             wordOfTheDay = WordOfTheDay("pool", "hello", "merhaba"),
             wotdInMyWords = false,
             recentlyAddedWords = listOf(
-                UserWordCard("w1", "a", "b", null),
+                UserWordCard("w1", "a", "b", categoryName = null),
             ),
         )
         val (next, effect) = reducer.reduce(
@@ -90,6 +90,33 @@ class HomeReducerTest {
         assertEquals(1, ready.content.recentWords.size)
         assertEquals("keep", ready.content.recentWords.single().id)
         assertTrue(ready.content.deletingWordIds.isEmpty())
+    }
+
+    @Test
+    fun wordCardClicked_opensSetCategorySheet() {
+        val (next, _) = reducer.reduce(
+            HomeState(
+                status = HomeStatus.Ready(
+                    previewReady().copy(
+                        recentWords = listOf(
+                            HomeRecentWord(
+                                id = "w1",
+                                term = "hello",
+                                translation = "merhaba",
+                                categoryName = "Time",
+                                categoryId = "cat-time",
+                                sourcePoolWordId = null,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+            HomeIntent.WordCardClicked("w1"),
+        )
+        val ready = next.status as HomeStatus.Ready
+        val launch = ready.content.setCategoryLaunch
+        assertEquals("w1", launch?.wordId)
+        assertEquals("cat-time", launch?.categoryId)
     }
 
     @Test

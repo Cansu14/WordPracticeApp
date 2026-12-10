@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.di
 import com.example.wordpracticeapp.data.appearance.LocalAppearanceRepository
 import com.example.wordpracticeapp.data.auth.SupabaseAuthRepository
 import com.example.wordpracticeapp.data.home.SupabaseHomeRepository
+import com.example.wordpracticeapp.data.setcategory.SupabaseSetCategoryRepository
 import com.example.wordpracticeapp.data.language.LocalUiLanguageRepository
 import com.example.wordpracticeapp.data.local.sessionManagerFor
 import com.example.wordpracticeapp.data.remote.createWordPracticeSupabaseClient
@@ -10,6 +11,7 @@ import com.example.wordpracticeapp.domain.appearance.AppearanceRepository
 import com.example.wordpracticeapp.domain.auth.AuthRepository
 import com.example.wordpracticeapp.domain.home.HomeRepository
 import com.example.wordpracticeapp.domain.language.UiLanguageRepository
+import com.example.wordpracticeapp.domain.setcategory.SetCategoryRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.SessionManager
 import org.koin.dsl.module
@@ -21,4 +23,5 @@ val dataModule = module {
     single<UiLanguageRepository> { LocalUiLanguageRepository(get()) }
     single<AuthRepository> { SupabaseAuthRepository(get()) }
     single<HomeRepository> { SupabaseHomeRepository(get()) }
+    single<SetCategoryRepository> { SupabaseSetCategoryRepository(get()) }
 }

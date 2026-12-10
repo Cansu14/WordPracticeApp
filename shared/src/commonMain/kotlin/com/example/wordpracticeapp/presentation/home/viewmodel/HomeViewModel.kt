@@ -2,12 +2,11 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
-import com.example.wordpracticeapp.data.home.isLikelyNetworkError
 import com.example.wordpracticeapp.domain.home.DeleteUserWordParams
 import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
-import com.example.wordpracticeapp.domain.home.HomeLoadError
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdParams
+import com.example.wordpracticeapp.domain.home.toHomeLoadError
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdUseCaseImpl
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -91,6 +90,4 @@ class HomeViewModel(
         }
     }
 
-    private fun Throwable.toHomeLoadError(): HomeLoadError =
-        if (isLikelyNetworkError()) HomeLoadError.Network else HomeLoadError.Unknown(this)
 }

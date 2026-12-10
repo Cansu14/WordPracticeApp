@@ -1,21 +1,25 @@
 # Supabase migrations
 
-Run via **Supabase Dashboard → SQL Editor**. Keep **only these two files** in the repo; do not re-run old saved queries that duplicate them.
+Run via **Supabase Dashboard → SQL Editor** (in order). Files in this folder are the only ones you need in git.
 
 | Order | File | Run when |
 |-------|------|----------|
-| 1 | `20260310120000_initial_word_practice_schema.sql` | **Once** — profiles, auth trigger, legacy `word_decks` / `words`. Skip if `profiles` already exists (or only run the trigger/policies you still need). |
-| 2 | `20260320140000_home_repair_idempotent.sql` | **Once** (safe to re-run) — pool, WOTD, user words, RPCs, RLS, seed |
+| 1 | `20260310120000_initial_word_practice_schema.sql` | **Once** — profiles, auth trigger, legacy `word_decks` / `words`. Skip if `profiles` already exists. |
+| 2 | `20260320140000_home_repair_idempotent.sql` | **Once** (safe to re-run) — pool, WOTD, user words, practice, `get_home_summary`, RLS, pool seed |
+| 3 | `20260322100000_demo_preview_library.sql` | **Once** (safe to re-run) — `ensure_demo_user_words` (sample words for Home preview) |
+| 4 | `20260323100000_demo_more_categories.sql` | **Once** (safe to re-run) — extends demo to **11 categories** (Set Category scroll) |
 
-## Removed (do not use)
+## Removed from repo (do not restore)
 
-`20260320130000_home_pool_user_words_practice.sql` was deleted from the repo. It is fully replaced by `20260320140000_home_repair_idempotent.sql` (idempotent). Delete any saved SQL Editor snippet that was copied from the old file.
+| File | Why |
+|------|-----|
+| `20260320130000_home_pool_user_words_practice.sql` | Replaced by `20260320140000` (idempotent). |
+| `20260321120000_set_category_and_demo_words.sql` | Merged into `20260322100000`; app uses PostgREST on `user_categories` / `user_words`, not those RPCs. |
 
-## Your Supabase project
+Delete any duplicate snippets in the SQL Editor that were copied from removed files.
 
-If you already ran the old home migration partially (`pool_words already exists`):
+## If `profiles already exists`
 
-- **Do not** run `20260310120000` again unless profiles never existed.
-- **Only** run `20260320140000_home_repair_idempotent.sql` once now.
+Skip file 1. You likely already ran 2; run **3** then **4** for demo data, or re-run **4** anytime to add categories and refresh the function.
 
-After SQL changes, wait a few seconds so PostgREST reloads RPCs (`get_home_summary`, `add_today_wotd_to_my_words`, …).
+After SQL changes, wait a few seconds so PostgREST reloads (`get_home_summary`, `add_today_wotd_to_my_words`, `ensure_demo_user_words`, …).

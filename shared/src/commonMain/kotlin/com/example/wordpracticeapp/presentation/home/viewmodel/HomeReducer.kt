@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
+import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
 class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
     override fun reduce(
@@ -18,6 +19,7 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
             val content = intent.summary.toReadyContent().copy(
                 wotdToggleInFlight = false,
                 deletingWordIds = previousReady?.content?.deletingWordIds ?: emptySet(),
+                setCategoryLaunch = null,
             )
             state.copy(status = HomeStatus.Ready(content)) to null
         }
@@ -56,6 +58,39 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         is HomeIntent.BottomTabSelected -> state to intent.tab.toEffect()
 
         HomeIntent.PracticeSummaryClicked -> state to HomeEffect.NavigateToPractice
+
+        is HomeIntent.WordCardClicked -> updateReady(state) { content ->
+            val word = content.recentWords.find { it.id == intent.wordId } ?: return@updateReady content
+            content.copy(
+                setCategoryLaunch = SetCategoryLaunch(
+                    wordId = word.id,
+                    term = word.term,
+                    translation = word.translation,
+                    categoryId = word.categoryId,
+                    categoryName = word.categoryName,
+                ),
+            )
+        } to null
+
+        HomeIntent.SetCategoryDismissed -> updateReady(state) { content ->
+            content.copy(setCategoryLaunch = null)
+        } to null
+
+        is HomeIntent.SetCategorySaved -> updateReady(state) { content ->
+            content.copy(
+                setCategoryLaunch = null,
+                recentWords = content.recentWords.map { word ->
+                    if (word.id != intent.wordId) {
+                        word
+                    } else {
+                        word.copy(
+                            categoryId = intent.categoryId,
+                            categoryName = intent.categoryName,
+                        )
+                    }
+                },
+            )
+        } to null
     }
 
     private fun updateReady(
@@ -78,6 +113,7 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
                 term = word.term,
                 translation = word.translation,
                 categoryName = word.categoryName,
+                categoryId = word.categoryId,
                 sourcePoolWordId = word.sourcePoolWordId,
             )
         },

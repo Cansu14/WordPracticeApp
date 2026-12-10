@@ -55,6 +55,7 @@ fun HomeContent(
     content: HomeReadyContent,
     onWotdActionClick: () -> Unit,
     onPracticeSummaryClick: () -> Unit,
+    onWordCardClick: (String) -> Unit,
     onDeleteWordClick: (String) -> Unit,
     onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
@@ -108,13 +109,18 @@ fun HomeContent(
                 Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3)) {
                     content.recentWords.forEach { word ->
                         val deleting = content.deletingWordIds.contains(word.id)
+                        val cardEnabled = !deleting &&
+                            !content.wotdToggleInFlight &&
+                            content.setCategoryLaunch == null
                         WordPracticeWordCard(
                             term = word.term,
                             translation = word.translation,
                             categoryName = word.categoryName,
                             deleteContentDescription = strings.homeDeleteWordLabel,
-                            deleteEnabled = !deleting && !content.wotdToggleInFlight,
+                            deleteEnabled = cardEnabled,
                             deleteInFlight = deleting,
+                            cardClickEnabled = cardEnabled,
+                            onCardClick = { onWordCardClick(word.id) },
                             onDeleteClick = { onDeleteWordClick(word.id) },
                         )
                     }
@@ -364,6 +370,7 @@ private fun HomeContentWotdAddedPreviewLight() {
                 content = previewHomeReadyContent().copy(wotdInMyWords = true),
                 onWotdActionClick = {},
                 onPracticeSummaryClick = {},
+                onWordCardClick = {},
                 onDeleteWordClick = {},
                 onBottomTabSelected = {},
             )
@@ -377,6 +384,7 @@ private fun HomeContentPreviewBody() {
         content = previewHomeReadyContent(),
         onWotdActionClick = {},
         onPracticeSummaryClick = {},
+        onWordCardClick = {},
         onDeleteWordClick = {},
         onBottomTabSelected = {},
     )

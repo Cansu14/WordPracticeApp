@@ -359,4 +359,53 @@ object WordPracticeTypography {
             ).uiTrimmed()
         }
 
+    val setCategorySheetTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 24.sp,
+                lineHeight = 30.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val setCategoryErrorBody: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    val categoryChipSelected: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ).uiTrimmed()
+
+    val categoryChipDefault: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ).uiTrimmed()
+
+    /** Set category sheet — Cancel (Nunito 15/22, bold, `--t2`). */
+    val setCategoryCancelLabel: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+        ).uiTrimmed()
+
 }
