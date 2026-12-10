@@ -1,0 +1,24 @@
+---
+description: WordPractice Supabase REST — publishable/anon key, user JWT, no service role
+alwaysApply: true
+---
+
+# Supabase
+
+Backend is Supabase project ref **`vulxnijytooqcprlxoju`**, base URL `https://vulxnijytooqcprlxoju.supabase.co`, over **REST** (Auth + PostgREST). Use `supabase-kt` from the `data` layer only.
+
+## Auth model
+
+- **Publishable / anon** key in `local.properties` → generated `SupabaseLocalConfig` (not git).
+- After login, requests use the **user JWT**.
+- Email + password only.
+- Session in **SecureStringStore** via `SessionManager` / `SettingsSessionManager`.
+- RLS: design tables for `authenticated` users; do not bypass RLS from the client.
+
+## Forbidden
+
+- **service_role** in the app, BuildKonfig, or git.
+- PostgREST or Auth from Composables / ViewModels (use repositories + use cases).
+- Inventing schema in the app; SQL migrations live in Supabase / `supabase/migrations/` when added.
+
+See `.cursor/skills/call-supabase/SKILL.md` when adding API calls.

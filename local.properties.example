@@ -1,0 +1,10 @@
+# Copy to local.properties and fill in values. Never commit local.properties.
+#
+# Android SDK (Android Studio usually creates this automatically):
+# sdk.dir=/Users/YOU/Library/Android/sdk
+#
+# Supabase — Dashboard → Project Settings → API
+# Project URL (without /rest/v1): https://YOUR_REF.supabase.co
+supabase.url=https://vulxnijytooqcprlxoju.supabase.co
+# anon JWT (eyJ...) or publishable key (sb_publishable_...)
+supabase.anonKey=YOUR_PUBLISHABLE_OR_ANON_KEY

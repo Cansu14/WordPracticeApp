@@ -14,9 +14,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.wordpracticeapp.deviceLanguageCode
-import com.example.wordpracticeapp.domain.language.DefaultUiLanguage
 import com.example.wordpracticeapp.presentation.home.HomeScreen
+import com.example.wordpracticeapp.presentation.login.LoginScreen
+import com.example.wordpracticeapp.presentation.login.RegisterPlaceholder
 import com.example.wordpracticeapp.presentation.i18n.LocalUiLanguage
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
@@ -31,11 +31,12 @@ fun AppRoot(
     onDarkThemeChanged: (isDark: Boolean) -> Unit = {},
 ) {
     val viewModel: AppRootViewModel = koinViewModel()
-    val uiLanguage = remember {
-        DefaultUiLanguage.forDeviceLocale(deviceLanguageCode())
+    val rootState by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        viewModel.sendIntent(AppRootIntent.Started)
     }
 
-    val rootState by viewModel.state.collectAsStateWithLifecycle()
     val appearanceSelection = remember(rootState.appearance) {
         AppearanceSelection(
             mode = rootState.appearance,
@@ -46,14 +47,22 @@ fun AppRoot(
     WordPracticeTheme(appearance = rootState.appearance) {
         val isDark = WordPracticeTheme.colors.isDark
         LaunchedEffect(isDark) { onDarkThemeChanged(isDark) }
-        CompositionLocalProvider(
-            LocalUiLanguage provides uiLanguage,
-            LocalUiStrings provides uiStrings(uiLanguage),
-            LocalAppearanceSelection provides appearanceSelection,
-        ) {
-            AppRootContent(
-                viewModel = viewModel,
-                modifier = modifier,
+        if (rootState.isReady) {
+            CompositionLocalProvider(
+                LocalUiLanguage provides rootState.uiLanguage,
+                LocalUiStrings provides uiStrings(rootState.uiLanguage),
+                LocalAppearanceSelection provides appearanceSelection,
+            ) {
+                AppRootContent(
+                    viewModel = viewModel,
+                    modifier = modifier,
+                )
+            }
+        } else {
+            Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(WordPracticeTheme.colors.bg),
             )
         }
     }
@@ -66,19 +75,6 @@ internal fun AppRootContent(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(viewModel) {
-        viewModel.sendIntent(AppRootIntent.Started)
-    }
-
-    if (!state.isReady) {
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(WordPracticeTheme.colors.page),
-        )
-        return
-    }
-
     val navController = rememberNavController()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     LaunchedEffect(currentRoute) {
@@ -90,6 +86,24 @@ internal fun AppRootContent(
         startDestination = state.startDestination!!,
         modifier = modifier,
     ) {
+        composable(AppRoute.Login) {
+            LoginScreen(
+                onNavigateToHome = {
+                    navController.navigate(AppRoute.Home) {
+                        popUpTo(AppRoute.Login) { inclusive = true }
+                    }
+                },
+                onNavigateToCreateAccount = {
+                    navController.navigate(AppRoute.Register)
+                },
+                onNavigateToForgotPassword = {
+                    // Forgot-password flow arrives in a later card.
+                },
+            )
+        }
+        composable(AppRoute.Register) {
+            RegisterPlaceholder()
+        }
         composable(AppRoute.Home) {
             HomeScreen()
         }

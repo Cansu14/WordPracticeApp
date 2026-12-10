@@ -13,7 +13,7 @@ fun HomeLoading(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(WordPracticeTheme.colors.page),
+                .background(WordPracticeTheme.colors.bg),
     )
 }
 

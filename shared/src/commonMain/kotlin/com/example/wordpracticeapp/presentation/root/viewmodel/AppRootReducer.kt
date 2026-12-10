@@ -10,12 +10,16 @@ class AppRootReducer : Reducer<AppRootIntent, AppRootState, AppRootEffect> {
     ): Pair<AppRootState, AppRootEffect?> = when (intent) {
         AppRootIntent.Started -> state.copy(isBootstrapping = true) to null
 
-        is AppRootIntent.BootstrapResolved -> state.copy(
-            isBootstrapping = false,
-            startDestination = AppRoute.Home,
-            currentRoute = AppRoute.Home,
-            appearance = intent.appearance,
-        ) to null
+        is AppRootIntent.BootstrapResolved -> {
+            val destination = if (intent.hasActiveSession) AppRoute.Home else AppRoute.Login
+            state.copy(
+                isBootstrapping = false,
+                startDestination = destination,
+                currentRoute = destination,
+                appearance = intent.appearance,
+                uiLanguage = intent.uiLanguage,
+            ) to null
+        }
 
         is AppRootIntent.AppearanceResolved -> state.copy(appearance = intent.mode) to null
 

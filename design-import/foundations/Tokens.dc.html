@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lexi Tokens</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="13b7a686-3bdf-495c-87b0-4e0eae7cc037" data-page="Tokens.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1280px;height:1600px;box-sizing:border-box;padding:64px;background:#F7F3EC;color:#1C1B19;font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;gap:40px">
+
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#55514A">Lexi · Mobile design system · v1.0</div>
+    <h1 style="margin:0;font-family:Fredoka,system-ui,sans-serif;font-size:52px;line-height:58px;font-weight:600;letter-spacing:-0.02em">Foundations &amp; tokens</h1>
+    <p style="margin:0;max-width:720px;font-size:16px;line-height:24px;color:#55514A">A cute dictionary-and-practice look: cream surfaces, one grape-purple family for every card, a butter button and pink hearts as the only accents, one 28 px corner radius, serif headwords for the words you learn and a clean sans for everything you tap. Every color has a light and a dark value.</p>
+  </header>
+
+  <div style="display:flex;gap:56px;align-items:flex-start">
+
+    <section style="width:700px;flex:none">
+      <h2 style="margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600">Color tokens</h2>
+      <div style="display:grid;grid-template-columns:150px 140px 140px 1fr;gap:0 12px;padding:0 0 8px;border-bottom:1px solid #E2DACB;font-size:11px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#55514A">
+        <span>Token</span><span>Light</span><span>Dark</span><span>Used for</span>
+      </div>
+      <sc-for list="{{ colors }}" as="c" hint-placeholder-count="30">
+        <sc-if value="{{ c.isHead }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:18px 0 6px;font-size:12px;line-height:16px;font-weight:700;color:#2447A8">{{ c.name }}</div>
+        </sc-if>
+        <sc-if value="{{ c.isRow }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:150px 140px 140px 1fr;gap:0 12px;align-items:center;padding:6px 0;border-bottom:1px solid #EAE3D6">
+            <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:16px;color:#1C1B19">{{ c.name }}</span>
+            <span style="display:flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px"><span style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,0.14);background:{{ c.light }}"></span>{{ c.lightLabel }}</span>
+            <span style="display:flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px"><span style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,0.14);background:{{ c.dark }}"></span>{{ c.darkLabel }}</span>
+            <span style="font-size:12px;line-height:16px;color:#55514A">{{ c.role }}</span>
+          </div>
+        </sc-if>
+      </sc-for>
+    </section>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:36px">
+
+      <section>
+        <h2 style="margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600">Typography</h2>
+        <p style="margin:0 0 12px;font-size:13px;line-height:18px;color:#55514A">Fredoka (rounded) for words, titles and big numbers. Nunito for UI and labels.</p>
+        <sc-for list="{{ type }}" as="t" hint-placeholder-count="9">
+          <div style="padding:10px 0;border-bottom:1px solid #EAE3D6">
+            <div style="{{ t.css }}">{{ t.sample }}</div>
+            <div style="margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:14px;color:#55514A">{{ t.name }} · {{ t.spec }}</div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section>
+        <h2 style="margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600">Spacing (4 pt base)</h2>
+        <sc-for list="{{ spacing }}" as="s" hint-placeholder-count="8">
+          <div style="display:flex;align-items:center;gap:12px;padding:3px 0">
+            <span style="width:84px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#55514A">{{ s.name }}</span>
+            <span style="height:12px;border-radius:3px;background:#2447A8;width:{{ s.w }}px"></span>
+            <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#55514A">{{ s.px }}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section>
+        <h2 style="margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600">Radius</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <sc-for list="{{ radius }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:72px">
+              <span style="width:56px;height:56px;box-sizing:border-box;background:#E3EAFB;border:2px solid #2447A8;border-radius:{{ r.px }}px"></span>
+              <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:14px;text-align:center;color:#55514A">{{ r.name }}<br>{{ r.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600">Elevation, layout, motion</h2>
+        <sc-for list="{{ misc }}" as="m" hint-placeholder-count="8">
+          <div style="display:flex;gap:12px;padding:7px 0;border-bottom:1px solid #EAE3D6;font-size:12px;line-height:17px">
+            <span style="width:96px;flex:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#1C1B19">{{ m.name }}</span>
+            <span style="color:#55514A">{{ m.value }}</span>
+          </div>
+        </sc-for>
+      </section>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const head = (name) => ({ isHead: true, isRow: false, name });
+    const row = (name, light, dark, role) => ({ isHead: false, isRow: true, name, light, dark, lightLabel: light, darkLabel: dark, role });
+    const colors = [
+      head('Surfaces'),
+      row('bg', '#FFF7F2', '#1B1426', 'Screen background (cream / night plum)'),
+      row('surface', '#FFFFFF', '#261C35', 'Floating tab bar'),
+      row('surface-alt', '#F8EDF3', '#32264A', 'Chips, inputs, pressed fills'),
+      row('border', '#F3DDE6', '#3A2D52', '1 px outlines, dividers'),
+      row('ring-track', '#F3E6F2', '#3A2D52', 'Unfilled ring on neutral surfaces'),
+      head('Text'),
+      row('text-1', '#3B2A4A', '#FFF3F7', 'Titles, values, headwords'),
+      row('text-2', '#6E5A7E', '#CDBFE0', 'Labels, metadata, inactive tabs'),
+      row('text-3', '#85739A', '#A798BD', 'Hints, placeholders'),
+      head('Brand'),
+      row('primary', '#6C47D9', '#B9A2FF', 'Grape: active tab pill, ring, links'),
+      row('on-primary', '#FFFFFF', '#1B0F3F', 'Icon and label on the active tab'),
+      row('primary-container', '#EFE7FF', '#3A2B6B', 'Not used on Home; soft purple fills'),
+      row('on-primary-container', '#4B2BB0', '#E6DCFF', 'Icon on active pill'),
+      row('goal-bg', '#EFE7FF', '#2E2350', 'Today’s Practice card fill (lavender)'),
+      row('goal-ring', '#6C47D9', '#B9A2FF', 'Progress ring fill'),
+      row('goal-track', '#FFFFFF', '#4A3B75', 'Unfilled ring, soft circle'),
+      head('Feedback'),
+      row('favorite', '#E8457C', '#FF8AAE', 'Heart color on neutral surfaces'),
+      row('success', '#1F8A5B', '#4CC38A', 'Correct answer, goal reached'),
+      head('Word of the day card'),
+      row('hero-bg', '#6C47D9', '#3A2B6B', 'Card fill'),
+      row('hero-text', '#FFFFFF', '#FFF3F7', 'Headword, translation'),
+      row('hero-sub', '#F1EBFF', '#D9CCF5', 'Phonetic, definition'),
+      row('hero-chip', '#7A59E0', '#4E3C8A', 'Speaker button, TR tag, soft circles'),
+      row('hero-button', '#FFE08A', '#FFE08A', 'Butter “Add to my words” button'),
+      row('on-hero-button', '#3B2A4A', '#3B2A4A', 'Button label'),
+      head('Inverted word card'),
+      row('inv-bg', '#3B2A4A', '#FFF3F7', 'Plum card in light, blush card in dark'),
+      row('inv-text', '#FFF7F2', '#3B2A4A', 'English headword'),
+      row('inv-sub', '#D9CBEA', '#6E5A7E', 'Turkish translation'),
+      row('inv-button', '#53406A', '#F6DDE8', 'Category chip and heart button fill'),
+      row('inv-favorite', '#FF9CBB', '#E8457C', 'Filled heart')
+    ];
+    const colorsOld = [
+      head('Surfaces'),
+      row('bg', '#F7F3EC', '#0F1218', 'Screen background (paper / night ink)'),
+      row('surface', '#FFFFFF', '#181C25', 'Goal cards, tab bar'),
+      row('surface-alt', '#EFE9DF', '#222835', 'Chips, inputs, pressed fills'),
+      row('border', '#E2DACB', '#2C3342', '1 px outlines, dividers'),
+      row('ring-track', '#E7E0D2', '#2C3342', 'Unfilled part of progress ring'),
+      head('Text'),
+      row('text-1', '#1C1B19', '#F3EFE7', 'Titles, values, headwords'),
+      row('text-2', '#55514A', '#B4B0A6', 'Labels, metadata, inactive tabs'),
+      row('text-3', '#6B665D', '#8D8A82', 'Hints, placeholders'),
+      head('Brand'),
+      row('primary', '#2447A8', '#9DB4FF', 'Links, active tab, progress ring'),
+      row('on-primary', '#FFFFFF', '#0B1633', 'Content on primary fills'),
+      row('primary-container', '#E3EAFB', '#1E2B52', 'Not used on Home; soft purple fills'),
+      row('on-primary-container', '#17306F', '#D6E0FF', 'Icon on active pill'),
+      head('Feedback'),
+      row('favorite', '#D9345F', '#FF6B8E', 'Heart color on neutral surfaces'),
+      row('success', '#1F8A5B', '#4CC38A', 'Correct answer, goal reached'),
+      head('Word of the day card'),
+      row('hero-bg', '#2447A8', '#1E2B52', 'Card fill'),
+      row('hero-text', '#FFFFFF', '#F3EFE7', 'Headword, translation'),
+      row('hero-sub', '#DCE5FF', '#C3CFEF', 'Phonetic, definition'),
+      row('hero-chip', '#3F5FB8', '#2E3F73', 'Speaker button, TR tag'),
+      row('hero-button', '#FFFFFF', '#9DB4FF', 'Add to my words button'),
+      row('on-hero-button', '#17306F', '#0B1633', 'Button label'),
+      head('Inverted word card'),
+      row('inv-bg', '#1C2333', '#F3EFE7', 'Dark card in light, light card in dark'),
+      row('inv-text', '#F7F3EC', '#1C1B19', 'English headword'),
+      row('inv-sub', '#B9C0D4', '#55514A', 'Turkish translation'),
+      row('inv-button', '#2C3550', '#E3DCCD', 'Favorite button fill'),
+      row('inv-favorite', '#FF8FA9', '#D9345F', 'Filled heart on the inverted card')
+    ];
+    const serif = "font-family:Fredoka,system-ui,sans-serif;";
+    const sans = "font-family:Nunito,system-ui,sans-serif;";
+    const type = [
+      { name: 'word-hero', spec: 'Fredoka 600 · 38/44 · -1%', sample: 'serendipity', css: serif + 'font-size:38px;line-height:44px;font-weight:600;letter-spacing:-0.01em' },
+      { name: 'title-screen', spec: 'Fredoka 600 · 30/36 · -1%', sample: 'Your learning journey', css: serif + 'font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.01em' },
+      { name: 'word-card', spec: 'Fredoka 600 · 24/28 · -1%', sample: 'Ephemeral', css: serif + 'font-size:24px;line-height:28px;font-weight:600;letter-spacing:-0.01em' },
+      { name: 'section', spec: 'Nunito 600 · 17/24', sample: 'Favorite words', css: sans + 'font-size:17px;line-height:24px;font-weight:600' },
+      { name: 'button', spec: 'Nunito 600 · 15/20', sample: 'Add to my words', css: sans + 'font-size:15px;line-height:20px;font-weight:600' },
+      { name: 'body', spec: 'Nunito 400 · 15/22', sample: 'Finding something good by chance.', css: sans + 'font-size:15px;line-height:22px;font-weight:400' },
+      { name: 'meta', spec: 'Nunito 400 · 14/20', sample: '/ˌser.ənˈdɪp.ɪ.ti/ · noun', css: sans + 'font-size:14px;line-height:20px;font-weight:400' },
+      { name: 'value', spec: 'Nunito 700 · 17/22', sample: '6 of 10', css: sans + 'font-size:17px;line-height:22px;font-weight:700' },
+      { name: 'overline', spec: 'Nunito 600/700 · 11–12/16 · +8–12% caps', sample: 'WORD OF THE DAY', css: sans + 'font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.1em' },
+      { name: 'tab-label', spec: 'Nunito 500 (active 700) · 11/14', sample: 'Words', css: sans + 'font-size:11px;line-height:14px;font-weight:500' }
+    ];
+    const spacing = [
+      { name: 'space-1', px: '4', w: 4 }, { name: 'space-2', px: '8', w: 8 }, { name: 'space-3', px: '12', w: 12 },
+      { name: 'space-4', px: '16', w: 16 }, { name: 'space-5', px: '20', w: 20 }, { name: 'space-6', px: '24', w: 24 },
+      { name: 'space-8', px: '32', w: 32 }, { name: 'space-10', px: '40', w: 40 }
+    ];
+    const radius = [
+      { name: 'r-sm', label: '6', px: 6 }, { name: 'r-md', label: '14', px: 14 }, { name: 'r-lg', label: '24', px: 24 },
+      { name: 'r-xl', label: '28', px: 28 }, { name: 'r-pill', label: '22–24', px: 28 }, { name: 'r-full', label: '999', px: 28 }
+    ];
+    const misc = [
+      { name: 'elev-0', value: 'No shadow. 1 px border-color. Goal cards, tab bar (top border).' },
+      { name: 'elev-nav', value: 'Light: 0 8 24 rgba(108,71,217,.18). Dark: 0 8 24 rgba(0,0,0,.45).' },
+      { name: 'elev-1', value: 'Light: 0 10 24 rgba(108,71,217,.25) on the word card. Dark: no shadow, 1 px ring #4E3C8A.' },
+      { name: 'frame', value: '390 × 844 phone frame. Side margin 20. Card gap 10–12.' },
+      { name: 'tab-bar', value: 'Floating pill: 16 side margin, 18 bottom, 64 high, radius 32, 1 px border + shadow. Items 52 high, radius 26.' },
+      { name: 'search', value: '52 high · pill radius 26 · fill surface · 1.5 px border (line) · focus: border primary + 3 px ring primary-container.' },
+      { name: 'chip', value: '36 high (44 tap area) · pill radius 18 · 1.5 px border · 8 gap · active: fill primary, text on-primary.' },
+      { name: 'fab', value: '56 circle · fill hero-button · 28 px plus · 20 from the right, 16 above the tab bar · shadow elev-fab.' },
+      { name: 'elev-fab', value: 'Light: 0 8 20 rgba(108,71,217,.28) + 1 px ring rgba(59,42,74,.10). Dark: 0 8 20 rgba(0,0,0,.5).' },
+      { name: 'field', value: 'Form input: 52 high · pill radius 26 (textarea 88 high, radius 24) · fill surface · 1.5 px border · focus: primary border + 3 px primary-container ring. Label above: Nunito 700 · 13/18.' },
+      { name: 'add-category', value: 'Dashed 1.5 px primary border chip · plus icon + label in primary · sits after the last category chip.' },
+      { name: 'sheet', value: 'Bottom sheet: radius 28 top · fill surface · 20 side padding · scrim rgba(27,20,38,.55) · handle 40 × 4.' },
+      { name: 'card-actions', value: 'Delete: 34 circle (44 tap area), bottom-right of the word card.' },
+      { name: 'elev-card', value: 'Word cards: Light 0 6 16 rgba(59,42,74,.16) · Dark 0 6 16 rgba(0,0,0,.40). Practice card: Light 0 4 14 rgba(108,71,217,.14) · Dark 0 4 14 rgba(0,0,0,.30).' },
+      { name: 'elev-chip', value: 'Delete and heart circles: Light 0 2 6 rgba(0,0,0,.22) · Dark 0 2 6 rgba(59,42,74,.22). Search bar: 0 2 8 rgba(108,71,217,.10). Add to my words: 0 4 12 rgba(59,42,74,.25).' },
+      { name: 'touch-min', value: '44 × 44 on every tappable element.' },
+      { name: 'icons', value: '24 px grid, 1.8 px round stroke, filled when active or saved.' },
+      { name: 'press', value: 'Scale .97, 100 ms ease-out. Filled → 140 ms.' },
+      { name: 'heart-toggle', value: '180 ms: scale 1 → 1.2 → 1, fill swaps at midpoint.' },
+      { name: 'ring-fill', value: '600 ms ease-out from 0 on first view of the day.' },
+      { name: 'theme-swap', value: '200 ms cross-fade on bg, surface and text tokens.' }
+    ];
+    return { colors, type, spacing, radius, misc };
+  }
+}
+</script>
+</body>
+</html>

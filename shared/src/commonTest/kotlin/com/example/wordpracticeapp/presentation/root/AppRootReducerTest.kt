@@ -1,6 +1,7 @@
 package com.example.wordpracticeapp.presentation.root
 
 import com.example.wordpracticeapp.domain.appearance.AppearanceMode
+import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootIntent
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootReducer
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootState
@@ -20,15 +21,36 @@ class AppRootReducerTest {
     }
 
     @Test
-    fun bootstrapResolved_opensHome() {
+    fun bootstrapResolved_withoutSession_opensLogin() {
         val (next, effect) = reducer.reduce(
             AppRootState(isBootstrapping = true),
-            AppRootIntent.BootstrapResolved(AppearanceMode.Dark),
+            AppRootIntent.BootstrapResolved(
+                appearance = AppearanceMode.Dark,
+                hasActiveSession = false,
+                uiLanguage = UiLanguage.Turkish,
+            ),
+        )
+        assertFalse(next.isBootstrapping)
+        assertEquals(AppRoute.Login, next.startDestination)
+        assertEquals(AppRoute.Login, next.currentRoute)
+        assertEquals(AppearanceMode.Dark, next.appearance)
+        assertEquals(UiLanguage.Turkish, next.uiLanguage)
+        assertNull(effect)
+    }
+
+    @Test
+    fun bootstrapResolved_withSession_opensHome() {
+        val (next, effect) = reducer.reduce(
+            AppRootState(isBootstrapping = true),
+            AppRootIntent.BootstrapResolved(
+                appearance = AppearanceMode.Light,
+                hasActiveSession = true,
+                uiLanguage = UiLanguage.English,
+            ),
         )
         assertFalse(next.isBootstrapping)
         assertEquals(AppRoute.Home, next.startDestination)
         assertEquals(AppRoute.Home, next.currentRoute)
-        assertEquals(AppearanceMode.Dark, next.appearance)
         assertNull(effect)
     }
 }

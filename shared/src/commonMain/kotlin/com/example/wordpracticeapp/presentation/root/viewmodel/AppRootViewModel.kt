@@ -4,12 +4,17 @@ import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.appearance.GetAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
+import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
+import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
+import com.example.wordpracticeapp.domain.language.UiLanguage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class AppRootViewModel(
     private val getAppearance: GetAppearanceUseCaseImpl,
     private val saveAppearance: SaveAppearanceUseCaseImpl,
+    private val hasActiveSession: HasActiveSessionUseCaseImpl,
+    private val getUiLanguage: GetUiLanguageUseCaseImpl,
     reducer: AppRootReducer,
     initialState: AppRootState = AppRootState(),
 ) : BaseViewModel<AppRootIntent, AppRootState, AppRootEffect>(
@@ -38,7 +43,17 @@ class AppRootViewModel(
         viewModelScope.launch {
             val appearance = runCatching { getAppearance(Unit).first() }
                 .getOrDefault(com.example.wordpracticeapp.domain.appearance.AppearanceMode.Default)
-            sendIntent(AppRootIntent.BootstrapResolved(appearance = appearance))
+            val sessionActive = runCatching { hasActiveSession(Unit).first() }
+                .getOrDefault(false)
+            val uiLanguage = runCatching { getUiLanguage(Unit).first() }
+                .getOrDefault(UiLanguage.English)
+            sendIntent(
+                AppRootIntent.BootstrapResolved(
+                    appearance = appearance,
+                    hasActiveSession = sessionActive,
+                    uiLanguage = uiLanguage,
+                ),
+            )
         }
     }
 }

@@ -116,8 +116,9 @@ Model mutually exclusive lifecycle phases as **one sealed `{Feature}Status` fiel
 ## UI strings (mandatory)
 
 - Product copy in `presentation/i18n/UiStrings.kt`, keyed by `UiLanguage` (currently `en` / `tr`).
-- Composables: **`LocalUiStrings.current`** (provided from `AppRoot`).
-- Do not store formatted strings in state; derive copy at render time.
+- Case composables read copy with **`LocalUiStrings.current`** (provided from `AppRoot`). Do not thread individual `String` labels through `{Feature}Screen` into content composables.
+- Derived copy (errors, counts, labels from enums): extension functions on `UiStrings` in `presentation/i18n/*Ui.kt` — not in screens or ViewModels.
+- State holds **enums / raw values only**, never user-facing formatted strings; map to copy at render time.
 
 ## Screen composition (mandatory)
 

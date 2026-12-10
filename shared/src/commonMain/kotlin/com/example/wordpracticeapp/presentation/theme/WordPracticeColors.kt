@@ -1,74 +1,71 @@
 package com.example.wordpracticeapp.presentation.theme
 
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-@Immutable
-data class WordPracticeColorTokens(
-    val page: Color,
-    val card: Color,
-    val ink: Color,
-    val ink2: Color,
-    val accent: Color,
-    val accentText: Color,
-    val onAccent: Color,
-    val outline: Color,
-    val danger: Color,
-    val isDark: Boolean,
-) {
-    fun toMaterialScheme(): ColorScheme {
-        val base = if (isDark) darkColorScheme() else lightColorScheme()
-        return base.copy(
-            primary = accent,
-            onPrimary = onAccent,
-            secondary = accentText,
-            onSecondary = onAccent,
-            background = page,
-            onBackground = ink,
-            surface = page,
-            onSurface = ink,
-            surfaceVariant = card,
-            onSurfaceVariant = ink2,
-            outline = outline,
-            error = danger,
-        )
-    }
-}
-
 object WordPracticeColors {
-    val accent: Color = Color(0xFF3D6BF5)
-
     val light: WordPracticeColorTokens = WordPracticeColorTokens(
-        page = Color(0xFFF6F7FB),
-        card = Color(0xFFFFFFFF),
-        ink = Color(0xFF12131A),
-        ink2 = Color(0xFF5C6070),
-        accent = accent,
-        accentText = accent,
-        onAccent = Color(0xFFFFFFFF),
-        outline = Color(0xFFE2E5EE),
-        danger = Color(0xFFD23B3B),
+        bg = Color(0xFFFFF7F2),
+        surface = Color(0xFFFFFFFF),
+        surfaceAlt = Color(0xFFF8EDF3),
+        border = Color(0xFFF3DDE6),
+        ringTrack = Color(0xFFF3E6F2),
+        text1 = Color(0xFF3B2A4A),
+        text2 = Color(0xFF6E5A7E),
+        text3 = Color(0xFF85739A),
+        primary = Color(0xFF6C47D9),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFFEFE7FF),
+        onPrimaryContainer = Color(0xFF4B2BB0),
+        goalBg = Color(0xFFEFE7FF),
+        goalRing = Color(0xFF6C47D9),
+        goalTrack = Color(0xFFFFFFFF),
+        favorite = Color(0xFFE8457C),
+        success = Color(0xFF1F8A5B),
+        heroBg = Color(0xFF6C47D9),
+        heroText = Color(0xFFFFFFFF),
+        heroSub = Color(0xFFF1EBFF),
+        heroChip = Color(0xFF7A59E0),
+        heroButton = Color(0xFFFFE08A),
+        onHeroButton = Color(0xFF3B2A4A),
+        invBg = Color(0xFF3B2A4A),
+        invText = Color(0xFFFFF7F2),
+        invSub = Color(0xFFD9CBEA),
+        invButton = Color(0xFF53406A),
+        invFavorite = Color(0xFFFF9CBB),
+        sheetScrim = Color(0x8C1B1426),
         isDark = false,
     )
 
     val dark: WordPracticeColorTokens = WordPracticeColorTokens(
-        page = Color(0xFF0E1016),
-        card = Color(0xFF181B24),
-        ink = Color(0xFFF2F3F7),
-        ink2 = Color(0xFFA8ADBD),
-        accent = accent,
-        accentText = Color(0xFF8FAEFF),
-        onAccent = Color(0xFF0E1016),
-        outline = Color(0xFF2A2F3D),
-        danger = Color(0xFFFF6B6B),
+        bg = Color(0xFF1B1426),
+        surface = Color(0xFF261C35),
+        surfaceAlt = Color(0xFF32264A),
+        border = Color(0xFF3A2D52),
+        ringTrack = Color(0xFF3A2D52),
+        text1 = Color(0xFFFFF3F7),
+        text2 = Color(0xFFCDBFE0),
+        text3 = Color(0xFFA798BD),
+        primary = Color(0xFFB9A2FF),
+        onPrimary = Color(0xFF1B0F3F),
+        primaryContainer = Color(0xFF3A2B6B),
+        onPrimaryContainer = Color(0xFFE6DCFF),
+        goalBg = Color(0xFF2E2350),
+        goalRing = Color(0xFFB9A2FF),
+        goalTrack = Color(0xFF4A3B75),
+        favorite = Color(0xFFFF8AAE),
+        success = Color(0xFF4CC38A),
+        heroBg = Color(0xFF3A2B6B),
+        heroText = Color(0xFFFFF3F7),
+        heroSub = Color(0xFFD9CCF5),
+        heroChip = Color(0xFF4E3C8A),
+        heroButton = Color(0xFFFFE08A),
+        onHeroButton = Color(0xFF3B2A4A),
+        invBg = Color(0xFFFFF3F7),
+        invText = Color(0xFF3B2A4A),
+        invSub = Color(0xFF6E5A7E),
+        invButton = Color(0xFFF6DDE8),
+        invFavorite = Color(0xFFE8457C),
+        sheetScrim = Color(0x8C1B1426),
         isDark = true,
     )
-}
-
-val LocalWordPracticeColors = staticCompositionLocalOf<WordPracticeColorTokens> {
-    error("WordPracticeTheme is missing")
 }

@@ -9,7 +9,6 @@ import com.example.wordpracticeapp.presentation.home.viewmodel.HomeEffect
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeStatus
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
-import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -20,8 +19,6 @@ fun HomeScreen(
 ) {
     val viewModel: HomeViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val strings = LocalUiStrings.current
-
     LaunchedEffect(viewModel) {
         viewModel.sendIntent(HomeIntent.Opened)
     }
@@ -39,9 +36,6 @@ fun HomeScreen(
 
         HomeStatus.Ready -> HomeContent(
             modifier = modifier,
-            title = strings.homeTitle,
-            subtitle = strings.homeSubtitle,
-            startPracticeLabel = strings.homeStartPracticeLabel,
             onStartPractice = { viewModel.sendIntent(HomeIntent.StartPracticeClicked) },
         )
     }

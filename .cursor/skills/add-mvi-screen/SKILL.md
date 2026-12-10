@@ -37,8 +37,10 @@ Put ViewModel types under `presentation/<feature>/viewmodel/`. Follow `.cursor/r
 ## UI strings
 
 - Add new copy to `presentation/i18n/UiStrings.kt` for **every** supported `UiLanguage` (currently `en` / `tr`).
-- Composables: `LocalUiStrings.current`.
-- Do not put user-facing literals in Composables, state defaults, ViewModels, or reducers.
+- **Case composables** read copy via **`LocalUiStrings.current`** — do not pass labels/titles as `String` parameters from `{Feature}Screen`.
+- **Derived copy** (errors, counts): `fun UiStrings.{feature}…()` in `presentation/i18n/{Feature}Ui.kt`; state keeps enums only.
+- `@Preview`: `CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English))` when outside `AppRoot`.
+- No user-facing literals in reducers, ViewModels, or state defaults.
 
 ## UI locks for every screen
 

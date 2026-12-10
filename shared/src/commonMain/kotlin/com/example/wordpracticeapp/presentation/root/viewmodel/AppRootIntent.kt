@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.presentation.root.viewmodel
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.appearance.AppearanceMode
+import com.example.wordpracticeapp.domain.language.UiLanguage
 
 @Immutable
 sealed class AppRootIntent : Reducer.Intent {
@@ -10,6 +11,8 @@ sealed class AppRootIntent : Reducer.Intent {
 
     data class BootstrapResolved(
         val appearance: AppearanceMode,
+        val hasActiveSession: Boolean,
+        val uiLanguage: UiLanguage,
     ) : AppRootIntent()
 
     data class AppearanceResolved(val mode: AppearanceMode) : AppRootIntent()

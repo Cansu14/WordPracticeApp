@@ -15,7 +15,7 @@ This is the Word Practice app. Do not change the stack on a feature card.
 - **Clean architecture** layers: `presentation` / `domain` / `data`.
 - **Koin** for dependency injection: `initWordPracticeKoin()` at bootstrap; modules `dataModule`, `domainModule`, `presentationModule`, `platformModule()`.
 - **UI copy:** all user-facing strings live in `presentation/i18n/UiStrings.kt` (via `uiStrings()` / `LocalUiStrings`). No hardcoded product copy in Composables, reducers, ViewModels, or state defaults.
-- **UI color:** use token palette from `presentation/theme/` (`WordPracticeColors` light/dark sets; read with `WordPracticeTheme.colors.<token>`). Token names and values: `docs/design.md` §7. No inline hex or raw `Color(0x…)` in product UI outside token files.
+- **UI color & components:** Design v1.0 — tokens in `presentation/theme/` (`WordPracticeTheme.colors.<token>`). Foundation UI in `presentation/components/foundation/` (`WordPracticeTextField`, `WordPracticePrimaryButton`, `WordPracticeButterButton`, …). Token table: `docs/design.md`. No inline hex or raw `Color(0x…)` outside `WordPracticeColors.kt`.
 
 ## Forbidden
 

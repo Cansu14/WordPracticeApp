@@ -1,0 +1,51 @@
+package com.example.wordpracticeapp.presentation.theme
+
+import androidx.compose.ui.unit.dp
+
+object WordPracticeSpacing {
+    val space1 = 4.dp
+    val space2 = 8.dp
+    val space3 = 12.dp
+    val space4 = 16.dp
+    val space5 = 20.dp
+    val space6 = 24.dp
+    val space8 = 32.dp
+    val space10 = 40.dp
+}
+
+object WordPracticeRadii {
+    val sm = 6.dp
+    val md = 14.dp
+    val lg = 24.dp
+    val xl = 28.dp
+    val pill = 26.dp
+    val tabBar = 32.dp
+    val chip = 18.dp
+}
+
+object WordPracticeDimens {
+    val screenHorizontal = WordPracticeSpacing.space5
+    val touchMin = 44.dp
+    val fieldHeight = 52.dp
+    val fieldTextAreaHeight = 88.dp
+    val primaryButtonHeight = 52.dp
+    val butterButtonHeight = 56.dp
+    val chipHeight = 36.dp
+    val searchHeight = 52.dp
+    val tabBarHeight = 64.dp
+    val fabSize = 56.dp
+    val fieldBorderWidth = 1.5.dp
+    val focusRingWidth = 3.dp
+    val fieldHorizontalPadding = 18.dp
+    val labelFieldGap = WordPracticeSpacing.space2
+    val loginHeaderTop = 128.dp
+    val loginFooterBottom = 34.dp
+    val loginTitleSubtitleGap = 4.dp
+    val loginFormTop = 32.dp
+    val loginSubmitTop = 8.dp
+    val loginFooterPromptLinkGap = 6.dp
+    val loginEyeIconEndInset = 6.dp
+    val loginIconSize = 22.dp
+    val loginIconGap = 10.dp
+    val loginFieldTrailingPaddingEnd = 6.dp
+}

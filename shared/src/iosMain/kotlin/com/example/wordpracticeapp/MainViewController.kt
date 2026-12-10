@@ -1,10 +1,10 @@
 package com.example.wordpracticeapp
 
 import androidx.compose.ui.window.ComposeUIViewController
-import platform.UIKit.UIViewController
 import com.example.wordpracticeapp.data.bootstrap.initializeWordPractice
-fun MainViewController() = ComposeUIViewController {
+import platform.UIKit.UIViewController
+
 fun MainViewController(): UIViewController {
-    App()
+    initializeWordPractice()
     return ComposeUIViewController { App() }
 }

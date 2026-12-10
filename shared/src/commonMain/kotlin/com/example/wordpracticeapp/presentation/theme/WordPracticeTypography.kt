@@ -1,0 +1,191 @@
+package com.example.wordpracticeapp.presentation.theme
+
+import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+
+private fun TextStyle.uiTrimmed(trim: LineHeightStyle.Trim = LineHeightStyle.Trim.Both): TextStyle = copy(
+    platformStyle = PlatformTextStyle(includeFontPadding = false),
+    lineHeightStyle = LineHeightStyle(
+        alignment = LineHeightStyle.Alignment.Center,
+        trim = trim,
+    ),
+)
+
+object WordPracticeTypography {
+    @Composable
+    fun materialTypography(colors: WordPracticeColorTokens): Typography {
+        val fredoka = WordPracticeFontFamily.fredoka
+        val nunito = WordPracticeFontFamily.nunito
+        val wordHero = TextStyle(
+            fontFamily = fredoka,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 38.sp,
+            lineHeight = 44.sp,
+            letterSpacing = (-0.01).em,
+            color = colors.text1,
+        )
+        val titleScreen = TextStyle(
+            fontFamily = fredoka,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 30.sp,
+            lineHeight = 36.sp,
+            letterSpacing = (-0.01).em,
+            color = colors.text1,
+        ).uiTrimmed()
+        val wordCard = TextStyle(
+            fontFamily = fredoka,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 24.sp,
+            lineHeight = 28.sp,
+            letterSpacing = (-0.01).em,
+            color = colors.text1,
+        )
+        return Typography(
+            displayLarge = wordHero,
+            headlineLarge = titleScreen,
+            headlineMedium = wordCard,
+            titleLarge = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 17.sp,
+                lineHeight = 24.sp,
+                color = colors.text1,
+            ),
+            titleMedium = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.text1,
+            ).uiTrimmed(),
+            bodyLarge = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.text1,
+            ).uiTrimmed(),
+            bodyMedium = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text2,
+            ).uiTrimmed(),
+            labelLarge = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
+                color = colors.text1,
+            ),
+            labelMedium = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                color = colors.text1,
+            ),
+            labelSmall = TextStyle(
+                fontFamily = nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                letterSpacing = 0.1.em,
+                color = colors.text2,
+            ),
+        )
+    }
+
+    val fieldLabel: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+        ).uiTrimmed()
+
+    val buttonPrimary: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+        ).uiTrimmed()
+
+    val buttonButter: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+        ).uiTrimmed()
+
+    val fieldInput: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+        ).uiTrimmed()
+
+    /** Login title — Fredoka, `--t1`. */
+    val loginTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 30.sp,
+                lineHeight = 36.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Login screen — matches `Login.dc.html` (15/22, weight 600, `--t2`). */
+    val loginSubtitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Login footer prompt — 15/22, weight 600. */
+    val loginFooterPrompt: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.text2,
+            ).uiTrimmed(trim = LineHeightStyle.Trim.None)
+        }
+
+    /** Login footer link — 15/22, weight 800. */
+    val loginFooterLink: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.primary,
+            ).uiTrimmed(trim = LineHeightStyle.Trim.None)
+        }
+
+}
