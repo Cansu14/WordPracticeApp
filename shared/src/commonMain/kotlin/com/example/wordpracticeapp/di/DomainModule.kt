@@ -10,6 +10,9 @@ import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdUseCaseImpl
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
+import com.example.wordpracticeapp.domain.editcategories.CreateUserCategoryUseCaseImpl
+import com.example.wordpracticeapp.domain.editcategories.DeleteUserCategoryUseCaseImpl
+import com.example.wordpracticeapp.domain.editcategories.LoadEditCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.UpdateWordCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
@@ -31,6 +34,9 @@ val domainModule = module {
     factory { ToggleTodayWotdUseCaseImpl(get()) }
     factory { DeleteUserWordUseCaseImpl(get()) }
     factory { ListUserCategoriesUseCaseImpl(get()) }
+    factory { LoadEditCategoriesUseCaseImpl(get()) }
+    factory { CreateUserCategoryUseCaseImpl(get()) }
+    factory { DeleteUserCategoryUseCaseImpl(get()) }
     factory { UpdateWordCategoryUseCaseImpl(get()) }
     factory { GetWordsLibraryUseCaseImpl(get()) }
     factory { ObserveUserWordsChangesUseCaseImpl(get()) }

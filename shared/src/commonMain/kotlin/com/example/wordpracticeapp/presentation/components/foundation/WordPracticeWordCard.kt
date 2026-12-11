@@ -123,34 +123,22 @@ fun WordPracticeWordCard(
                 }
                 if (showDelete) {
                     Spacer(modifier = Modifier.weight(1f))
-                    Box(
-                        modifier = Modifier
-                            .size(WordPracticeDimens.touchMin)
-                            .semantics { this.contentDescription = deleteContentDescription }
-                            .clickable(
-                                enabled = deleteEnabled,
-                                role = Role.Button,
-                                onClick = onDeleteClick,
-                            ),
-                        contentAlignment = Alignment.Center,
+                    WordPracticeCircleIconButton(
+                        contentDescription = deleteContentDescription,
+                        onClick = onDeleteClick,
+                        enabled = deleteEnabled,
+                        containerColor = colors.invButton,
+                        circleSize = WordPracticeDimens.wordCardDeleteCircleSize,
+                        containerModifier = Modifier.chipIconButton(),
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .chipIconButton()
-                                .clip(RoundedCornerShape(17.dp))
-                                .background(colors.invButton),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (deleteInFlight) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(18.dp),
-                                    color = colors.invText,
-                                    strokeWidth = 2.dp,
-                                )
-                            } else {
-                                WordPracticeTrashIcon(tint = colors.invText)
-                            }
+                        if (deleteInFlight) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                color = colors.invText,
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            WordPracticeTrashIcon(tint = colors.invText)
                         }
                     }
                 }

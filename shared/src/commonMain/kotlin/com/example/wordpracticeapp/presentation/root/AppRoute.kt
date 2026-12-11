@@ -5,4 +5,5 @@ object AppRoute {
     const val Register = "register"
     const val Home = "home"
     const val Words = "words"
+    const val EditCategories = "edit_categories"
 }

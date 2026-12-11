@@ -3,7 +3,13 @@ package com.example.wordpracticeapp.presentation.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 object WordPracticeShadows {
@@ -32,24 +38,28 @@ object WordPracticeShadows {
     }
 
     @Composable
-    fun Modifier.butterButton(): Modifier {
+    fun Modifier.butterButton(prominent: Boolean = false): Modifier {
         val colors = WordPracticeTheme.colors
         val shape = RoundedCornerShape(WordPracticeRadii.xl)
+        val elevation = if (prominent) 10.dp else 8.dp
         return if (colors.isDark) {
+            val alpha = if (prominent) 0.55f else 0.5f
             shadow(
-                elevation = 8.dp,
+                elevation = elevation,
                 shape = shape,
                 clip = false,
-                ambientColor = colors.text1.copy(alpha = 0.5f),
-                spotColor = colors.text1.copy(alpha = 0.5f),
+                ambientColor = colors.text1.copy(alpha = alpha),
+                spotColor = colors.text1.copy(alpha = alpha),
             )
         } else {
-            shadow(
-                elevation = 8.dp,
+            // Design `--shfab`: purple primary glow under butter CTAs (light).
+            val alpha = if (prominent) 0.30f else 0.28f
+            val lightElevation = if (prominent) 12.dp else 10.dp
+            wordPracticeElevationShadow(
                 shape = shape,
-                clip = false,
-                ambientColor = colors.primary.copy(alpha = 0.28f),
-                spotColor = colors.primary.copy(alpha = 0.28f),
+                elevation = lightElevation,
+                alpha = alpha,
+                color = colors.primary,
             )
         }
     }
@@ -146,6 +156,63 @@ object WordPracticeShadows {
                 ambientColor = colors.primary.copy(alpha = 0.18f),
                 spotColor = colors.primary.copy(alpha = 0.18f),
             )
+        }
+    }
+
+    @Composable
+    fun Modifier.screenBackButton(): Modifier {
+        val colors = WordPracticeTheme.colors
+        val shape = androidx.compose.foundation.shape.CircleShape
+        val alpha = if (colors.isDark) 0.32f else 0.26f
+        val elevation = if (colors.isDark) 4.dp else 8.dp
+        return if (colors.isDark) {
+            shadow(
+                elevation = elevation,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.text1.copy(alpha = alpha),
+                spotColor = colors.text1.copy(alpha = alpha),
+            )
+        } else {
+            wordPracticeElevationShadow(shape = shape, elevation = elevation, alpha = alpha)
+        }
+    }
+
+    @Composable
+    fun Modifier.editCategoriesCard(): Modifier {
+        val colors = WordPracticeTheme.colors
+        val shape = RoundedCornerShape(WordPracticeRadii.editCategoriesCard)
+        val alpha = if (colors.isDark) 0.30f else 0.24f
+        val elevation = if (colors.isDark) 6.dp else 10.dp
+        return if (colors.isDark) {
+            shadow(
+                elevation = elevation,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.text1.copy(alpha = alpha),
+                spotColor = colors.text1.copy(alpha = alpha),
+            )
+        } else {
+            wordPracticeElevationShadow(shape = shape, elevation = elevation, alpha = alpha)
+        }
+    }
+
+    fun Modifier.wordPracticeElevationShadow(
+        shape: Shape,
+        elevation: Dp,
+        alpha: Float,
+        color: Color? = null,
+    ): Modifier = composed {
+        val colors = WordPracticeTheme.colors
+        val density = LocalDensity.current
+        val shadowColor = (color ?: colors.text1).copy(alpha = alpha)
+        val elevationPx = with(density) { elevation.toPx() }
+        graphicsLayer {
+            this.shape = shape
+            clip = false
+            shadowElevation = elevationPx
+            ambientShadowColor = shadowColor
+            spotShadowColor = shadowColor
         }
     }
 

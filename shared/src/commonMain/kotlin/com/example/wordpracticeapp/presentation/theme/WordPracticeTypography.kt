@@ -6,6 +6,8 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
@@ -325,6 +327,49 @@ object WordPracticeTypography {
 
     val wordsScreenTitle: TextStyle
         @Composable get() = loginTitle
+
+    val editCategoriesRowName: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                lineHeight = 22.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val editCategoriesAddCategoryLabel: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            val shadowAlpha = if (colors.isDark) 0.45f else 0.32f
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Black,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                color = colors.onHeroButton,
+                shadow = Shadow(
+                    color = colors.text1.copy(alpha = shadowAlpha),
+                    offset = Offset(0f, 2f),
+                    blurRadius = 3f,
+                ),
+            ).uiTrimmed()
+        }
+
+    val editCategoriesRowWordCount: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
 
     val wordsCountBadge: TextStyle
         @Composable get() {

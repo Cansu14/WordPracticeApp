@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.wordpracticeapp.presentation.home.HomeScreen
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
+import com.example.wordpracticeapp.presentation.editcategories.EditCategoriesScreen
 import com.example.wordpracticeapp.presentation.words.WordsScreen
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsIntent
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
@@ -150,6 +151,14 @@ internal fun AppRootContent(
                         launchSingleTop = true
                     }
                 },
+                onNavigateToEditCategories = {
+                    navController.navigate(AppRoute.EditCategories)
+                },
+            )
+        }
+        composable(AppRoute.EditCategories) {
+            EditCategoriesScreen(
+                onNavigateBack = { navController.popBackStack() },
             )
         }
     }

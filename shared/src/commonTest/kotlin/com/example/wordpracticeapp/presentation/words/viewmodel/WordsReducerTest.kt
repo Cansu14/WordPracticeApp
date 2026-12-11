@@ -90,6 +90,13 @@ class WordsReducerTest {
     }
 
     @Test
+    fun editCategoriesClicked_navigatesToEditCategories() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val (_, effect) = reducer.reduce(loaded, WordsIntent.EditCategoriesClicked)
+        assertEquals(WordsEffect.NavigateToEditCategories, effect)
+    }
+
+    @Test
     fun categoryChip_allResetsSelection() {
         val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
         val filtered = reducer.reduce(loaded, WordsIntent.CategoryChipClicked("c1")).first

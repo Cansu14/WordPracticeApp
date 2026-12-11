@@ -42,3 +42,4 @@ Use `presentation/components/foundation/` for product UI — do not restyle Mate
 | `WordPracticePrimaryButton` | Grape filled actions (52 dp) |
 | `WordPracticeButterButton` | Primary save / hero CTA (56 dp butter) |
 | `WordPracticeTextLink` | Inline primary links |
+| `WordPracticeCircleIconButton` | Circular icon actions (back, filter, row delete) |

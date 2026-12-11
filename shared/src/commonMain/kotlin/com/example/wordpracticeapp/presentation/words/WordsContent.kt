@@ -1,7 +1,6 @@
 package com.example.wordpracticeapp.presentation.words
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,14 +21,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategorySettingsIcon
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCircleIconButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeFab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSearchField
@@ -195,23 +192,17 @@ private fun WordsHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
         ) {
-            Box(
-                modifier = Modifier
-                    .padding(start = screenHorizontal)
-                    .size(WordPracticeDimens.touchMin)
-                    .clickable(role = Role.Button, onClick = onEditCategoriesClick)
-                    .semantics { contentDescription = strings.wordsEditCategoriesLabel },
-                contentAlignment = Alignment.Center,
+            WordPracticeCircleIconButton(
+                contentDescription = strings.wordsEditCategoriesLabel,
+                containerColor = colors.primaryContainer,
+                modifier = Modifier.padding(start = screenHorizontal),
+                circleSize = WordPracticeDimens.wordsCategorySettingsButtonSize,
+                onClick = onEditCategoriesClick,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(WordPracticeDimens.wordsCategorySettingsButtonSize)
-                        .clip(RoundedCornerShape(WordPracticeRadii.chip))
-                        .background(colors.primaryContainer),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    WordPracticeCategorySettingsIcon(tint = colors.onPrimaryContainer)
-                }
+                WordPracticeCategorySettingsIcon(
+                    tint = colors.onPrimaryContainer,
+                    modifier = Modifier.size(WordPracticeDimens.wordsCategorySettingsIconSize),
+                )
             }
             WordPracticeCategoryChip(
                 label = strings.wordsFilterAllLabel,

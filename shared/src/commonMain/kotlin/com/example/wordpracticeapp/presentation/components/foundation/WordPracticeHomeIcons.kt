@@ -36,6 +36,16 @@ fun WordPracticeFabAddIcon(tint: Color, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun WordPracticeBackChevronIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = backChevronIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier,
+    )
+}
+
+@Composable
 fun WordPracticeCategorySettingsIcon(tint: Color, modifier: Modifier = Modifier) {
     Icon(
         imageVector = categorySettingsIcon,
@@ -157,6 +167,30 @@ private val fabAddIcon: ImageVector by lazy {
             verticalLineTo(19f)
             moveTo(5f, 12f)
             horizontalLineTo(19f)
+        }
+    }.build()
+}
+
+private val backChevronIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "BackChevron",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        path(
+            fill = SolidColor(Color.Transparent),
+            fillAlpha = 0f,
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+            pathFillType = PathFillType.NonZero,
+        ) {
+            moveTo(15f, 6f)
+            lineTo(9f, 12f)
+            lineTo(15f, 18f)
         }
     }.build()
 }

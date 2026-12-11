@@ -4,6 +4,7 @@ import com.example.wordpracticeapp.data.appearance.LocalAppearanceRepository
 import com.example.wordpracticeapp.data.auth.SupabaseAuthRepository
 import com.example.wordpracticeapp.data.demo.DemoPreviewPreferences
 import com.example.wordpracticeapp.data.home.SupabaseHomeRepository
+import com.example.wordpracticeapp.data.editcategories.SupabaseEditCategoriesRepository
 import com.example.wordpracticeapp.data.setcategory.SupabaseSetCategoryRepository
 import com.example.wordpracticeapp.data.library.UserWordsChangeNotifierImpl
 import com.example.wordpracticeapp.data.words.SupabaseWordsRepository
@@ -15,6 +16,7 @@ import com.example.wordpracticeapp.domain.appearance.AppearanceRepository
 import com.example.wordpracticeapp.domain.auth.AuthRepository
 import com.example.wordpracticeapp.domain.home.HomeRepository
 import com.example.wordpracticeapp.domain.language.UiLanguageRepository
+import com.example.wordpracticeapp.domain.editcategories.EditCategoriesRepository
 import com.example.wordpracticeapp.domain.setcategory.SetCategoryRepository
 import com.example.wordpracticeapp.domain.words.WordsRepository
 import io.github.jan.supabase.SupabaseClient
@@ -34,6 +36,7 @@ val dataModule = module {
         )
     }
     single<SetCategoryRepository> { SupabaseSetCategoryRepository(get()) }
+    single<EditCategoriesRepository> { SupabaseEditCategoriesRepository(get()) }
     single<WordsRepository> { SupabaseWordsRepository(get()) }
     single<UserWordsChangeNotifier> { UserWordsChangeNotifierImpl() }
 }

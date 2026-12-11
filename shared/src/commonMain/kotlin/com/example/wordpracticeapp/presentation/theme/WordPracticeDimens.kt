@@ -19,6 +19,7 @@ object WordPracticeRadii {
     val lg = 24.dp
     val xl = 28.dp
     val wordCard = 32.dp
+    val editCategoriesCard = 36.dp
     val pill = 26.dp
     val tabBar = 32.dp
     val chip = 18.dp
@@ -72,4 +73,19 @@ object WordPracticeDimens {
     val wordsSearchIconSize = 24.dp
     val wordsCountBadgeHeight = 28.dp
     val wordsCategorySettingsButtonSize = 36.dp
+    val wordsCategorySettingsIconSize = 20.dp
+    /** Default diameter for [WordPracticeCircleIconButton] fill. */
+    val circleIconButtonSize = 36.dp
+    val wordCardDeleteCircleSize = 34.dp
+    /** Stack header back — enlarged touch target and circle. */
+    val screenBackButtonTouchSize = 52.dp
+    val screenBackButtonSize = 44.dp
+    val screenBackIconSize = 24.dp
+    val editCategoriesHeaderTop = 40.dp
+    val editCategoriesCardMinHeight = 68.dp
+    val editCategoriesRowDeleteButtonSize = 38.dp
+    val editCategoriesRowDeleteIconSize = 20.dp
+    val editCategoriesFooterBottom = 34.dp
+    val editCategoriesScrollBottomInset =
+        butterButtonHeight + editCategoriesFooterBottom + 12.dp
 }
