@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
 private const val TAB_STROKE = 1.8f
+private const val EMPHASIZED_STROKE = 2.35f
 
 @Composable
 fun WordPracticeSearchIcon(tint: Color, modifier: Modifier = Modifier) {
@@ -56,12 +57,16 @@ fun WordPracticeCategorySettingsIcon(tint: Color, modifier: Modifier = Modifier)
 }
 
 @Composable
-fun WordPracticePlusIcon(tint: Color, modifier: Modifier = Modifier) {
+fun WordPracticePlusIcon(
+    tint: Color,
+    modifier: Modifier = Modifier,
+    emphasized: Boolean = false,
+) {
     Icon(
-        imageVector = plusIcon,
+        imageVector = if (emphasized) plusIconEmphasized else plusIcon,
         contentDescription = null,
         tint = tint,
-        modifier = modifier.size(20.dp),
+        modifier = modifier,
     )
 }
 
@@ -126,13 +131,14 @@ fun WordPracticeTabProfileIcon(tint: Color, modifier: Modifier = Modifier) {
 }
 
 private fun ImageVector.Builder.strokeTabPath(
+    strokeWidth: Float = TAB_STROKE,
     block: androidx.compose.ui.graphics.vector.PathBuilder.() -> Unit,
 ) {
     path(
         fill = SolidColor(Color.Transparent),
         fillAlpha = 0f,
         stroke = SolidColor(Color.Black),
-        strokeLineWidth = TAB_STROKE,
+        strokeLineWidth = strokeWidth,
         strokeLineCap = StrokeCap.Round,
         strokeLineJoin = StrokeJoin.Round,
         pathFillType = PathFillType.NonZero,
@@ -217,6 +223,17 @@ private val categorySettingsIcon: ImageVector by lazy {
 private val plusIcon: ImageVector by lazy {
     ImageVector.Builder(name = "Plus", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
         strokeTabPath {
+            moveTo(12f, 5f)
+            verticalLineTo(19f)
+            moveTo(5f, 12f)
+            horizontalLineTo(19f)
+        }
+    }.build()
+}
+
+private val plusIconEmphasized: ImageVector by lazy {
+    ImageVector.Builder(name = "PlusEmphasized", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
+        strokeTabPath(strokeWidth = EMPHASIZED_STROKE) {
             moveTo(12f, 5f)
             verticalLineTo(19f)
             moveTo(5f, 12f)

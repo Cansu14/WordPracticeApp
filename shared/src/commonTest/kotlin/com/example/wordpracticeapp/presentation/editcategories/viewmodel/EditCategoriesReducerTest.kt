@@ -1,6 +1,7 @@
 package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 import kotlin.test.Test

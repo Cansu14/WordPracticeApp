@@ -7,6 +7,7 @@ import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.auth.SessionManager
 import io.github.jan.supabase.auth.SettingsCodeVerifierCache
 import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.functions.Functions
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.serializer.KotlinXSerializer
 import kotlinx.serialization.json.Json
@@ -40,5 +41,6 @@ internal fun createWordPracticeSupabaseClient(
             alwaysAutoRefresh = true
         }
         install(Postgrest)
+        install(Functions)
     }
 }

@@ -1,8 +1,8 @@
 package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import androidx.compose.runtime.Immutable
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.words.WordsLoadError
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 
 sealed interface EditCategoriesStatus {
     data object Loading : EditCategoriesStatus
@@ -18,17 +18,6 @@ data class EditCategoriesReadyContent(
     val deletingCategoryIds: Set<String> = emptySet(),
     val addCategorySheet: AddCategorySheetState = AddCategorySheetState.Hidden,
 )
-
-@Immutable
-sealed interface AddCategorySheetState {
-    data object Hidden : AddCategorySheetState
-
-    data class Visible(
-        val nameInput: String,
-        val saving: Boolean = false,
-        val saveError: CreateCategoryError? = null,
-    ) : AddCategorySheetState
-}
 
 @Immutable
 data class EditCategoryRow(

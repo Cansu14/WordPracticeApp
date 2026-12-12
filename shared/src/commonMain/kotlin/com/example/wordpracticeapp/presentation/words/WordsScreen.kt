@@ -28,7 +28,7 @@ fun WordsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(viewModel) {
+    LaunchedEffect(Unit) {
         viewModel.sendIntent(WordsIntent.Opened)
     }
 
@@ -51,12 +51,7 @@ fun WordsScreen(
             is WordsStatus.Ready -> {
                 WordsContent(
                     modifier = Modifier.fillMaxSize(),
-                    visibleWords = status.content.visibleWords,
-                    searchQuery = status.content.searchQuery,
-                    categories = status.content.categories,
-                    categoryFilter = status.content.categoryFilter,
-                    deletingWordIds = status.content.deletingWordIds,
-                    overlayBlocksWordActions = status.content.setCategoryLaunch != null,
+                    content = status.content,
                     onSearchQueryChange = { viewModel.sendIntent(WordsIntent.SearchQueryChanged(it)) },
                     onCategoryChipClick = { viewModel.sendIntent(WordsIntent.CategoryChipClicked(it)) },
                     onWordCardClick = { viewModel.sendIntent(WordsIntent.WordCardClicked(it)) },

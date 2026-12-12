@@ -37,10 +37,13 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeRecentWord
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeReadyContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.i18n.wordTranslationDisplay
 import com.example.wordpracticeapp.presentation.i18n.homePracticeRemainingLabel
 import com.example.wordpracticeapp.presentation.i18n.homePracticeRingSubLabel
+import com.example.wordpracticeapp.presentation.i18n.homeWotdCtaLabel
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
+import com.example.wordpracticeapp.presentation.theme.WordPracticeOpacities
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.heroCard
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.softCard
@@ -114,7 +117,7 @@ fun HomeContent(
                             content.setCategoryLaunch == null
                         WordPracticeWordCard(
                             term = word.term,
-                            translation = word.translation,
+                            translation = strings.wordTranslationDisplay(word.translation),
                             categoryName = word.categoryName,
                             deleteContentDescription = strings.homeDeleteWordLabel,
                             deleteEnabled = cardEnabled,
@@ -159,7 +162,7 @@ private fun HomeWordOfTheDayCard(
                 .offset(x = 36.dp, y = 44.dp)
                 .size(150.dp)
                 .clip(CircleShape)
-                .background(colors.heroChip.copy(alpha = 0.55f)),
+                .background(colors.heroChip.copy(alpha = WordPracticeOpacities.homeHeroChipDecoration)),
         )
         Box(
             modifier = Modifier
@@ -167,7 +170,7 @@ private fun HomeWordOfTheDayCard(
                 .offset(x = (-70).dp, y = 14.dp)
                 .size(44.dp)
                 .clip(CircleShape)
-                .background(colors.heroButton.copy(alpha = 0.35f)),
+                .background(colors.heroButton.copy(alpha = WordPracticeOpacities.homeHeroButtonDecoration)),
         )
         Column(
             modifier = Modifier.padding(WordPracticeDimens.homeWotdHeroPadding),
@@ -209,11 +212,7 @@ private fun HomeWordOfTheDayCard(
                     )
                 } else {
                     Text(
-                        text = if (inMyWords) {
-                            strings.homeRemoveFromMyWordsLabel
-                        } else {
-                            strings.homeAddToMyWordsLabel
-                        },
+                        text = strings.homeWotdCtaLabel(inMyWords),
                         style = WordPracticeTypography.homeWotdCtaLabel,
                     )
                 }
@@ -248,7 +247,7 @@ private fun HomePracticeSummaryCard(
                 .offset(x = 30.dp, y = (-34).dp)
                 .size(120.dp)
                 .clip(CircleShape)
-                .background(colors.goalTrack.copy(alpha = 0.55f)),
+                .background(colors.goalTrack.copy(alpha = WordPracticeOpacities.homeGoalTrackDecoration)),
         )
         Row(
             modifier = Modifier

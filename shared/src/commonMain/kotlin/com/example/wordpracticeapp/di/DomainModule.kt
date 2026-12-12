@@ -17,6 +17,8 @@ import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseI
 import com.example.wordpracticeapp.domain.setcategory.UpdateWordCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
+import com.example.wordpracticeapp.domain.addword.CreateUserWordUseCaseImpl
+import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationUseCaseImpl
 import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
 import org.koin.dsl.module
@@ -39,6 +41,8 @@ val domainModule = module {
     factory { DeleteUserCategoryUseCaseImpl(get()) }
     factory { UpdateWordCategoryUseCaseImpl(get()) }
     factory { GetWordsLibraryUseCaseImpl(get()) }
+    factory { CreateUserWordUseCaseImpl(get()) }
+    factory { ResolveWordTranslationUseCaseImpl(get()) }
     factory { ObserveUserWordsChangesUseCaseImpl(get()) }
     factory { NotifyUserWordsChangedUseCaseImpl(get()) }
 }

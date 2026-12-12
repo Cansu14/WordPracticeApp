@@ -7,6 +7,18 @@
 | 1 | `20260310120000_initial_word_practice_schema.sql` | `profiles`, auth trigger, eski `word_decks` / `words` |
 | 2 | `20260320140000_home_repair_idempotent.sql` | pool, WOTD, `user_words`, `user_categories`, practice, RLS, RPC’ler, **13 pool kelime** |
 | 3 | `20260322100000_demo_library.sql` | **13 pool kelime** (eksikleri ekler) + `ensure_demo_user_words` — kütüphane **10’dan azsa** pool’dan tamamlar |
+| 4 | `20260328120000_add_word_auto_translation.sql` | Boş çeviriyle `user_words`, `find_pool_word_by_term`, pool `term` unique |
+| 5 | `20260329120000_drop_legacy_word_decks.sql` | Kullanılmayan eski `words` + `word_decks` tablolarını kaldırır (`profiles` kalır) |
+
+## Edge Function: `resolve-word-translation`
+
+Add Word çevirisi: önce `pool_words`, yoksa Google Cloud Translation (secret).
+
+1. Dashboard → **SQL Editor** → **4. migration** dosyasını Run.
+2. **Edge Functions → Secrets:** `GOOGLE_TRANSLATE_API_KEY` (GCP Translation API key).
+3. CLI (repo kökünde): `supabase functions deploy resolve-word-translation --project-ref vulxnijytooqcprlxoju`
+
+Uygulama sırası: **pool** → **Edge** (yalnızca Google Translate). Pool’da yoksa Edge deploy + `GOOGLE_TRANSLATE_API_KEY` şart; aksi halde “Çeviri bulunamadı”. Detay: `docs/edge-function-deploy.md`.
 
 ## `profiles already exists` hatası
 

@@ -18,11 +18,23 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.wordpracticeapp.presentation.theme.WordPracticeColorTokens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
+import com.example.wordpracticeapp.presentation.theme.WordPracticeOpacities
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
+
+/** Unselected category chip label contrast (selected chips always use on-primary). */
+enum class WordPracticeCategoryChipLabelTone {
+    /** Words filter chips — softer secondary text. */
+    Muted,
+
+    /** Add word category picker — primary text for readability on cream bg. */
+    Prominent,
+}
 
 @Composable
 fun WordPracticeCategoryChip(
@@ -30,8 +42,13 @@ fun WordPracticeCategoryChip(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    unselectedLabelTone: WordPracticeCategoryChipLabelTone = WordPracticeCategoryChipLabelTone.Muted,
 ) {
     val colors = WordPracticeTheme.colors
+    val unselectedLabelColor = unselectedCategoryChipLabelColor(
+        colors = colors,
+        tone = unselectedLabelTone,
+    )
     val pillShape = RoundedCornerShape(WordPracticeRadii.chip)
     val interactionSource = remember { MutableInteractionSource() }
     Box(
@@ -75,8 +92,18 @@ fun WordPracticeCategoryChip(
                 } else {
                     WordPracticeTypography.categoryChipDefault
                 },
-                color = if (selected) colors.onPrimary else colors.text2,
+                color = if (selected) colors.onPrimary else unselectedLabelColor,
             )
         }
     }
+}
+
+private fun unselectedCategoryChipLabelColor(
+    colors: WordPracticeColorTokens,
+    tone: WordPracticeCategoryChipLabelTone,
+): Color = when (tone) {
+    WordPracticeCategoryChipLabelTone.Muted ->
+        colors.text2.copy(alpha = WordPracticeOpacities.categoryChipUnselectedLabel)
+
+    WordPracticeCategoryChipLabelTone.Prominent -> colors.text1
 }

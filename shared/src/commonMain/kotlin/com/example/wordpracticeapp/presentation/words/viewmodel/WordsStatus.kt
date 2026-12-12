@@ -22,7 +22,10 @@ data class WordsReadyContent(
     val visibleWords: List<WordsListWord>,
     val deletingWordIds: Set<String> = emptySet(),
     val setCategoryLaunch: SetCategoryLaunch? = null,
-)
+) {
+    val overlayBlocksWordActions: Boolean
+        get() = setCategoryLaunch != null
+}
 
 @Immutable
 data class WordsCategoryOption(

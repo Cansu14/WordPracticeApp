@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
+import com.example.wordpracticeapp.presentation.theme.WordPracticeOpacities
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.butterButton
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -66,7 +67,7 @@ fun WordPracticeButterButton(
                 if (!colors.isDark && interactive) {
                     Modifier.border(
                         width = WordPracticeDimens.fieldBorderWidth,
-                        color = colors.text1.copy(alpha = 0.10f),
+                        color = colors.text1.copy(alpha = WordPracticeOpacities.butterButtonPressedOverlay),
                         shape = shape,
                     )
                 } else {

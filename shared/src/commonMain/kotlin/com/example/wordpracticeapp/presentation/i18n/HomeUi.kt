@@ -21,3 +21,6 @@ fun UiStrings.homeLoadErrorMessage(error: HomeLoadError): String = when (error) 
     HomeLoadError.Network -> homeLoadErrorNetwork
     is HomeLoadError.Unknown -> homeLoadErrorUnknown
 }
+
+fun UiStrings.homeWotdCtaLabel(inMyWords: Boolean): String =
+    if (inMyWords) homeRemoveFromMyWordsLabel else homeAddToMyWordsLabel

@@ -2,7 +2,6 @@ package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.editcategories.CreateUserCategoryParams
 import com.example.wordpracticeapp.domain.editcategories.CreateUserCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.editcategories.DeleteUserCategoryParams
@@ -11,6 +10,7 @@ import com.example.wordpracticeapp.domain.editcategories.LoadEditCategoriesUseCa
 import com.example.wordpracticeapp.domain.editcategories.toCreateCategoryError
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -34,16 +34,8 @@ class EditCategoriesViewModel(
             }
 
             EditCategoriesIntent.AddCategorySaveClicked -> {
-                val ready = state.value.status as? EditCategoriesStatus.Ready ?: return
-                val sheet = ready.content.addCategorySheet as? AddCategorySheetState.Visible ?: return
-                if (sheet.saving) return
-                val trimmed = sheet.nameInput.trim()
-                if (trimmed.isEmpty()) {
-                    super.sendIntent(EditCategoriesIntent.AddCategorySaveFailed(CreateCategoryError.EmptyName))
-                    return
-                }
                 super.sendIntent(event)
-                saveNewCategory(trimmed)
+                createCategoryIfSubmitting()
             }
 
             else -> {
@@ -57,6 +49,14 @@ class EditCategoriesViewModel(
                 }
             }
         }
+    }
+
+    private fun createCategoryIfSubmitting() {
+        val ready = state.value.status as? EditCategoriesStatus.Ready ?: return
+        val sheet = ready.content.addCategorySheet as? AddCategorySheetState.Visible ?: return
+        if (!sheet.saving) return
+        val name = sheet.nameInput.trim()
+        saveNewCategory(name)
     }
 
     private fun loadCategories() {

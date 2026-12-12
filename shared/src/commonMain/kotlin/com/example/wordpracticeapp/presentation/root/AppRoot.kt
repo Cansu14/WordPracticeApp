@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.wordpracticeapp.presentation.home.HomeScreen
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
+import com.example.wordpracticeapp.presentation.addword.AddWordScreen
 import com.example.wordpracticeapp.presentation.editcategories.EditCategoriesScreen
 import com.example.wordpracticeapp.presentation.words.WordsScreen
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsIntent
@@ -154,6 +155,14 @@ internal fun AppRootContent(
                 onNavigateToEditCategories = {
                     navController.navigate(AppRoute.EditCategories)
                 },
+                onNavigateToAddWord = {
+                    navController.navigate(AppRoute.AddWord)
+                },
+            )
+        }
+        composable(AppRoute.AddWord) {
+            AddWordScreen(
+                onNavigateBack = { navController.popBackStack() },
             )
         }
         composable(AppRoute.EditCategories) {

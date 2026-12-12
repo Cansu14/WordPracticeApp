@@ -1,7 +1,9 @@
 package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
+import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 
 class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState, EditCategoriesEffect> {
     override fun reduce(
@@ -47,6 +49,16 @@ class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState,
 
         EditCategoriesIntent.AddCategorySaveClicked -> updateReady(state) { content ->
             val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
+            if (sheet.saving) return@updateReady content
+            val trimmed = sheet.nameInput.trim()
+            if (trimmed.isEmpty()) {
+                return@updateReady content.copy(
+                    addCategorySheet = sheet.copy(
+                        saving = false,
+                        saveError = CreateCategoryError.EmptyName,
+                    ),
+                )
+            }
             content.copy(
                 addCategorySheet = sheet.copy(saving = true, saveError = null),
             )

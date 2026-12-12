@@ -1,5 +1,6 @@
 -- WordPracticeApp — initial schema (run once in Supabase SQL Editor)
 -- Safe to skip if you already see "relation profiles already exists".
+-- Legacy word_decks / words below are dropped by migration 20260329120000_drop_legacy_word_decks.sql.
 
 -- Profiles (1:1 with auth.users)
 create table if not exists public.profiles (

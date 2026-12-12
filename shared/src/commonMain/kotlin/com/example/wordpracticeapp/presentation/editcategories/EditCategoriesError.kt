@@ -36,7 +36,7 @@ fun EditCategoriesError(
             .padding(horizontal = WordPracticeDimens.screenHorizontal),
     ) {
         WordPracticeScreenBackButton(
-            contentDescription = strings.editCategoriesBackLabel,
+            contentDescription = strings.navigateBackContentDescription,
             onClick = onBackClick,
             modifier = Modifier.padding(top = WordPracticeDimens.editCategoriesHeaderTop),
         )

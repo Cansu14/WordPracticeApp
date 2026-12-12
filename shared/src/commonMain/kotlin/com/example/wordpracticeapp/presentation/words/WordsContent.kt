@@ -32,6 +32,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSearchField
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeWordCard
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.i18n.wordTranslationDisplay
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.i18n.wordsVisibleCountLabel
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
@@ -43,14 +44,11 @@ import com.example.wordpracticeapp.presentation.words.viewmodel.WORDS_FILTER_ALL
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsCategoryFilter
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsCategoryOption
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsListWord
+import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReadyContent
+
 @Composable
 fun WordsContent(
-    visibleWords: List<WordsListWord>,
-    searchQuery: String,
-    categories: List<WordsCategoryOption>,
-    categoryFilter: WordsCategoryFilter,
-    deletingWordIds: Set<String>,
-    overlayBlocksWordActions: Boolean,
+    content: WordsReadyContent,
     onSearchQueryChange: (String) -> Unit,
     onCategoryChipClick: (String) -> Unit,
     onWordCardClick: (String) -> Unit,
@@ -75,11 +73,11 @@ fun WordsContent(
                     .verticalScroll(rememberScrollState()),
             ) {
                 WordsHeader(
-                    visibleCount = visibleWords.size,
-                    searchQuery = searchQuery,
+                    visibleCount = content.visibleWords.size,
+                    searchQuery = content.searchQuery,
                     onSearchQueryChange = onSearchQueryChange,
-                    categories = categories,
-                    categoryFilter = categoryFilter,
+                    categories = content.categories,
+                    categoryFilter = content.categoryFilter,
                     onCategoryChipClick = onCategoryChipClick,
                     onEditCategoriesClick = onEditCategoriesClick,
                 )
@@ -94,12 +92,12 @@ fun WordsContent(
                         ),
                     verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
                 ) {
-                    visibleWords.forEach { word ->
-                        val deleting = deletingWordIds.contains(word.id)
-                        val cardEnabled = !deleting && !overlayBlocksWordActions
+                    content.visibleWords.forEach { word ->
+                        val deleting = content.deletingWordIds.contains(word.id)
+                        val cardEnabled = !deleting && !content.overlayBlocksWordActions
                         WordPracticeWordCard(
                             term = word.term,
-                            translation = word.translation,
+                            translation = strings.wordTranslationDisplay(word.translation),
                             categoryName = word.categoryName,
                             deleteContentDescription = strings.homeDeleteWordLabel,
                             deleteEnabled = cardEnabled,
@@ -233,14 +231,8 @@ private fun WordsHeader(
 private fun WordsContentPreviewLight() {
     WordsPreviewTheme(dark = false) {
         CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
-            val preview = previewWords()
             WordsContent(
-                visibleWords = preview.visibleWords,
-                searchQuery = preview.searchQuery,
-                categories = preview.categories,
-                categoryFilter = preview.categoryFilter,
-                deletingWordIds = emptySet(),
-                overlayBlocksWordActions = false,
+                content = previewWordsReadyContent(),
                 onSearchQueryChange = {},
                 onCategoryChipClick = {},
                 onWordCardClick = {},
@@ -253,20 +245,14 @@ private fun WordsContentPreviewLight() {
     }
 }
 
-private data class WordsContentPreviewData(
-    val visibleWords: List<WordsListWord>,
-    val searchQuery: String,
-    val categories: List<WordsCategoryOption>,
-    val categoryFilter: WordsCategoryFilter,
-)
-
-private fun previewWords(): WordsContentPreviewData {
+private fun previewWordsReadyContent(): WordsReadyContent {
     val words = listOf(
         WordsListWord("1", "world", "dünya", "c1", "Time"),
         WordsListWord("2", "memory", "hafıza", "c1", "Time"),
         WordsListWord("3", "practice", "pratik", "c2", "Work"),
     )
-    return WordsContentPreviewData(
+    return WordsReadyContent(
+        allWords = words,
         visibleWords = words,
         searchQuery = "",
         categories = listOf(

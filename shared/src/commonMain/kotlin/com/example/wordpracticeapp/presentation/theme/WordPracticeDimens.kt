@@ -37,6 +37,8 @@ object WordPracticeDimens {
     val tabBarHeight = 64.dp
     val fabSize = 56.dp
     val fieldBorderWidth = 1.5.dp
+
+    val addCategoryChipBorderWidth = 2.dp
     val focusRingWidth = 3.dp
     val fieldHorizontalPadding = 18.dp
     val labelFieldGap = WordPracticeSpacing.space2
@@ -88,4 +90,10 @@ object WordPracticeDimens {
     val editCategoriesFooterBottom = 34.dp
     val editCategoriesScrollBottomInset =
         butterButtonHeight + editCategoriesFooterBottom + 12.dp
+    val addWordHeaderTop = editCategoriesHeaderTop
+    val addWordFooterBottom = editCategoriesFooterBottom
+    val addWordScrollBottomInset =
+        primaryButtonHeight + addWordFooterBottom + 12.dp
+    val addWordFieldGap = WordPracticeSpacing.space4
+    val addWordCategorySectionTop = WordPracticeSpacing.space5
 }

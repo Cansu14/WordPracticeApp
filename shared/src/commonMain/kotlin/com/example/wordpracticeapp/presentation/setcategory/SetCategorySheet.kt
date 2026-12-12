@@ -44,6 +44,7 @@ import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategor
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryViewModel
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
+import com.example.wordpracticeapp.presentation.theme.WordPracticeOpacities
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -158,7 +159,7 @@ internal fun SetCategorySheetLayout(
                 .width(40.dp)
                 .height(4.dp)
                 .clip(RoundedCornerShape(2.dp))
-                .background(colors.text2.copy(alpha = 0.35f)),
+                .background(colors.text2.copy(alpha = WordPracticeOpacities.sheetDragHandle)),
         )
         Text(
             text = strings.setCategoryTitle,

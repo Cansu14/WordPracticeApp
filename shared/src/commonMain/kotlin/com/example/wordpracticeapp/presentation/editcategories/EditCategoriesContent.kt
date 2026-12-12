@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesReadyContent
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoryRow
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
@@ -28,8 +29,7 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun EditCategoriesContent(
-    categories: List<EditCategoryRow>,
-    deletingCategoryIds: Set<String>,
+    content: EditCategoriesReadyContent,
     onBackClick: () -> Unit,
     onAddCategoryClick: () -> Unit,
     onDeleteCategoryClick: (String) -> Unit,
@@ -67,13 +67,13 @@ fun EditCategoriesContent(
                 modifier = Modifier.padding(top = WordPracticeSpacing.space4),
                 verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
             ) {
-                categories.forEach { category ->
+                content.categories.forEach { category ->
                     EditCategoriesCategoryCard(
                         name = category.name,
                         wordCount = category.wordCount,
                         deleteContentDescription = strings.editCategoriesDeleteCategoryLabel,
-                        deleteInFlight = category.id in deletingCategoryIds,
-                        deleteEnabled = category.id !in deletingCategoryIds,
+                        deleteInFlight = category.id in content.deletingCategoryIds,
+                        deleteEnabled = category.id !in content.deletingCategoryIds,
                         onDeleteClick = { onDeleteCategoryClick(category.id) },
                     )
                 }
@@ -81,7 +81,7 @@ fun EditCategoriesContent(
             Spacer(Modifier.height(WordPracticeDimens.editCategoriesScrollBottomInset))
         }
         WordPracticeScreenBackButton(
-            contentDescription = strings.editCategoriesBackLabel,
+            contentDescription = strings.navigateBackContentDescription,
             onClick = onBackClick,
             modifier = Modifier
                 .align(Alignment.TopStart)
@@ -114,12 +114,13 @@ fun EditCategoriesContent(
 private fun EditCategoriesContentPreviewLight() {
     EditCategoriesPreviewTheme(dark = false) {
         EditCategoriesContent(
-            categories = listOf(
-                EditCategoryRow(id = "1", name = "Time", wordCount = 1),
-                EditCategoryRow(id = "2", name = "Personality", wordCount = 2),
-                EditCategoryRow(id = "3", name = "Communication", wordCount = 2),
+            content = EditCategoriesReadyContent(
+                categories = listOf(
+                    EditCategoryRow(id = "1", name = "Time", wordCount = 1),
+                    EditCategoryRow(id = "2", name = "Personality", wordCount = 2),
+                    EditCategoryRow(id = "3", name = "Communication", wordCount = 2),
+                ),
             ),
-            deletingCategoryIds = emptySet(),
             onBackClick = {},
             onAddCategoryClick = {},
             onDeleteCategoryClick = {},
@@ -137,11 +138,13 @@ private fun EditCategoriesContentPreviewLight() {
 private fun EditCategoriesContentPreviewDark() {
     EditCategoriesPreviewTheme(dark = true) {
         EditCategoriesContent(
-            categories = listOf(
-                EditCategoryRow(id = "1", name = "Time", wordCount = 1),
-                EditCategoryRow(id = "2", name = "Personality", wordCount = 2),
+            content = EditCategoriesReadyContent(
+                categories = listOf(
+                    EditCategoryRow(id = "1", name = "Time", wordCount = 1),
+                    EditCategoryRow(id = "2", name = "Personality", wordCount = 2),
+                ),
+                deletingCategoryIds = setOf("1"),
             ),
-            deletingCategoryIds = setOf("1"),
             onBackClick = {},
             onAddCategoryClick = {},
             onDeleteCategoryClick = {},

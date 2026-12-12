@@ -1,0 +1,7 @@
+# Supabase CLI (optional). Deploy from repo root after `supabase login`.
+# https://supabase.com/docs/guides/cli/config
+
+project_id = "vulxnijytooqcprlxoju"
+
+[functions.resolve-word-translation]
+verify_jwt = true

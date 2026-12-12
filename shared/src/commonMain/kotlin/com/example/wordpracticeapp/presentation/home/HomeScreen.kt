@@ -26,7 +26,7 @@ fun HomeScreen(
     onNavigateToProfile: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(viewModel) {
+    LaunchedEffect(Unit) {
         viewModel.sendIntent(HomeIntent.Opened)
     }
 

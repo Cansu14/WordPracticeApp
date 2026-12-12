@@ -7,7 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.wordpracticeapp.presentation.editcategories.viewmodel.AddCategorySheetState
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesEffect
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesIntent
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesStatus
@@ -23,7 +23,7 @@ fun EditCategoriesScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(viewModel) {
+    LaunchedEffect(Unit) {
         viewModel.sendIntent(EditCategoriesIntent.Opened)
     }
 
@@ -42,8 +42,7 @@ fun EditCategoriesScreen(
             val sheet = status.content.addCategorySheet
             Box(modifier.fillMaxSize()) {
                 EditCategoriesContent(
-                    categories = status.content.categories,
-                    deletingCategoryIds = status.content.deletingCategoryIds,
+                    content = status.content,
                     onBackClick = { viewModel.sendIntent(EditCategoriesIntent.BackClicked) },
                     onAddCategoryClick = { viewModel.sendIntent(EditCategoriesIntent.AddCategoryClicked) },
                     onDeleteCategoryClick = { viewModel.sendIntent(EditCategoriesIntent.DeleteCategoryClicked(it)) },

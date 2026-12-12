@@ -459,6 +459,14 @@ object WordPracticeTypography {
             lineHeight = 20.sp,
         ).uiTrimmed()
 
+    val addCategoryChipLabel: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ).uiTrimmed()
+
     /** Set category sheet — Cancel (Nunito 15/22, bold, `--t2`). */
     val setCategoryCancelLabel: TextStyle
         @Composable get() = TextStyle(
