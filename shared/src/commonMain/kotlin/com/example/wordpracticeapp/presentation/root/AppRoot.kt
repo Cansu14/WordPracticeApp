@@ -19,6 +19,9 @@ import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
 import com.example.wordpracticeapp.presentation.addword.AddWordScreen
 import com.example.wordpracticeapp.presentation.editcategories.EditCategoriesScreen
+import com.example.wordpracticeapp.presentation.profile.ProfileScreen
+import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileIntent
+import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileViewModel
 import com.example.wordpracticeapp.presentation.words.WordsScreen
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsIntent
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
@@ -136,6 +139,11 @@ internal fun AppRootContent(
                         launchSingleTop = true
                     }
                 },
+                onNavigateToProfile = {
+                    navController.navigate(AppRoute.Profile) {
+                        launchSingleTop = true
+                    }
+                },
             )
         }
         composable(AppRoute.Words) {
@@ -152,11 +160,45 @@ internal fun AppRootContent(
                         launchSingleTop = true
                     }
                 },
+                onNavigateToProfile = {
+                    navController.navigate(AppRoute.Profile) {
+                        launchSingleTop = true
+                    }
+                },
                 onNavigateToEditCategories = {
                     navController.navigate(AppRoute.EditCategories)
                 },
                 onNavigateToAddWord = {
                     navController.navigate(AppRoute.AddWord)
+                },
+            )
+        }
+        composable(AppRoute.Profile) {
+            val profileViewModel: ProfileViewModel = koinViewModel()
+            LaunchedEffect(currentRoute) {
+                if (currentRoute == AppRoute.Profile) {
+                    profileViewModel.sendIntent(ProfileIntent.ScreenResumed)
+                }
+            }
+            ProfileScreen(
+                viewModel = profileViewModel,
+                onNavigateToHome = {
+                    navController.navigate(AppRoute.Home) {
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateToWords = {
+                    navController.navigate(AppRoute.Words) {
+                        launchSingleTop = true
+                    }
+                },
+                onUiLanguageChanged = { language ->
+                    viewModel.sendIntent(AppRootIntent.UiLanguageSelected(language))
+                },
+                onSignedOut = {
+                    navController.navigate(AppRoute.Login) {
+                        popUpTo(AppRoute.Home) { inclusive = true }
+                    }
                 },
             )
         }

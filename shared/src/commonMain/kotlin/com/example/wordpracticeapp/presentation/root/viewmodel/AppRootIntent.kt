@@ -20,4 +20,6 @@ sealed class AppRootIntent : Reducer.Intent {
     data class AppearanceSelected(val mode: AppearanceMode) : AppRootIntent()
 
     data class RouteChanged(val route: String?) : AppRootIntent()
+
+    data class UiLanguageSelected(val language: UiLanguage) : AppRootIntent()
 }

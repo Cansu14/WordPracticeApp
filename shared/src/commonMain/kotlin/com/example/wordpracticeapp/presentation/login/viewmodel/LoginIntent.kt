@@ -3,13 +3,9 @@ package com.example.wordpracticeapp.presentation.login.viewmodel
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.auth.AuthError
-import com.example.wordpracticeapp.domain.language.UiLanguage
-
 @Immutable
 sealed class LoginIntent : Reducer.Intent {
     data object Opened : LoginIntent()
-
-    data class UiLanguageLoaded(val language: UiLanguage) : LoginIntent()
 
     data class EmailChanged(val email: String) : LoginIntent()
 

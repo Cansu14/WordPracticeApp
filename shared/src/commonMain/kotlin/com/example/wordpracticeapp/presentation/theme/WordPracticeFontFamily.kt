@@ -25,4 +25,9 @@ object WordPracticeFontFamily {
             Font(Res.font.Nunito_Bold, FontWeight.Bold, FontStyle.Normal),
             Font(Res.font.Nunito_ExtraBold, FontWeight.ExtraBold, FontStyle.Normal),
         )
+
+    val nunitoExtraBold: FontFamily
+        @Composable get() = FontFamily(
+            Font(Res.font.Nunito_ExtraBold, FontWeight.ExtraBold, FontStyle.Normal),
+        )
 }

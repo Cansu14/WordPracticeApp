@@ -6,6 +6,7 @@ import com.example.wordpracticeapp.domain.appearance.GetAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
+import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -15,6 +16,7 @@ class AppRootViewModel(
     private val saveAppearance: SaveAppearanceUseCaseImpl,
     private val hasActiveSession: HasActiveSessionUseCaseImpl,
     private val getUiLanguage: GetUiLanguageUseCaseImpl,
+    private val saveUiLanguage: SaveUiLanguageUseCaseImpl,
     reducer: AppRootReducer,
     initialState: AppRootState = AppRootState(),
 ) : BaseViewModel<AppRootIntent, AppRootState, AppRootEffect>(
@@ -27,6 +29,7 @@ class AppRootViewModel(
         if (event == AppRootIntent.Started && bootstrapStarted) return
         super.sendIntent(event)
         if (event is AppRootIntent.AppearanceSelected) persistAppearance(event)
+        if (event is AppRootIntent.UiLanguageSelected) persistUiLanguage(event.language)
         if (event == AppRootIntent.Started) {
             bootstrapStarted = true
             bootstrap()
@@ -36,6 +39,12 @@ class AppRootViewModel(
     private fun persistAppearance(event: AppRootIntent.AppearanceSelected) {
         viewModelScope.launch {
             runCatching { saveAppearance(event.mode).first() }
+        }
+    }
+
+    private fun persistUiLanguage(language: UiLanguage) {
+        viewModelScope.launch {
+            runCatching { saveUiLanguage(language).first() }
         }
     }
 

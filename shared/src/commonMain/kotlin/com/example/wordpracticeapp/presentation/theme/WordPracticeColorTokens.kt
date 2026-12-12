@@ -37,8 +37,27 @@ data class WordPracticeColorTokens(
     val invButton: Color,
     val invFavorite: Color,
     val sheetScrim: Color,
+    /** Log out confirm — icon circle (light pink / darker plum). */
+    val profileLogOutDialogIconBackground: Color,
+    /** Log out confirm — icon glyph (fixed red across themes). */
+    val profileLogOutDialogIconTint: Color,
+    /** Log out confirm — primary action fill (fixed across themes). */
+    val profileLogOutDialogButtonBackground: Color,
+    val profileLogOutDialogButtonLabel: Color,
     val isDark: Boolean,
 ) {
+    val profileAvatarIconTint: Color
+        get() = if (isDark) heroText else onPrimary
+
+    val profileTotalWordsIconTint: Color
+        get() = if (isDark) goalBg else onPrimary
+
+    val profileNotificationsIconTint: Color
+        get() = if (isDark) heroText else primary
+
+    fun themeSegmentIconTint(selected: Boolean): Color =
+        if (selected) onPrimary else text2
+
     fun toMaterialScheme(): ColorScheme {
         val base = if (isDark) darkColorScheme() else lightColorScheme()
         return base.copy(

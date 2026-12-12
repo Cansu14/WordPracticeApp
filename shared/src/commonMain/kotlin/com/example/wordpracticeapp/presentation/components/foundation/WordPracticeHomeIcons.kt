@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
+import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 
 private const val TAB_STROKE = 1.8f
 private const val EMPHASIZED_STROKE = 2.35f
@@ -107,6 +108,15 @@ fun WordPracticeTabWordsIcon(tint: Color, modifier: Modifier = Modifier) {
         contentDescription = null,
         tint = tint,
         modifier = modifier.size(24.dp),
+    )
+}
+
+/** Profile “Total words” stat — same stroke book icon as the Words tab. */
+@Composable
+fun WordPracticeProfileTotalWordsIcon(tint: Color, modifier: Modifier = Modifier) {
+    WordPracticeTabWordsIcon(
+        tint = tint,
+        modifier = modifier.size(WordPracticeDimens.profileTotalWordsIconSize),
     )
 }
 

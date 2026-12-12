@@ -10,4 +10,6 @@ interface AuthRepository {
     ): SignUpResult
 
     suspend fun hasActiveSession(): Boolean
+
+    suspend fun signOut()
 }

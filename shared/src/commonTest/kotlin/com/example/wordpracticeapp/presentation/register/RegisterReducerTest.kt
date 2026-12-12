@@ -1,6 +1,5 @@
 package com.example.wordpracticeapp.presentation.register
 
-import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterConfirmPasswordValidationError
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterEffect
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterEmailValidationError
@@ -20,7 +19,6 @@ class RegisterReducerTest {
 
     private val readyState = RegisterState(
         status = RegisterStatus.Ready(),
-        uiLanguage = UiLanguage.English,
     )
 
     @Test

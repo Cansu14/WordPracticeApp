@@ -13,6 +13,8 @@ import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordReducer
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordViewModel
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesReducer
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesViewModel
+import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileReducer
+import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileViewModel
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReducer
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootReducer
@@ -28,6 +30,16 @@ val presentationModule = module {
             saveAppearance = get(),
             hasActiveSession = get(),
             getUiLanguage = get(),
+            saveUiLanguage = get(),
+            reducer = get(),
+        )
+    }
+    factory { ProfileReducer() }
+    viewModel {
+        ProfileViewModel(
+            getProfileSummary = get(),
+            signOut = get(),
+            observeUserWordsChanges = get(),
             reducer = get(),
         )
     }
@@ -88,7 +100,6 @@ val presentationModule = module {
     factory { LoginReducer() }
     viewModel {
         LoginViewModel(
-            getUiLanguage = get(),
             signIn = get(),
             reducer = get(),
         )
@@ -96,7 +107,6 @@ val presentationModule = module {
     factory { RegisterReducer() }
     viewModel {
         RegisterViewModel(
-            getUiLanguage = get(),
             signUp = get(),
             reducer = get(),
         )

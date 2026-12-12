@@ -33,6 +33,10 @@ object WordPracticeColors {
         invButton = Color(0xFF53406A),
         invFavorite = Color(0xFFFF9CBB),
         sheetScrim = Color(0x8C1B1426),
+        profileLogOutDialogIconBackground = Color(0xFFF6DDE8),
+        profileLogOutDialogIconTint = Color(0xFFE8457C),
+        profileLogOutDialogButtonBackground = Color(0xFFE8457C),
+        profileLogOutDialogButtonLabel = Color(0xFFFFFFFF),
         isDark = false,
     )
 
@@ -66,6 +70,10 @@ object WordPracticeColors {
         invButton = Color(0xFFF6DDE8),
         invFavorite = Color(0xFFE8457C),
         sheetScrim = Color(0x8C1B1426),
+        profileLogOutDialogIconBackground = Color(0xFF2E2350),
+        profileLogOutDialogIconTint = Color(0xFFE8457C),
+        profileLogOutDialogButtonBackground = Color(0xFFE8457C),
+        profileLogOutDialogButtonLabel = Color(0xFFFFFFFF),
         isDark = true,
     )
 }

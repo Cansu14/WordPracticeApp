@@ -91,6 +91,97 @@ object WordPracticeShadows {
     }
 
     @Composable
+    fun Modifier.profileCard(): Modifier {
+        val colors = WordPracticeTheme.colors
+        val shape = RoundedCornerShape(WordPracticeRadii.xl)
+        return if (colors.isDark) {
+            shadow(
+                elevation = 8.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.text1.copy(alpha = WordPracticeOpacities.profileCardShadow),
+                spotColor = colors.text1.copy(alpha = WordPracticeOpacities.profileCardShadow),
+            )
+        } else {
+            wordPracticeElevationShadow(
+                shape = shape,
+                elevation = 12.dp,
+                alpha = WordPracticeOpacities.profileCardShadow,
+                color = colors.primary,
+            )
+        }
+    }
+
+    /** Profile theme picker track — soft shadow outside the white pill (light: grape). */
+    @Composable
+    fun Modifier.profileThemePickerTrackShadow(): Modifier {
+        val colors = WordPracticeTheme.colors
+        val shape = RoundedCornerShape(WordPracticeRadii.pill)
+        return if (colors.isDark) {
+            shadow(
+                elevation = 6.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.text1.copy(alpha = 0.22f),
+                spotColor = colors.text1.copy(alpha = 0.22f),
+            )
+        } else {
+            wordPracticeElevationShadow(
+                shape = shape,
+                elevation = 10.dp,
+                alpha = 0.18f,
+                color = colors.primary,
+            )
+        }
+    }
+
+    /** Practice results card shadow — light matches [heroCard] grape glow; dark uses profile elevation. */
+    @Composable
+    fun Modifier.profilePracticeResultsCardShadow(): Modifier {
+        val colors = WordPracticeTheme.colors
+        val shape = RoundedCornerShape(WordPracticeRadii.xl)
+        return if (colors.isDark) {
+            shadow(
+                elevation = 8.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.text1.copy(alpha = WordPracticeOpacities.profileCardShadow),
+                spotColor = colors.text1.copy(alpha = WordPracticeOpacities.profileCardShadow),
+            )
+        } else {
+            shadow(
+                elevation = 10.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.primary.copy(alpha = 0.25f),
+                spotColor = colors.primary.copy(alpha = 0.25f),
+            )
+        }
+    }
+
+    @Composable
+    fun Modifier.profileAvatarHalo(): Modifier {
+        val colors = WordPracticeTheme.colors
+        val shape = androidx.compose.foundation.shape.CircleShape
+        return if (colors.isDark) {
+            shadow(
+                elevation = 6.dp,
+                shape = shape,
+                clip = false,
+                ambientColor = colors.primaryContainer.copy(alpha = WordPracticeOpacities.profileAvatarShadow),
+                spotColor = colors.primaryContainer.copy(alpha = WordPracticeOpacities.profileAvatarShadow),
+            )
+        } else {
+            wordPracticeElevationShadow(
+                shape = shape,
+                elevation = 8.dp,
+                alpha = WordPracticeOpacities.profileAvatarShadow,
+                color = colors.primary,
+            )
+        }
+    }
+
+    @Composable
     fun Modifier.softCard(): Modifier {
         val colors = WordPracticeTheme.colors
         val shape = RoundedCornerShape(WordPracticeRadii.xl)

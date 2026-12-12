@@ -12,9 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
-import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.login.LoginScaffold
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -22,10 +21,9 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun RegisterLoading(
-    uiLanguage: UiLanguage,
     modifier: Modifier = Modifier,
 ) {
-    val strings = uiStrings(uiLanguage)
+    val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     LoginScaffold(modifier) {
         Column(
@@ -76,7 +74,7 @@ fun RegisterLoading(
 @Composable
 private fun RegisterLoadingPreviewLight() {
     RegisterPreviewTheme(dark = false) {
-        RegisterLoading(uiLanguage = UiLanguage.English)
+        RegisterLoading()
     }
 }
 
@@ -89,6 +87,6 @@ private fun RegisterLoadingPreviewLight() {
 @Composable
 private fun RegisterLoadingPreviewDark() {
     RegisterPreviewTheme(dark = true) {
-        RegisterLoading(uiLanguage = UiLanguage.English)
+        RegisterLoading()
     }
 }

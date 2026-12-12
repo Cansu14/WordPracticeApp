@@ -15,6 +15,10 @@ class SupabaseAuthRepository(
     override suspend fun hasActiveSession(): Boolean =
         client.auth.currentSessionOrNull() != null
 
+    override suspend fun signOut() {
+        client.auth.signOut()
+    }
+
     override suspend fun signUp(
         email: String,
         password: String,

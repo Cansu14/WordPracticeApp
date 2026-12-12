@@ -33,7 +33,7 @@ import com.example.wordpracticeapp.presentation.i18n.confirmPasswordErrorText
 import com.example.wordpracticeapp.presentation.i18n.emailErrorText
 import com.example.wordpracticeapp.presentation.i18n.passwordErrorText
 import com.example.wordpracticeapp.presentation.i18n.toRegisterDisplay
-import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.login.LoginScaffold
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterConfirmPasswordValidationError
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterEmailValidationError
@@ -46,7 +46,6 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun RegisterContent(
-    uiLanguage: UiLanguage,
     email: String,
     password: String,
     confirmPassword: String,
@@ -65,7 +64,7 @@ fun RegisterContent(
     onLogInClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val strings = uiStrings(uiLanguage)
+    val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val authDisplay = formError?.toRegisterDisplay(strings)
     val emailFieldError = fieldErrors.emailErrorText(strings) ?: authDisplay?.emailError
@@ -264,7 +263,6 @@ private fun RegisterContentPreviewDark() {
 @Composable
 private fun RegisterContentFormPreview() {
     RegisterContent(
-        uiLanguage = UiLanguage.English,
         email = "",
         password = "",
         confirmPassword = "",
@@ -287,7 +285,6 @@ private fun RegisterContentFormPreview() {
 @Composable
 private fun RegisterContentSubmittingPreviewBody() {
     RegisterContent(
-        uiLanguage = UiLanguage.Turkish,
         email = "you@example.com",
         password = "secret",
         confirmPassword = "secret",
@@ -315,7 +312,9 @@ private fun RegisterContentSubmittingPreviewBody() {
 )
 @Composable
 private fun RegisterContentSubmittingPreviewLight() {
-    RegisterPreviewTheme(dark = false) { RegisterContentSubmittingPreviewBody() }
+    RegisterPreviewTheme(dark = false, uiLanguage = UiLanguage.Turkish) {
+        RegisterContentSubmittingPreviewBody()
+    }
 }
 
 @Preview(
@@ -326,5 +325,7 @@ private fun RegisterContentSubmittingPreviewLight() {
 )
 @Composable
 private fun RegisterContentSubmittingPreviewDark() {
-    RegisterPreviewTheme(dark = true) { RegisterContentSubmittingPreviewBody() }
+    RegisterPreviewTheme(dark = true, uiLanguage = UiLanguage.Turkish) {
+        RegisterContentSubmittingPreviewBody()
+    }
 }

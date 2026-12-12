@@ -12,4 +12,12 @@ object WordPracticeOpacities {
     const val sheetDragHandle = 0.35f
 
     const val butterButtonPressedOverlay = 0.10f
+
+    /** Profile stat cards — soft primary glow (light theme). */
+    const val profileCardShadow = 0.20f
+
+    /** Profile avatar — light purple halo. */
+    const val profileAvatarShadow = 0.24f
+
+
 }

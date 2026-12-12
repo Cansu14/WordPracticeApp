@@ -4,7 +4,9 @@ import com.example.wordpracticeapp.domain.appearance.GetAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignInUseCaseImpl
+import com.example.wordpracticeapp.domain.auth.SignOutUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignUpUseCaseImpl
+import com.example.wordpracticeapp.domain.profile.GetProfileSummaryUseCaseImpl
 import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
@@ -30,7 +32,9 @@ val domainModule = module {
     factory { SaveUiLanguageUseCaseImpl(get()) }
     factory { HasActiveSessionUseCaseImpl(get()) }
     factory { SignInUseCaseImpl(get()) }
+    factory { SignOutUseCaseImpl(get()) }
     factory { SignUpUseCaseImpl(get(), get()) }
+    factory { GetProfileSummaryUseCaseImpl(get()) }
     factory { EnsureDemoPreviewUseCaseImpl(get()) }
     factory { GetHomeSummaryUseCaseImpl(get()) }
     factory { ToggleTodayWotdUseCaseImpl(get()) }

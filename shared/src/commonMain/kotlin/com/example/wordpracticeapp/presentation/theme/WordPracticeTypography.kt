@@ -24,6 +24,7 @@ object WordPracticeTypography {
     fun materialTypography(colors: WordPracticeColorTokens): Typography {
         val fredoka = WordPracticeFontFamily.fredoka
         val nunito = WordPracticeFontFamily.nunito
+        val nunitoExtraBold = WordPracticeFontFamily.nunitoExtraBold
         val wordHero = TextStyle(
             fontFamily = fredoka,
             fontWeight = FontWeight.SemiBold,
@@ -53,8 +54,8 @@ object WordPracticeTypography {
             headlineLarge = titleScreen,
             headlineMedium = wordCard,
             titleLarge = TextStyle(
-                fontFamily = nunito,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = nunitoExtraBold,
+                fontWeight = FontWeight.ExtraBold,
                 fontSize = 17.sp,
                 lineHeight = 24.sp,
                 color = colors.text1,
@@ -416,6 +417,195 @@ object WordPracticeTypography {
                 fontSize = 11.sp,
                 lineHeight = 14.sp,
                 color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Profile header name — Fredoka (design). */
+    val profileDisplayName: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Profile email — Nunito 14/20. */
+    val profileEmail: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Profile stat label (e.g. Total words). */
+    val profileStatLabel: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Profile stat value — Fredoka (matches word-card hero scale on profile). */
+    val profileStatValue: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 28.sp,
+                lineHeight = 32.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.text1,
+            ).uiTrimmed(trim = LineHeightStyle.Trim.LastLineBottom)
+        }
+
+    /** Profile “Preferences” heading. */
+    val profilePreferencesTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunitoExtraBold,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Practice results card — section title. */
+    val profilePracticeResultsTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunitoExtraBold,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 17.sp,
+                lineHeight = 23.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Practice results card — “%N correct” (primary / mor). */
+    val profilePracticePercent: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.primary,
+            ).uiTrimmed()
+        }
+
+    /** Practice results — bold count (e.g. 312). */
+    val profilePracticeStatCount: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Practice results — suffix (Correct / Wrong); matches [profilePracticeStatCount]. */
+    val profilePracticeStatSuffix: TextStyle
+        @Composable get() = profilePracticeStatCount
+
+    /** Theme / language field labels on profile. */
+    val profilePreferenceLabel: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Segmented control segment label on profile. */
+    val profileSegmentLabel: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+        ).uiTrimmed()
+
+    /** Theme picker — unselected segment (Light / Dark / System). */
+    val profileThemeSegmentLabel: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            lineHeight = 18.sp,
+        ).uiTrimmed()
+
+    /** Theme picker — selected segment (icon + label). */
+    val profileThemeSegmentLabelSelected: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunitoExtraBold,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 14.sp,
+            lineHeight = 18.sp,
+        ).uiTrimmed()
+
+    /** Notifications row title. */
+    val profileNotificationTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Notifications row subtitle on profile. */
+    val profileNotificationSubtitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Log out action label. */
+    val profileLogOut: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.favorite,
             ).uiTrimmed()
         }
 

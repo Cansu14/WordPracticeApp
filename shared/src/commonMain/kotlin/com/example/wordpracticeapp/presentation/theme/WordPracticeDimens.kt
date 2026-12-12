@@ -96,4 +96,41 @@ object WordPracticeDimens {
         primaryButtonHeight + addWordFooterBottom + 12.dp
     val addWordFieldGap = WordPracticeSpacing.space4
     val addWordCategorySectionTop = WordPracticeSpacing.space5
+    val profileHeaderTop = homeHeaderTop
+    val profileAvatarSize = 72.dp
+    val profileAvatarIconSize = 34.dp
+    val profileStatIconContainer = 44.dp
+    val profileTotalWordsIconSize = 24.dp
+    /** Matches home practice goal card inset (`homePracticeCardPadding`). */
+    val profileTotalWordsCardPadding = homePracticeCardPadding
+    val profileTotalWordsContentGap = homePracticeCardPadding
+    val profileTotalWordsLabelToValueGap = 2.dp
+    val profileTotalWordsDecorationSize = 120.dp
+    /** Matches home practice goal card orb offset (`HomePracticeSummaryCard`). */
+    val profileTotalWordsDecorationOffsetX = 30.dp
+    val profileTotalWordsDecorationOffsetY = (-34).dp
+    val profileSegmentedHeight = touchMin
+    val profileSegmentIconSlot = 16.dp
+    val profileThemeSegmentedHeight = 52.dp
+    val profileThemeSegmentIconSlot = 18.dp
+    val profileNotificationsIconContainer = 40.dp
+    val profileNotificationsIconSize = 20.dp
+    val profileNotificationsCardPaddingHorizontal = WordPracticeSpacing.space4
+    val profileNotificationsCardPaddingVertical = WordPracticeSpacing.space3
+    val profilePreferencesSectionTop = WordPracticeSpacing.space3
+    val profilePreferencesBeforeLogOutGap = WordPracticeSpacing.space1
+    val profilePracticeBarHeight = 14.dp
+    val profilePracticeBarSegmentGap = 2.dp
+    val profilePracticeStatIconSize = 16.dp
+    /** Lifts check/cross icons to align with stat label cap height (trimmed Nunito line box). */
+    val profilePracticeStatIconOffsetY = (-2).dp
+    val profilePracticeTitleToBarGap = WordPracticeSpacing.space2
+    val profileScrollBottom = WordPracticeSpacing.space4
+    val profileCardPadding = WordPracticeSpacing.space5
+    val confirmDialogPadding = WordPracticeSpacing.space5
+    val profileLogOutDialogHorizontalMargin = WordPracticeSpacing.space3
+    val profileLogOutDialogPadding = WordPracticeSpacing.space5
+    val profileLogOutDialogIconCircleSize = profileStatIconContainer
+    val profileLogOutDialogIconToTitleGap = WordPracticeSpacing.space4
+    val profileLogOutIconSize = 20.dp
 }

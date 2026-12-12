@@ -10,16 +10,11 @@ class RegisterReducer : Reducer<RegisterIntent, RegisterState, RegisterEffect> {
         intent: RegisterIntent,
     ): Pair<RegisterState, RegisterEffect?> = when (intent) {
         RegisterIntent.Opened -> state.copy(
-            status = RegisterStatus.Loading,
+            status = RegisterStatus.Ready(),
             email = "",
             password = "",
             confirmPassword = "",
             showPassword = false,
-        ) to null
-
-        is RegisterIntent.UiLanguageLoaded -> state.copy(
-            uiLanguage = intent.language,
-            status = RegisterStatus.Ready(),
         ) to null
 
         is RegisterIntent.EmailChanged -> {

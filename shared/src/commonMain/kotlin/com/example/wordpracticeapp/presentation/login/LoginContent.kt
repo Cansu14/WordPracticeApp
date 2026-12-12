@@ -27,10 +27,10 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeEyeIcon
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeIconTextField
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeLockIcon
+import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.emailErrorText
 import com.example.wordpracticeapp.presentation.i18n.passwordErrorText
 import com.example.wordpracticeapp.presentation.i18n.toLoginDisplay
-import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginEmailValidationError
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginFieldErrors
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginPasswordValidationError
@@ -41,7 +41,6 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun LoginContent(
-    uiLanguage: UiLanguage,
     email: String,
     password: String,
     showPassword: Boolean,
@@ -56,7 +55,7 @@ fun LoginContent(
     onCreateAccountClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val strings = uiStrings(uiLanguage)
+    val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val authDisplay = formError?.toLoginDisplay(strings)
     val emailFieldError = fieldErrors.emailErrorText(strings) ?: authDisplay?.emailError
@@ -191,7 +190,6 @@ fun LoginContent(
 @Composable
 private fun LoginContentFormPreview() {
     LoginContent(
-        uiLanguage = UiLanguage.English,
         email = "",
         password = "",
         showPassword = false,
@@ -210,7 +208,6 @@ private fun LoginContentFormPreview() {
 @Composable
 private fun LoginContentSubmittingPreviewBody() {
     LoginContent(
-        uiLanguage = UiLanguage.Turkish,
         email = "you@example.com",
         password = "secret",
         showPassword = false,
@@ -229,7 +226,6 @@ private fun LoginContentSubmittingPreviewBody() {
 @Composable
 private fun LoginContentValidationPreviewBody() {
     LoginContent(
-        uiLanguage = UiLanguage.English,
         email = "",
         password = "",
         showPassword = true,
@@ -251,7 +247,6 @@ private fun LoginContentValidationPreviewBody() {
 @Composable
 private fun LoginContentAuthErrorPreviewBody() {
     LoginContent(
-        uiLanguage = UiLanguage.English,
         email = "you@example.com",
         password = "wrong",
         showPassword = false,
@@ -297,7 +292,9 @@ private fun LoginContentPreviewDark() {
 )
 @Composable
 private fun LoginContentSubmittingPreviewLight() {
-    LoginPreviewTheme(dark = false) { LoginContentSubmittingPreviewBody() }
+    LoginPreviewTheme(dark = false, uiLanguage = UiLanguage.Turkish) {
+        LoginContentSubmittingPreviewBody()
+    }
 }
 
 @Preview(
@@ -308,7 +305,9 @@ private fun LoginContentSubmittingPreviewLight() {
 )
 @Composable
 private fun LoginContentSubmittingPreviewDark() {
-    LoginPreviewTheme(dark = true) { LoginContentSubmittingPreviewBody() }
+    LoginPreviewTheme(dark = true, uiLanguage = UiLanguage.Turkish) {
+        LoginContentSubmittingPreviewBody()
+    }
 }
 
 @Preview(
