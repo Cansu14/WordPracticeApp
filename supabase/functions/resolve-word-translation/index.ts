@@ -5,7 +5,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 }
 
-type ResolveBody = { term?: string }
+type ResolveBody = { term?: string; persist?: boolean }
 
 type PoolRow = { id: string; term: string; translation: string }
 
@@ -100,6 +100,7 @@ Deno.serve(async (req) => {
   if (term.length === 0) {
     return jsonResponse({ error: "term required" }, 400)
   }
+  const persist = body.persist !== false
 
   const admin = createClient(supabaseUrl, serviceRoleKey)
 
@@ -120,6 +121,14 @@ Deno.serve(async (req) => {
   const translation = await translateEnToTr(term, googleKey)
   if (!translation) {
     return jsonResponse({ status: "missing" })
+  }
+
+  if (!persist) {
+    return jsonResponse({
+      status: "resolved",
+      translation,
+      pool_word_id: null,
+    })
   }
 
   const { data: inserted, error: insertError } = await admin

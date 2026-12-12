@@ -17,6 +17,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesReadyContent
@@ -88,6 +90,16 @@ fun EditCategoriesContent(
                 .padding(horizontal = horizontal)
                 .padding(top = headerTop),
         )
+        content.actionError?.let { error ->
+            WordPracticeActionErrorBanner(
+                error = error,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset)
+                    .padding(bottom = WordPracticeDimens.editCategoriesActionErrorAboveFooter)
+                    .navigationBarsPadding(),
+            )
+        }
         WordPracticeButterButton(
             text = strings.editCategoriesAddLabel,
             onClick = onAddCategoryClick,
@@ -144,6 +156,30 @@ private fun EditCategoriesContentPreviewDark() {
                     EditCategoryRow(id = "2", name = "Personality", wordCount = 2),
                 ),
                 deletingCategoryIds = setOf("1"),
+            ),
+            onBackClick = {},
+            onAddCategoryClick = {},
+            onDeleteCategoryClick = {},
+        )
+    }
+}
+
+@Preview(
+    name = "Edit categories delete error — light",
+    widthDp = EDIT_CATEGORIES_PREVIEW_WIDTH_DP,
+    heightDp = EDIT_CATEGORIES_PREVIEW_HEIGHT_DP,
+    showBackground = true,
+)
+@Composable
+private fun EditCategoriesContentDeleteErrorPreviewLight() {
+    EditCategoriesPreviewTheme(dark = false) {
+        EditCategoriesContent(
+            content = EditCategoriesReadyContent(
+                categories = listOf(
+                    EditCategoryRow(id = "1", name = "Time", wordCount = 1),
+                    EditCategoryRow(id = "2", name = "Personality", wordCount = 2),
+                ),
+                actionError = WordActionError.DeleteCategoryFailed("1"),
             ),
             onBackClick = {},
             onAddCategoryClick = {},

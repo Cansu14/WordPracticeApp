@@ -37,6 +37,10 @@ object WordPracticeColors {
         profileLogOutDialogIconTint = Color(0xFFE8457C),
         profileLogOutDialogButtonBackground = Color(0xFFE8457C),
         profileLogOutDialogButtonLabel = Color(0xFFFFFFFF),
+        shimmerBase = Color(0xFFE9D7E8),
+        shimmerHighlight = Color(0xFFF7ECF4),
+        shimmerOnHeroBase = Color(0xFF8B6FE3),
+        shimmerOnHeroHighlight = Color(0xFFA992F0),
         isDark = false,
     )
 
@@ -74,6 +78,10 @@ object WordPracticeColors {
         profileLogOutDialogIconTint = Color(0xFFE8457C),
         profileLogOutDialogButtonBackground = Color(0xFFE8457C),
         profileLogOutDialogButtonLabel = Color(0xFFFFFFFF),
+        shimmerBase = Color(0xFF3A2D52),
+        shimmerHighlight = Color(0xFF4A3B6A),
+        shimmerOnHeroBase = Color(0xFF4E3C8A),
+        shimmerOnHeroHighlight = Color(0xFF6351A3),
         isDark = true,
     )
 }

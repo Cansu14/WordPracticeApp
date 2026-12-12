@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.presentation.words.viewmodel
 import com.example.wordpracticeapp.domain.words.LibraryCategory
 import com.example.wordpracticeapp.domain.words.LibraryWord
 import com.example.wordpracticeapp.domain.words.WordsLibrary
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 import kotlin.test.Test
 import kotlin.test.assertNotNull
@@ -87,6 +88,37 @@ class WordsReducerTest {
         ).first
         val ready = withDeleting.status as WordsStatus.Ready
         assertTrue(ready.content.deletingWordIds.isEmpty())
+    }
+
+    @Test
+    fun deleteWordFailed_setsActionError() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val deleting = reducer.reduce(loaded, WordsIntent.DeleteWordClicked("w1")).first
+        val (next, _) = reducer.reduce(deleting, WordsIntent.DeleteWordFailed("w1"))
+        val ready = next.status as WordsStatus.Ready
+        assertTrue(ready.content.deletingWordIds.isEmpty())
+        assertEquals(WordActionError.DeleteFailed("w1"), ready.content.actionError)
+    }
+
+    @Test
+    fun loadSucceeded_preservesActionError() {
+        val withError = reducer.reduce(
+            WordsState(
+                status = WordsStatus.Ready(
+                    WordsReadyContent(
+                        allWords = emptyList(),
+                        categories = emptyList(),
+                        searchQuery = "",
+                        categoryFilter = WordsCategoryFilter.All,
+                        visibleWords = emptyList(),
+                        actionError = WordActionError.DeleteFailed("w1"),
+                    ),
+                ),
+            ),
+            WordsIntent.LoadSucceeded(library),
+        ).first
+        val ready = withError.status as WordsStatus.Ready
+        assertEquals(WordActionError.DeleteFailed("w1"), ready.content.actionError)
     }
 
     @Test

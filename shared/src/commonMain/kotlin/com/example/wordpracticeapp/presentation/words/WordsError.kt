@@ -1,32 +1,29 @@
 package com.example.wordpracticeapp.presentation.words
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.domain.language.UiLanguage
-import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticePrimaryButton
+import com.example.wordpracticeapp.domain.words.WordsLoadError
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
-import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.i18n.wordsLoadErrorMessage
-import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
+import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun WordsError(
     error: WordsLoadError,
-    onRetryClick: () -> Unit,
     onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -40,20 +37,27 @@ fun WordsError(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = WordPracticeSpacing.space5),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .fillMaxWidth()
+                .padding(
+                    top = WordPracticeDimens.wordsHeaderTop,
+                    start = WordPracticeDimens.screenHorizontal,
+                    end = WordPracticeDimens.screenHorizontal,
+                ),
         ) {
             Text(
-                text = strings.wordsLoadErrorMessage(error),
-                style = WordPracticeTypography.loginSubtitle,
-                color = colors.text2,
+                text = strings.wordsScreenTitle,
+                style = WordPracticeTypography.wordsScreenTitle,
             )
-            WordPracticePrimaryButton(
-                text = strings.homeRetryLabel,
-                onClick = onRetryClick,
-                modifier = Modifier.padding(top = WordPracticeSpacing.space4),
-            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+            ) {
+                WordPracticeUnknownErrorContent(
+                    message = strings.wordsLoadErrorMessage(error),
+                )
+            }
         }
         WordPracticeBottomNav(
             selectedTab = WordPracticeMainTab.Words,
@@ -67,16 +71,25 @@ fun WordsError(
     widthDp = WORDS_PREVIEW_WIDTH_DP,
     heightDp = WORDS_PREVIEW_HEIGHT_DP,
     showBackground = true,
+    backgroundColor = 0xFFFFF7F2,
 )
 @Composable
-private fun WordsErrorPreview() {
+internal fun WordsErrorPreviewLight() {
     WordsPreviewTheme(dark = false) {
-        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
-            WordsError(
-                error = WordsLoadError.Network,
-                onRetryClick = {},
-                onBottomTabSelected = {},
-            )
-        }
+        WordsError(error = WordsLoadError.Unknown(), onBottomTabSelected = {})
+    }
+}
+
+@Preview(
+    name = "Words error — dark",
+    widthDp = WORDS_PREVIEW_WIDTH_DP,
+    heightDp = WORDS_PREVIEW_HEIGHT_DP,
+    showBackground = true,
+    backgroundColor = 0xFF1B1426,
+)
+@Composable
+internal fun WordsErrorPreviewDark() {
+    WordsPreviewTheme(dark = true) {
+        WordsError(error = WordsLoadError.Unknown(), onBottomTabSelected = {})
     }
 }

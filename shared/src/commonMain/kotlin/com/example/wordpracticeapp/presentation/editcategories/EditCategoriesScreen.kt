@@ -36,7 +36,10 @@ fun EditCategoriesScreen(
     }
 
     when (val status = state.status) {
-        EditCategoriesStatus.Loading -> EditCategoriesLoading(modifier.fillMaxSize())
+        EditCategoriesStatus.Loading -> EditCategoriesLoading(
+            onBackClick = { viewModel.sendIntent(EditCategoriesIntent.BackClicked) },
+            modifier = modifier.fillMaxSize(),
+        )
 
         is EditCategoriesStatus.Ready -> {
             val sheet = status.content.addCategorySheet
@@ -61,7 +64,6 @@ fun EditCategoriesScreen(
         is EditCategoriesStatus.Error -> EditCategoriesError(
             error = status.error,
             onBackClick = { viewModel.sendIntent(EditCategoriesIntent.BackClicked) },
-            onRetryClick = { viewModel.sendIntent(EditCategoriesIntent.RetryClicked) },
             modifier = modifier.fillMaxSize(),
         )
     }

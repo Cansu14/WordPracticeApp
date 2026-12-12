@@ -31,6 +31,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.wordpracticeapp.domain.home.DailyPracticeGoal
 import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeWordCard
@@ -72,62 +74,79 @@ fun HomeContent(
             .fillMaxSize()
             .background(colors.bg),
     ) {
-        Column(
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(
-                    top = WordPracticeDimens.homeHeaderTop,
-                    start = WordPracticeDimens.screenHorizontal,
-                    end = WordPracticeDimens.screenHorizontal,
-                    bottom = WordPracticeSpacing.space4,
-                ),
-            verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.homeSectionGap),
+                .fillMaxWidth(),
         ) {
-            Text(
-                text = strings.homeHeadline,
-                style = WordPracticeTypography.loginTitle,
-            )
-            HomeWordOfTheDayCard(
-                term = content.wordOfTheDayTerm,
-                translation = content.wordOfTheDayTranslation,
-                inMyWords = content.wotdInMyWords,
-                actionInFlight = content.wotdToggleInFlight,
-                onActionClick = onWotdActionClick,
-            )
-            HomePracticeSummaryCard(
-                completedSessions = content.dailyPracticeCount,
-                goalSessions = goal,
-                remainingLabel = strings.homePracticeRemainingLabel(remaining),
-                onClick = onPracticeSummaryClick,
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space1)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        top = WordPracticeDimens.homeHeaderTop,
+                        start = WordPracticeDimens.screenHorizontal,
+                        end = WordPracticeDimens.screenHorizontal,
+                        bottom = WordPracticeSpacing.space4,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.homeSectionGap),
+            ) {
                 Text(
-                    text = strings.homeRecentlyAddedTitle,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(WordPracticeDimens.touchMin),
-                    style = WordPracticeTypography.homeSectionTitle,
+                    text = strings.homeHeadline,
+                    style = WordPracticeTypography.loginTitle,
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3)) {
-                    content.recentWords.forEach { word ->
-                        val deleting = content.deletingWordIds.contains(word.id)
-                        val cardEnabled = !deleting &&
-                            !content.wotdToggleInFlight &&
-                            content.setCategoryLaunch == null
-                        WordPracticeWordCard(
-                            term = word.term,
-                            translation = strings.wordTranslationDisplay(word.translation),
-                            categoryName = word.categoryName,
-                            deleteContentDescription = strings.homeDeleteWordLabel,
-                            deleteEnabled = cardEnabled,
-                            deleteInFlight = deleting,
-                            cardClickEnabled = cardEnabled,
-                            onCardClick = { onWordCardClick(word.id) },
-                            onDeleteClick = { onDeleteWordClick(word.id) },
-                        )
+                HomeWordOfTheDayCard(
+                    term = content.wordOfTheDayTerm,
+                    translation = content.wordOfTheDayTranslation,
+                    inMyWords = content.wotdInMyWords,
+                    actionInFlight = content.wotdToggleInFlight,
+                    onActionClick = onWotdActionClick,
+                )
+                HomePracticeSummaryCard(
+                    completedSessions = content.dailyPracticeCount,
+                    goalSessions = goal,
+                    remainingLabel = strings.homePracticeRemainingLabel(remaining),
+                    onClick = onPracticeSummaryClick,
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space1)) {
+                    Text(
+                        text = strings.homeRecentlyAddedTitle,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(WordPracticeDimens.touchMin),
+                        style = WordPracticeTypography.homeSectionTitle,
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3)) {
+                        content.recentWords.forEach { word ->
+                            val deleting = content.deletingWordIds.contains(word.id)
+                            val cardEnabled = !deleting &&
+                                !content.wotdToggleInFlight &&
+                                content.setCategoryLaunch == null
+                            WordPracticeWordCard(
+                                term = word.term,
+                                translation = strings.wordTranslationDisplay(word.translation),
+                                categoryName = word.categoryName,
+                                deleteContentDescription = strings.homeDeleteWordLabel,
+                                deleteEnabled = cardEnabled,
+                                deleteInFlight = deleting,
+                                cardClickEnabled = cardEnabled,
+                                onCardClick = { onWordCardClick(word.id) },
+                                onDeleteClick = { onDeleteWordClick(word.id) },
+                            )
+                        }
                     }
                 }
+            }
+            content.actionError?.let { error ->
+                WordPracticeActionErrorBanner(
+                    error = error,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(
+                            horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset,
+                            vertical = WordPracticeDimens.actionErrorBannerBottomGap,
+                        ),
+                )
             }
         }
         WordPracticeBottomNav(
@@ -367,6 +386,30 @@ private fun HomeContentWotdAddedPreviewLight() {
         CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
             HomeContent(
                 content = previewHomeReadyContent().copy(wotdInMyWords = true),
+                onWotdActionClick = {},
+                onPracticeSummaryClick = {},
+                onWordCardClick = {},
+                onDeleteWordClick = {},
+                onBottomTabSelected = {},
+            )
+        }
+    }
+}
+
+@Preview(
+    name = "Home action error — light",
+    widthDp = HOME_PREVIEW_WIDTH_DP,
+    heightDp = HOME_PREVIEW_HEIGHT_DP,
+    showBackground = true,
+)
+@Composable
+private fun HomeContentActionErrorPreviewLight() {
+    HomePreviewTheme(dark = false) {
+        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
+            HomeContent(
+                content = previewHomeReadyContent().copy(
+                    actionError = WordActionError.AddFailed,
+                ),
                 onWotdActionClick = {},
                 onPracticeSummaryClick = {},
                 onWordCardClick = {},

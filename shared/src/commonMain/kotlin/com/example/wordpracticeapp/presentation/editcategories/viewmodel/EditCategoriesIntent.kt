@@ -8,8 +8,6 @@ import com.example.wordpracticeapp.domain.words.WordsLoadError
 sealed class EditCategoriesIntent : Reducer.Intent {
     data object Opened : EditCategoriesIntent()
 
-    data object RetryClicked : EditCategoriesIntent()
-
     data class LoadSucceeded(val categories: List<UserCategoryWithWordCount>) : EditCategoriesIntent()
 
     data class LoadFailed(val error: WordsLoadError) : EditCategoriesIntent()
@@ -29,4 +27,6 @@ sealed class EditCategoriesIntent : Reducer.Intent {
     data class DeleteCategoryClicked(val categoryId: String) : EditCategoriesIntent()
 
     data class DeleteCategoryFailed(val categoryId: String) : EditCategoriesIntent()
+
+    data object ActionErrorDismissed : EditCategoriesIntent()
 }

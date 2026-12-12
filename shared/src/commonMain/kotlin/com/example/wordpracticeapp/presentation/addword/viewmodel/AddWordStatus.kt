@@ -36,7 +36,7 @@ sealed interface TranslationPreviewState {
     data class Resolved(
         val forTerm: String,
         val translation: String,
-        val poolWordId: String,
+        val poolWordId: String?,
     ) : TranslationPreviewState
 
     data class Missing(val forTerm: String) : TranslationPreviewState

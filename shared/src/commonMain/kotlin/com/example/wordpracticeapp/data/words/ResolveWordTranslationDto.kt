@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal data class ResolveWordTranslationRequest(
     val term: String,
+    val persist: Boolean = true,
 )
 
 @Serializable

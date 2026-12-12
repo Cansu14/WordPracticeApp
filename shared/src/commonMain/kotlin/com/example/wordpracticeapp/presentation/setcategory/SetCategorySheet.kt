@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,11 +28,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordpracticeapp.domain.setcategory.SetCategoryLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSheetLoadErrorCard
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerBone
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.setCategoryLoadErrorMessage
 import com.example.wordpracticeapp.presentation.i18n.setCategorySaveErrorMessage
@@ -177,9 +180,11 @@ internal fun SetCategorySheetLayout(
                 onCategoryToggle = onCategoryToggle,
                 modifier = Modifier.fillMaxSize(),
             )
-            SetCategoryChipsScrollFade(
-                modifier = Modifier.align(Alignment.BottomCenter),
-            )
+            if (categoriesState is SetCategoryCategoriesState.Ready) {
+                SetCategoryChipsScrollFade(
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
+            }
         }
         SetCategorySheetActions(
             saveEnabled = categoriesState is SetCategoryCategoriesState.Ready,
@@ -221,20 +226,15 @@ private fun SetCategorySheetActions(
     val colors = WordPracticeTheme.colors
     Column(modifier = Modifier.fillMaxWidth()) {
         if (saveError != null) {
-            Text(
-                text = strings.setCategorySaveErrorMessage(saveError),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = WordPracticeSpacing.space2),
-                style = WordPracticeTypography.setCategoryErrorBody,
-                color = colors.text2,
-                textAlign = TextAlign.Center,
+            WordPracticeSheetLoadErrorCard(
+                message = strings.setCategorySaveErrorMessage(saveError),
+                modifier = Modifier.padding(top = WordPracticeSpacing.space2),
             )
         }
         WordPracticeButterButton(
             text = strings.setCategorySaveLabel,
             onClick = onSaveClick,
-            enabled = saveEnabled,
+            enabled = saveEnabled && saveError == null,
             loading = saveLoading,
             modifier = Modifier.padding(top = WordPracticeSpacing.space2),
         )
@@ -267,26 +267,20 @@ private fun SetCategoryChipsSection(
     Box(modifier = modifier.fillMaxSize()) {
         when (categoriesState) {
             SetCategoryCategoriesState.Loading -> {
-                CircularProgressIndicator(
+                SetCategoryChipsLoading(
                     modifier = Modifier
-                        .align(Alignment.Center)
-                        .height(28.dp)
-                        .width(28.dp),
-                    color = WordPracticeTheme.colors.primary,
-                    strokeWidth = 2.dp,
+                        .fillMaxWidth()
+                        .padding(top = WordPracticeSpacing.space3),
                 )
             }
 
             is SetCategoryCategoriesState.Error -> {
                 val strings = LocalUiStrings.current
-                Text(
-                    text = strings.setCategoryLoadErrorMessage(categoriesState.error),
+                WordPracticeSheetLoadErrorCard(
+                    message = strings.setCategoryLoadErrorMessage(categoriesState.error),
                     modifier = Modifier
-                        .align(Alignment.Center)
-                        .fillMaxWidth()
-                        .padding(horizontal = WordPracticeSpacing.space4),
-                    style = WordPracticeTypography.setCategoryErrorBody,
-                    textAlign = TextAlign.Center,
+                        .align(Alignment.TopCenter)
+                        .padding(top = WordPracticeSpacing.space3),
                 )
             }
 
@@ -311,4 +305,32 @@ private fun SetCategoryChipsSection(
             }
         }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SetCategoryChipsLoading(modifier: Modifier = Modifier) {
+    WordPracticeShimmerHost {
+        FlowRow(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+        ) {
+            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthMedium)
+            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthLong)
+            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthShort)
+            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthLong)
+            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthMedium)
+        }
+    }
+}
+
+@Composable
+private fun SetCategoryLoadingChip(width: Dp) {
+    WordPracticeShimmerBone(
+        modifier = Modifier
+            .width(width)
+            .height(WordPracticeDimens.chipHeight),
+        shape = RoundedCornerShape(WordPracticeRadii.chip),
+    )
 }

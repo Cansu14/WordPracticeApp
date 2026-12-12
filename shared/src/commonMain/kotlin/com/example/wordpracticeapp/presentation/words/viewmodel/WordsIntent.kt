@@ -11,8 +11,6 @@ sealed class WordsIntent : Reducer.Intent {
 
     data object ScreenResumed : WordsIntent()
 
-    data object RetryClicked : WordsIntent()
-
     data class LoadSucceeded(val library: WordsLibrary) : WordsIntent()
 
     data class LoadFailed(val error: WordsLoadError) : WordsIntent()
@@ -24,6 +22,8 @@ sealed class WordsIntent : Reducer.Intent {
     data class DeleteWordClicked(val wordId: String) : WordsIntent()
 
     data class DeleteWordFailed(val wordId: String) : WordsIntent()
+
+    data object ActionErrorDismissed : WordsIntent()
 
     data object AddWordClicked : WordsIntent()
 

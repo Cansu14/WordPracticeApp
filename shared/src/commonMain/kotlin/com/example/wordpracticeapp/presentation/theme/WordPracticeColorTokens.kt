@@ -44,6 +44,10 @@ data class WordPracticeColorTokens(
     /** Log out confirm — primary action fill (fixed across themes). */
     val profileLogOutDialogButtonBackground: Color,
     val profileLogOutDialogButtonLabel: Color,
+    val shimmerBase: Color,
+    val shimmerHighlight: Color,
+    val shimmerOnHeroBase: Color,
+    val shimmerOnHeroHighlight: Color,
     val isDark: Boolean,
 ) {
     val profileAvatarIconTint: Color

@@ -37,7 +37,10 @@ fun AddWordScreen(
     }
 
     when (val status = state.status) {
-        AddWordStatus.Loading -> AddWordLoading(modifier.fillMaxSize())
+        AddWordStatus.Loading -> AddWordLoading(
+            onBackClick = { viewModel.sendIntent(AddWordIntent.BackClicked) },
+            modifier = modifier.fillMaxSize(),
+        )
 
         is AddWordStatus.Ready -> {
             val content = status.content
@@ -73,7 +76,6 @@ fun AddWordScreen(
         is AddWordStatus.Error -> AddWordError(
             error = status.error,
             onBackClick = { viewModel.sendIntent(AddWordIntent.BackClicked) },
-            onRetryClick = { viewModel.sendIntent(AddWordIntent.RetryClicked) },
             modifier = modifier.fillMaxSize(),
         )
     }

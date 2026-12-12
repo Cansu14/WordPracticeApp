@@ -8,7 +8,7 @@ sealed interface PendingSave {
     data class WithTranslation(
         val term: String,
         val translation: String,
-        val poolWordId: String,
+        val poolWordId: String?,
         val categoryId: String?,
     ) : PendingSave
 

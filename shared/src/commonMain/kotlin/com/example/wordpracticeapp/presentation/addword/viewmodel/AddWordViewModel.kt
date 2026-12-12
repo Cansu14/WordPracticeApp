@@ -6,6 +6,7 @@ import com.example.wordpracticeapp.common.network.isLikelyNetworkError
 import com.example.wordpracticeapp.domain.addword.CreateWordError
 import com.example.wordpracticeapp.domain.addword.CreateUserWordParams
 import com.example.wordpracticeapp.domain.addword.CreateUserWordUseCaseImpl
+import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationParams
 import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.WordTranslationResolveResult
 import com.example.wordpracticeapp.domain.addword.toCreateWordError
@@ -37,9 +38,7 @@ class AddWordViewModel(
     override fun sendIntent(event: AddWordIntent) {
         super.sendIntent(event)
         when (event) {
-            AddWordIntent.Opened,
-            AddWordIntent.RetryClicked,
-            -> loadCategories()
+            AddWordIntent.Opened -> loadCategories()
 
             is AddWordIntent.TermChanged -> scheduleTranslationPreview()
 
@@ -58,12 +57,23 @@ class AddWordViewModel(
         when (val pending = ready.content.pendingSave) {
             null -> Unit
 
-            is PendingSave.WithTranslation -> persistUserWord(
-                term = pending.term,
-                translation = pending.translation,
-                sourcePoolWordId = pending.poolWordId,
-                categoryId = pending.categoryId,
-            )
+            is PendingSave.WithTranslation -> {
+                val poolId = pending.poolWordId
+                if (poolId != null) {
+                    persistUserWord(
+                        term = pending.term,
+                        translation = pending.translation,
+                        sourcePoolWordId = poolId,
+                        categoryId = pending.categoryId,
+                    )
+                } else {
+                    persistResolvedTranslation(
+                        term = pending.term,
+                        fallbackTranslation = pending.translation,
+                        categoryId = pending.categoryId,
+                    )
+                }
+            }
 
             is PendingSave.WithoutTranslation -> persistUserWord(
                 term = pending.term,
@@ -94,7 +104,11 @@ class AddWordViewModel(
             if (latestTerm.isEmpty() || !latestTerm.equals(term, ignoreCase = true)) return@launch
 
             sendIntent(AddWordIntent.TranslationPreviewLoading(latestTerm))
-            runCatching { resolveWordTranslation(latestTerm).first() }
+            runCatching {
+                resolveWordTranslation(
+                    ResolveWordTranslationParams(term = latestTerm, persist = false),
+                ).first()
+            }
                 .onSuccess { result ->
                     when (result) {
                         is WordTranslationResolveResult.Resolved -> {
@@ -120,7 +134,11 @@ class AddWordViewModel(
 
     private fun resolveThenPersist(term: String, categoryId: String?) {
         viewModelScope.launch {
-            runCatching { resolveWordTranslation(term).first() }
+            runCatching {
+                resolveWordTranslation(
+                    ResolveWordTranslationParams(term = term, persist = true),
+                ).first()
+            }
                 .onSuccess { result ->
                     when (result) {
                         is WordTranslationResolveResult.Resolved -> {
@@ -134,6 +152,48 @@ class AddWordViewModel(
 
                         WordTranslationResolveResult.Missing -> {
                             sendIntent(AddWordIntent.SaveResolveMissing)
+                        }
+                    }
+                }
+                .onFailure { throwable ->
+                    val error = when {
+                        throwable.isLikelyNetworkError() -> CreateWordError.Network
+                        else -> CreateWordError.ResolveFailed
+                    }
+                    sendIntent(AddWordIntent.SaveFailed(error))
+                }
+        }
+    }
+
+    private fun persistResolvedTranslation(
+        term: String,
+        fallbackTranslation: String,
+        categoryId: String?,
+    ) {
+        viewModelScope.launch {
+            runCatching {
+                resolveWordTranslation(
+                    ResolveWordTranslationParams(term = term, persist = true),
+                ).first()
+            }
+                .onSuccess { result ->
+                    when (result) {
+                        is WordTranslationResolveResult.Resolved -> {
+                            persistUserWord(
+                                term = term,
+                                translation = result.translation,
+                                sourcePoolWordId = result.poolWordId,
+                                categoryId = categoryId,
+                            )
+                        }
+
+                        WordTranslationResolveResult.Missing -> {
+                            persistUserWord(
+                                term = term,
+                                translation = fallbackTranslation,
+                                sourcePoolWordId = null,
+                                categoryId = categoryId,
+                            )
                         }
                     }
                 }
@@ -209,6 +269,7 @@ class AddWordViewModel(
     }
 
     companion object {
-        private const val TRANSLATION_PREVIEW_DEBOUNCE_MS = 450L
+        /** Wait until typing pauses before looking up translation (no DB write). */
+        private const val TRANSLATION_PREVIEW_DEBOUNCE_MS = 650L
     }
 }

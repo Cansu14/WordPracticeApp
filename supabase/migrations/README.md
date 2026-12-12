@@ -14,6 +14,8 @@
 
 Add Word çevirisi: önce `pool_words`, yoksa Google Cloud Translation (secret).
 
+Body: `{ "term": "...", "persist": true|false }`. Preview `persist: false` (çeviriyi döner, `pool_words`’e yazmaz). Save `persist: true` (yoksa pool’a insert).
+
 1. Dashboard → **SQL Editor** → **4. migration** dosyasını Run.
 2. **Edge Functions → Secrets:** `GOOGLE_TRANSLATE_API_KEY` (GCP Translation API key).
 3. CLI (repo kökünde): `supabase functions deploy resolve-word-translation --project-ref vulxnijytooqcprlxoju`

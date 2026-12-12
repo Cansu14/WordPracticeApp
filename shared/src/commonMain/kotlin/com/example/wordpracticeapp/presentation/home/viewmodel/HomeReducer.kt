@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.home.HomeSummary
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
@@ -10,17 +11,17 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         state: HomeState,
         intent: HomeIntent,
     ): Pair<HomeState, HomeEffect?> = when (intent) {
-        HomeIntent.Opened,
-        HomeIntent.RetryClicked,
-        -> state.copy(status = HomeStatus.Loading) to null
+        HomeIntent.Opened -> state.copy(status = HomeStatus.Loading) to null
 
         HomeIntent.ScreenResumed -> state to null
 
         is HomeIntent.LoadSucceeded -> {
+            val previous = state.status as? HomeStatus.Ready
             val content = intent.summary.toReadyContent().copy(
                 wotdToggleInFlight = false,
                 deletingWordIds = emptySet(),
                 setCategoryLaunch = null,
+                actionError = previous?.content?.actionError,
             )
             state.copy(status = HomeStatus.Ready(content)) to null
         }
@@ -30,19 +31,39 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         ) to null
 
         HomeIntent.WotdActionClicked -> updateReady(state) { content ->
-            content.copy(wotdToggleInFlight = true)
+            content.copy(wotdToggleInFlight = true, actionError = null)
         } to null
 
         HomeIntent.WotdActionFinished -> updateReady(state) { content ->
             content.copy(wotdToggleInFlight = false)
         } to null
 
+        is HomeIntent.WotdActionFailed -> updateReady(state) { content ->
+            content.copy(
+                actionError = if (intent.wasAdding) {
+                    WordActionError.AddFailed
+                } else {
+                    WordActionError.RemoveFailed
+                },
+            )
+        } to null
+
         is HomeIntent.DeleteWordClicked -> updateReady(state) { content ->
-            content.copy(deletingWordIds = content.deletingWordIds + intent.wordId)
+            content.copy(
+                deletingWordIds = content.deletingWordIds + intent.wordId,
+                actionError = null,
+            )
         } to null
 
         is HomeIntent.DeleteWordFailed -> updateReady(state) { content ->
-            content.copy(deletingWordIds = content.deletingWordIds - intent.wordId)
+            content.copy(
+                deletingWordIds = content.deletingWordIds - intent.wordId,
+                actionError = WordActionError.DeleteFailed(intent.wordId),
+            )
+        } to null
+
+        HomeIntent.ActionErrorDismissed -> updateReady(state) { content ->
+            content.copy(actionError = null)
         } to null
 
         is HomeIntent.BottomTabSelected -> state to intent.tab.toEffect()

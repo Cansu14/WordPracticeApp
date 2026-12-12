@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.words.viewmodel
 
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.words.WordsLoadError
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
 @Immutable
@@ -22,6 +23,7 @@ data class WordsReadyContent(
     val visibleWords: List<WordsListWord>,
     val deletingWordIds: Set<String> = emptySet(),
     val setCategoryLaunch: SetCategoryLaunch? = null,
+    val actionError: WordActionError? = null,
 ) {
     val overlayBlocksWordActions: Boolean
         get() = setCategoryLaunch != null

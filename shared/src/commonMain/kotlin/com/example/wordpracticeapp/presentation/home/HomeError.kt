@@ -1,32 +1,29 @@
 package com.example.wordpracticeapp.presentation.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.domain.home.HomeLoadError
-import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticePrimaryButton
+import com.example.wordpracticeapp.domain.home.HomeLoadError
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.homeLoadErrorMessage
-import com.example.wordpracticeapp.presentation.i18n.uiStrings
-import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
+import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun HomeError(
     error: HomeLoadError,
-    onRetryClick: () -> Unit,
     onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -40,20 +37,27 @@ fun HomeError(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = WordPracticeSpacing.space5),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .fillMaxWidth()
+                .padding(
+                    top = WordPracticeDimens.homeHeaderTop,
+                    start = WordPracticeDimens.screenHorizontal,
+                    end = WordPracticeDimens.screenHorizontal,
+                ),
         ) {
             Text(
-                text = strings.homeLoadErrorMessage(error),
-                style = WordPracticeTypography.loginSubtitle,
-                color = colors.text2,
+                text = strings.homeHeadline,
+                style = WordPracticeTypography.loginTitle,
             )
-            WordPracticePrimaryButton(
-                text = strings.homeRetryLabel,
-                onClick = onRetryClick,
-                modifier = Modifier.padding(top = WordPracticeSpacing.space4),
-            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+            ) {
+                WordPracticeUnknownErrorContent(
+                    message = strings.homeLoadErrorMessage(error),
+                )
+            }
         }
         WordPracticeBottomNav(
             selectedTab = WordPracticeMainTab.Home,
@@ -67,17 +71,12 @@ fun HomeError(
     widthDp = HOME_PREVIEW_WIDTH_DP,
     heightDp = HOME_PREVIEW_HEIGHT_DP,
     showBackground = true,
+    backgroundColor = 0xFFFFF7F2,
 )
 @Composable
-private fun HomeErrorPreviewLight() {
+internal fun HomeErrorPreviewLight() {
     HomePreviewTheme(dark = false) {
-        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
-            HomeError(
-                error = HomeLoadError.Network,
-                onRetryClick = {},
-                onBottomTabSelected = {},
-            )
-        }
+        HomeError(error = HomeLoadError.Unknown(), onBottomTabSelected = {})
     }
 }
 
@@ -86,16 +85,11 @@ private fun HomeErrorPreviewLight() {
     widthDp = HOME_PREVIEW_WIDTH_DP,
     heightDp = HOME_PREVIEW_HEIGHT_DP,
     showBackground = true,
+    backgroundColor = 0xFF1B1426,
 )
 @Composable
-private fun HomeErrorPreviewDark() {
+internal fun HomeErrorPreviewDark() {
     HomePreviewTheme(dark = true) {
-        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
-            HomeError(
-                error = HomeLoadError.Unknown(null),
-                onRetryClick = {},
-                onBottomTabSelected = {},
-            )
-        }
+        HomeError(error = HomeLoadError.Unknown(), onBottomTabSelected = {})
     }
 }

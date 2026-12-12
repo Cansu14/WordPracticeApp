@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.words.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.words.WordsLibrary
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
@@ -10,9 +11,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         state: WordsState,
         intent: WordsIntent,
     ): Pair<WordsState, WordsEffect?> = when (intent) {
-        WordsIntent.Opened,
-        WordsIntent.RetryClicked,
-        -> state.copy(status = WordsStatus.Loading) to null
+        WordsIntent.Opened -> state.copy(status = WordsStatus.Loading) to null
 
         WordsIntent.ScreenResumed -> state to null
 
@@ -37,11 +36,21 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         } to null
 
         is WordsIntent.DeleteWordClicked -> updateReady(state) { content ->
-            content.copy(deletingWordIds = content.deletingWordIds + intent.wordId)
+            content.copy(
+                deletingWordIds = content.deletingWordIds + intent.wordId,
+                actionError = null,
+            )
         } to null
 
         is WordsIntent.DeleteWordFailed -> updateReady(state) { content ->
-            content.copy(deletingWordIds = content.deletingWordIds - intent.wordId)
+            content.copy(
+                deletingWordIds = content.deletingWordIds - intent.wordId,
+                actionError = WordActionError.DeleteFailed(intent.wordId),
+            )
+        } to null
+
+        WordsIntent.ActionErrorDismissed -> updateReady(state) { content ->
+            content.copy(actionError = null)
         } to null
 
         WordsIntent.AddWordClicked -> state to WordsEffect.NavigateToAddWord
@@ -89,6 +98,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
             visibleWords = emptyList(),
             deletingWordIds = emptySet(),
             setCategoryLaunch = null,
+            actionError = preserveFrom?.actionError,
         )
         return base.rebuild()
     }
@@ -120,6 +130,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         categoryFilter: WordsCategoryFilter = this.categoryFilter,
         deletingWordIds: Set<String> = this.deletingWordIds,
         setCategoryLaunch: SetCategoryLaunch? = this.setCategoryLaunch,
+        actionError: WordActionError? = this.actionError,
     ): WordsReadyContent = copy(
         allWords = allWords,
         categories = categories,
@@ -128,6 +139,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         visibleWords = filterLibraryWords(allWords, searchQuery, categoryFilter),
         deletingWordIds = deletingWordIds,
         setCategoryLaunch = setCategoryLaunch,
+        actionError = actionError,
     )
 
     private fun WordPracticeMainTab.toEffect(): WordsEffect? = when (this) {

@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSheetLoadErrorCard
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeTextField
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeTextLink
 import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
@@ -182,7 +183,11 @@ internal fun AddCategorySheetLayout(
 ) {
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
-    val fieldError = saveError == CreateCategoryError.EmptyName
+    val fieldError = saveError == CreateCategoryError.EmptyName ||
+        saveError == CreateCategoryError.DuplicateName
+    val sheetFailure = saveError == CreateCategoryError.Network ||
+        saveError is CreateCategoryError.Unknown
+    val primaryEnabled = !saving && !sheetFailure
 
     Column(
         modifier = modifier
@@ -207,29 +212,36 @@ internal fun AddCategorySheetLayout(
             modifier = Modifier.padding(top = WordPracticeSpacing.space2),
             style = WordPracticeTypography.setCategorySheetTitle,
         )
-        WordPracticeTextField(
-            value = nameInput,
-            onValueChange = onNameChange,
-            placeholder = strings.newCategoryNamePlaceholder,
-            enabled = !saving,
-            isError = fieldError,
-            modifier = Modifier.padding(top = WordPracticeSpacing.space4),
-        )
-        if (saveError != null) {
-            Text(
-                text = strings.newCategorySaveErrorMessage(saveError),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = WordPracticeSpacing.space2),
-                style = WordPracticeTypography.fieldLabel,
-                color = colors.favorite,
-                textAlign = TextAlign.Center,
+        if (sheetFailure && saveError != null) {
+            WordPracticeSheetLoadErrorCard(
+                message = strings.newCategorySaveErrorMessage(saveError),
+                modifier = Modifier.padding(top = WordPracticeSpacing.space4),
             )
+        } else {
+            WordPracticeTextField(
+                value = nameInput,
+                onValueChange = onNameChange,
+                placeholder = strings.newCategoryNamePlaceholder,
+                enabled = !saving,
+                isError = fieldError,
+                modifier = Modifier.padding(top = WordPracticeSpacing.space4),
+            )
+            if (saveError != null && fieldError) {
+                Text(
+                    text = strings.newCategorySaveErrorMessage(saveError),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = WordPracticeSpacing.space2),
+                    style = WordPracticeTypography.fieldLabel,
+                    color = colors.favorite,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
         WordPracticeButterButton(
             text = strings.editCategoriesAddLabel,
             onClick = onSaveClick,
-            enabled = !saving,
+            enabled = primaryEnabled,
             loading = saving,
             modifier = Modifier
                 .fillMaxWidth()
@@ -256,6 +268,23 @@ private fun AddCategorySheetLayoutPreview() {
                 nameInput = "Travel",
                 saving = false,
                 saveError = null,
+                onNameChange = {},
+                onSaveClick = {},
+                onDismiss = {},
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, widthDp = 390, name = "Add category — save error")
+@Composable
+private fun AddCategorySheetLayoutErrorPreview() {
+    WordPracticeTheme {
+        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
+            AddCategorySheetLayout(
+                nameInput = "Travel",
+                saving = false,
+                saveError = CreateCategoryError.Network,
                 onNameChange = {},
                 onSaveClick = {},
                 onDismiss = {},

@@ -9,8 +9,6 @@ import com.example.wordpracticeapp.domain.words.WordsLoadError
 sealed class AddWordIntent : Reducer.Intent {
     data object Opened : AddWordIntent()
 
-    data object RetryClicked : AddWordIntent()
-
     data object BackClicked : AddWordIntent()
 
     data class TermChanged(val value: String) : AddWordIntent()
@@ -20,7 +18,7 @@ sealed class AddWordIntent : Reducer.Intent {
     data class TranslationPreviewResolved(
         val forTerm: String,
         val translation: String,
-        val poolWordId: String,
+        val poolWordId: String?,
     ) : AddWordIntent()
 
     data class TranslationPreviewMissing(val forTerm: String) : AddWordIntent()

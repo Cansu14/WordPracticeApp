@@ -46,7 +46,10 @@ fun WordsScreen(
 
     Box(modifier = modifier) {
         when (val status = state.status) {
-            WordsStatus.Loading -> WordsLoading(modifier = Modifier.fillMaxSize())
+            WordsStatus.Loading -> WordsLoading(
+                modifier = Modifier.fillMaxSize(),
+                onBottomTabSelected = { viewModel.sendIntent(WordsIntent.BottomTabSelected(it)) },
+            )
 
             is WordsStatus.Ready -> {
                 WordsContent(
@@ -74,9 +77,8 @@ fun WordsScreen(
             }
 
             is WordsStatus.Error -> WordsError(
-                modifier = Modifier.fillMaxSize(),
                 error = status.error,
-                onRetryClick = { viewModel.sendIntent(WordsIntent.RetryClicked) },
+                modifier = Modifier.fillMaxSize(),
                 onBottomTabSelected = { viewModel.sendIntent(WordsIntent.BottomTabSelected(it)) },
             )
         }

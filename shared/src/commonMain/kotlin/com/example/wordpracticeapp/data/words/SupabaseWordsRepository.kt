@@ -55,13 +55,13 @@ class SupabaseWordsRepository(
         return WordsLibrary(words = words, categories = categories)
     }
 
-    override suspend fun resolveWordTranslation(term: String): WordTranslationResolveResult {
+    override suspend fun resolveWordTranslation(term: String, persist: Boolean): WordTranslationResolveResult {
         val trimmed = term.trim()
         if (trimmed.isEmpty()) return WordTranslationResolveResult.Missing
 
         lookupPoolWord(trimmed)?.let { return it }
 
-        invokeResolveEdgeFunction(trimmed)?.let { return it }
+        invokeResolveEdgeFunction(term = trimmed, persist = persist)?.let { return it }
 
         return WordTranslationResolveResult.Missing
     }
@@ -93,11 +93,14 @@ class SupabaseWordsRepository(
         )
     }
 
-    private suspend fun invokeResolveEdgeFunction(term: String): WordTranslationResolveResult? {
+    private suspend fun invokeResolveEdgeFunction(
+        term: String,
+        persist: Boolean,
+    ): WordTranslationResolveResult? {
         return runCatching {
             val httpResponse = client.functions.invoke(
                 function = RESOLVE_TRANSLATION_FUNCTION,
-                body = ResolveWordTranslationRequest(term = term),
+                body = ResolveWordTranslationRequest(term = term, persist = persist),
             )
             if (!httpResponse.status.isSuccess()) return@runCatching null
             val bodyText = httpResponse.bodyAsText()
@@ -106,15 +109,13 @@ class SupabaseWordsRepository(
             when (response.status) {
                 "resolved" -> {
                     val translation = response.translation?.trim().orEmpty()
-                    val poolId = response.poolWordId?.trim().orEmpty()
-                    if (translation.isNotEmpty() && poolId.isNotEmpty()) {
-                        WordTranslationResolveResult.Resolved(
-                            translation = translation,
-                            poolWordId = poolId,
-                        )
-                    } else {
-                        null
-                    }
+                    if (translation.isEmpty()) return@runCatching null
+                    val poolId = response.poolWordId?.trim()?.takeIf { it.isNotEmpty() }
+                    if (persist && poolId == null) return@runCatching null
+                    WordTranslationResolveResult.Resolved(
+                        translation = translation,
+                        poolWordId = poolId,
+                    )
                 }
                 else -> null
             }

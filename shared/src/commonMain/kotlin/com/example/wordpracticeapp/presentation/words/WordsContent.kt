@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategorySettingsIcon
@@ -66,47 +67,63 @@ fun WordsContent(
             .background(colors.bg),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Column(
+            Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                    .fillMaxWidth(),
             ) {
-                WordsHeader(
-                    visibleCount = content.visibleWords.size,
-                    searchQuery = content.searchQuery,
-                    onSearchQueryChange = onSearchQueryChange,
-                    categories = content.categories,
-                    categoryFilter = content.categoryFilter,
-                    onCategoryChipClick = onCategoryChipClick,
-                    onEditCategoriesClick = onEditCategoriesClick,
-                )
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = WordPracticeDimens.screenHorizontal,
-                            end = WordPracticeDimens.screenHorizontal,
-                            top = WordPracticeSpacing.space3,
-                            bottom = WordPracticeDimens.wordsListBottomPadding,
-                        ),
-                    verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
                 ) {
-                    content.visibleWords.forEach { word ->
-                        val deleting = content.deletingWordIds.contains(word.id)
-                        val cardEnabled = !deleting && !content.overlayBlocksWordActions
-                        WordPracticeWordCard(
-                            term = word.term,
-                            translation = strings.wordTranslationDisplay(word.translation),
-                            categoryName = word.categoryName,
-                            deleteContentDescription = strings.homeDeleteWordLabel,
-                            deleteEnabled = cardEnabled,
-                            deleteInFlight = deleting,
-                            cardClickEnabled = cardEnabled,
-                            onCardClick = { onWordCardClick(word.id) },
-                            onDeleteClick = { onDeleteWordClick(word.id) },
-                        )
+                    WordsHeader(
+                        visibleCount = content.visibleWords.size,
+                        searchQuery = content.searchQuery,
+                        onSearchQueryChange = onSearchQueryChange,
+                        categories = content.categories,
+                        categoryFilter = content.categoryFilter,
+                        onCategoryChipClick = onCategoryChipClick,
+                        onEditCategoriesClick = onEditCategoriesClick,
+                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = WordPracticeDimens.screenHorizontal,
+                                end = WordPracticeDimens.screenHorizontal,
+                                top = WordPracticeSpacing.space3,
+                                bottom = WordPracticeDimens.wordsListBottomPadding,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+                    ) {
+                        content.visibleWords.forEach { word ->
+                            val deleting = content.deletingWordIds.contains(word.id)
+                            val cardEnabled = !deleting && !content.overlayBlocksWordActions
+                            WordPracticeWordCard(
+                                term = word.term,
+                                translation = strings.wordTranslationDisplay(word.translation),
+                                categoryName = word.categoryName,
+                                deleteContentDescription = strings.homeDeleteWordLabel,
+                                deleteEnabled = cardEnabled,
+                                deleteInFlight = deleting,
+                                cardClickEnabled = cardEnabled,
+                                onCardClick = { onWordCardClick(word.id) },
+                                onDeleteClick = { onDeleteWordClick(word.id) },
+                            )
+                        }
                     }
+                }
+                content.actionError?.let { error ->
+                    WordPracticeActionErrorBanner(
+                        error = error,
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(
+                                horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset,
+                                vertical = WordPracticeDimens.actionErrorBannerBottomGap,
+                            ),
+                    )
                 }
             }
             WordPracticeBottomNav(
@@ -121,7 +138,11 @@ fun WordsContent(
                 .align(Alignment.BottomEnd)
                 .padding(
                     end = WordPracticeDimens.screenHorizontal,
-                    bottom = WordPracticeDimens.wordsFabBottomInset,
+                    bottom = if (content.actionError != null) {
+                        WordPracticeDimens.wordsFabWithActionErrorBottomInset
+                    } else {
+                        WordPracticeDimens.wordsFabBottomInset
+                    },
                 ),
         )
     }

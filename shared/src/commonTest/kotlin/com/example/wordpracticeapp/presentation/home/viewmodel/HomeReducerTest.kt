@@ -4,6 +4,7 @@ import com.example.wordpracticeapp.domain.home.HomeLoadError
 import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.domain.home.UserWordCard
 import com.example.wordpracticeapp.domain.home.WordOfTheDay
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -89,6 +90,66 @@ class HomeReducerTest {
         )
         val ready = next.status as HomeStatus.Ready
         assertTrue(ready.content.deletingWordIds.isEmpty())
+    }
+
+    @Test
+    fun deleteWordFailed_setsActionError() {
+        val (next, _) = reducer.reduce(
+            HomeState(
+                status = HomeStatus.Ready(
+                    previewReady().copy(deletingWordIds = setOf("w1")),
+                ),
+            ),
+            HomeIntent.DeleteWordFailed("w1"),
+        )
+        val ready = next.status as HomeStatus.Ready
+        assertTrue(ready.content.deletingWordIds.isEmpty())
+        assertEquals(WordActionError.DeleteFailed("w1"), ready.content.actionError)
+    }
+
+    @Test
+    fun wotdActionFailed_setsAddError() {
+        val (next, _) = reducer.reduce(
+            HomeState(status = HomeStatus.Ready(previewReady())),
+            HomeIntent.WotdActionFailed(wasAdding = true),
+        )
+        val ready = next.status as HomeStatus.Ready
+        assertEquals(WordActionError.AddFailed, ready.content.actionError)
+    }
+
+    @Test
+    fun actionErrorDismissed_clearsBanner() {
+        val (next, _) = reducer.reduce(
+            HomeState(
+                status = HomeStatus.Ready(
+                    previewReady().copy(actionError = WordActionError.AddFailed),
+                ),
+            ),
+            HomeIntent.ActionErrorDismissed,
+        )
+        val ready = next.status as HomeStatus.Ready
+        assertEquals(null, ready.content.actionError)
+    }
+
+    @Test
+    fun loadSucceeded_preservesActionError() {
+        val summary = HomeSummary(
+            practiceDate = "2026-03-20",
+            dailyPracticeCount = 0,
+            wordOfTheDay = WordOfTheDay("pool", "hello", "merhaba"),
+            wotdInMyWords = false,
+            recentlyAddedWords = emptyList(),
+        )
+        val (next, _) = reducer.reduce(
+            HomeState(
+                status = HomeStatus.Ready(
+                    previewReady().copy(actionError = WordActionError.RemoveFailed),
+                ),
+            ),
+            HomeIntent.LoadSucceeded(summary),
+        )
+        val ready = next.status as HomeStatus.Ready
+        assertEquals(WordActionError.RemoveFailed, ready.content.actionError)
     }
 
     @Test

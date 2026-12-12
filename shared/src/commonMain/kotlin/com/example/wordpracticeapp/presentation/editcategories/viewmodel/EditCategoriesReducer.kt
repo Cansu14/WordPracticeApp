@@ -4,20 +4,20 @@ import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
 import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 
 class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState, EditCategoriesEffect> {
     override fun reduce(
         state: EditCategoriesState,
         intent: EditCategoriesIntent,
     ): Pair<EditCategoriesState, EditCategoriesEffect?> = when (intent) {
-        EditCategoriesIntent.Opened,
-        EditCategoriesIntent.RetryClicked,
-        -> state.copy(status = EditCategoriesStatus.Loading) to null
+        EditCategoriesIntent.Opened -> state.copy(status = EditCategoriesStatus.Loading) to null
 
         is EditCategoriesIntent.LoadSucceeded -> {
             val previous = state.status as? EditCategoriesStatus.Ready
             val content = intent.categories.toReadyContent(
                 preserveDeleting = previous?.content?.deletingCategoryIds.orEmpty(),
+                preserveActionError = previous?.content?.actionError,
             )
             state.copy(status = EditCategoriesStatus.Ready(content)) to null
         }
@@ -72,11 +72,21 @@ class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState,
         } to null
 
         is EditCategoriesIntent.DeleteCategoryClicked -> updateReady(state) { content ->
-            content.copy(deletingCategoryIds = content.deletingCategoryIds + intent.categoryId)
+            content.copy(
+                deletingCategoryIds = content.deletingCategoryIds + intent.categoryId,
+                actionError = null,
+            )
         } to null
 
         is EditCategoriesIntent.DeleteCategoryFailed -> updateReady(state) { content ->
-            content.copy(deletingCategoryIds = content.deletingCategoryIds - intent.categoryId)
+            content.copy(
+                deletingCategoryIds = content.deletingCategoryIds - intent.categoryId,
+                actionError = WordActionError.DeleteCategoryFailed(intent.categoryId),
+            )
+        } to null
+
+        EditCategoriesIntent.ActionErrorDismissed -> updateReady(state) { content ->
+            content.copy(actionError = null)
         } to null
     }
 
@@ -90,6 +100,7 @@ class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState,
 
     private fun List<UserCategoryWithWordCount>.toReadyContent(
         preserveDeleting: Set<String>,
+        preserveActionError: WordActionError?,
     ): EditCategoriesReadyContent = EditCategoriesReadyContent(
         categories = map { category ->
             EditCategoryRow(
@@ -102,5 +113,6 @@ class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState,
             any { row -> row.id == id }
         }.toSet(),
         addCategorySheet = AddCategorySheetState.Hidden,
+        actionError = preserveActionError,
     )
 }

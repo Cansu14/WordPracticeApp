@@ -11,6 +11,9 @@ import com.example.wordpracticeapp.domain.home.toHomeLoadError
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdUseCaseImpl
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionErrorVisibleDuration
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
@@ -29,6 +32,8 @@ class HomeViewModel(
     initialState,
     reducer,
 ) {
+    private var actionErrorDismissJob: Job? = null
+
     init {
         viewModelScope.launch {
             observeUserWordsChanges(Unit).collect {
@@ -41,6 +46,7 @@ class HomeViewModel(
             HomeIntent.WotdActionClicked -> {
                 val ready = state.value.status as? HomeStatus.Ready ?: return
                 if (ready.content.wotdToggleInFlight) return
+                cancelActionErrorDismiss()
                 super.sendIntent(event)
                 toggleWotd()
             }
@@ -48,6 +54,7 @@ class HomeViewModel(
             is HomeIntent.DeleteWordClicked -> {
                 val ready = state.value.status as? HomeStatus.Ready ?: return
                 if (ready.content.deletingWordIds.contains(event.wordId)) return
+                cancelActionErrorDismiss()
                 super.sendIntent(event)
                 deleteWord(event.wordId)
             }
@@ -56,12 +63,27 @@ class HomeViewModel(
                 super.sendIntent(event)
                 when (event) {
                     HomeIntent.Opened -> loadInitialSummary()
-                    HomeIntent.RetryClicked -> loadSummary()
                     HomeIntent.ScreenResumed -> refreshIfStale()
+                    is HomeIntent.WotdActionFailed,
+                    is HomeIntent.DeleteWordFailed,
+                    -> scheduleActionErrorDismiss()
                     else -> Unit
                 }
             }
         }
+    }
+
+    private fun scheduleActionErrorDismiss() {
+        actionErrorDismissJob?.cancel()
+        actionErrorDismissJob = viewModelScope.launch {
+            delay(WordActionErrorVisibleDuration)
+            sendIntent(HomeIntent.ActionErrorDismissed)
+        }
+    }
+
+    private fun cancelActionErrorDismiss() {
+        actionErrorDismissJob?.cancel()
+        actionErrorDismissJob = null
     }
 
     private fun loadInitialSummary() {
@@ -107,11 +129,16 @@ class HomeViewModel(
                 sendIntent(HomeIntent.LoadSucceeded(summary))
                 libraryChanged = true
             } catch (_: Throwable) {
-                runCatching { getHomeSummary(Unit).first() }
-                    .onSuccess { summary ->
-                        sendIntent(HomeIntent.LoadSucceeded(summary))
-                        libraryChanged = true
+                val reloaded = runCatching { getHomeSummary(Unit).first() }.getOrNull()
+                if (reloaded != null) {
+                    sendIntent(HomeIntent.LoadSucceeded(reloaded))
+                    libraryChanged = true
+                    if (reloaded.wotdInMyWords != addToMyWords) {
+                        sendIntent(HomeIntent.WotdActionFailed(wasAdding = addToMyWords))
                     }
+                } else {
+                    sendIntent(HomeIntent.WotdActionFailed(wasAdding = addToMyWords))
+                }
             } finally {
                 sendIntent(HomeIntent.WotdActionFinished)
                 if (libraryChanged) {

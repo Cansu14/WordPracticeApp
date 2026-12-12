@@ -42,7 +42,10 @@ fun HomeScreen(
 
     Box(modifier = modifier) {
         when (val status = state.status) {
-            HomeStatus.Loading -> HomeLoading(modifier = Modifier.fillMaxSize())
+            HomeStatus.Loading -> HomeLoading(
+                modifier = Modifier.fillMaxSize(),
+                onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
+            )
 
             is HomeStatus.Ready -> {
                 HomeContent(
@@ -68,9 +71,8 @@ fun HomeScreen(
             }
 
             is HomeStatus.Error -> HomeError(
-                modifier = Modifier.fillMaxSize(),
                 error = status.error,
-                onRetryClick = { viewModel.sendIntent(HomeIntent.RetryClicked) },
+                modifier = Modifier.fillMaxSize(),
                 onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
             )
         }

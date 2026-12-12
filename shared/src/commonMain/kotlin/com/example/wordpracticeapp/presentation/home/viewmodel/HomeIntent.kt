@@ -12,8 +12,6 @@ sealed class HomeIntent : Reducer.Intent {
 
     data object ScreenResumed : HomeIntent()
 
-    data object RetryClicked : HomeIntent()
-
     data class LoadSucceeded(val summary: HomeSummary) : HomeIntent()
 
     data class LoadFailed(val error: HomeLoadError) : HomeIntent()
@@ -22,9 +20,13 @@ sealed class HomeIntent : Reducer.Intent {
 
     data object WotdActionFinished : HomeIntent()
 
+    data class WotdActionFailed(val wasAdding: Boolean) : HomeIntent()
+
     data class DeleteWordClicked(val wordId: String) : HomeIntent()
 
     data class DeleteWordFailed(val wordId: String) : HomeIntent()
+
+    data object ActionErrorDismissed : HomeIntent()
 
     data class BottomTabSelected(val tab: WordPracticeMainTab) : HomeIntent()
 

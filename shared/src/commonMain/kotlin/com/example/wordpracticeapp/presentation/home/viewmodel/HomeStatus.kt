@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.home.HomeLoadError
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
 @Immutable
@@ -24,6 +25,7 @@ data class HomeReadyContent(
     val wotdToggleInFlight: Boolean = false,
     val deletingWordIds: Set<String> = emptySet(),
     val setCategoryLaunch: SetCategoryLaunch? = null,
+    val actionError: WordActionError? = null,
 )
 
 @Immutable

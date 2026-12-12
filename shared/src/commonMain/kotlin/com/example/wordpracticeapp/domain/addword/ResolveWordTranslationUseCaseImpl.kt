@@ -10,8 +10,13 @@ import kotlin.coroutines.CoroutineContext
 class ResolveWordTranslationUseCaseImpl(
     private val repository: WordsRepository,
     coroutineContext: CoroutineContext = Dispatchers.Default,
-) : BaseUseCase<String, WordTranslationResolveResult>(coroutineContext) {
-    override fun execute(params: String): Flow<WordTranslationResolveResult> = flow {
-        emit(repository.resolveWordTranslation(term = params))
+) : BaseUseCase<ResolveWordTranslationParams, WordTranslationResolveResult>(coroutineContext) {
+    override fun execute(params: ResolveWordTranslationParams): Flow<WordTranslationResolveResult> = flow {
+        emit(
+            repository.resolveWordTranslation(
+                term = params.term,
+                persist = params.persist,
+            ),
+        )
     }
 }

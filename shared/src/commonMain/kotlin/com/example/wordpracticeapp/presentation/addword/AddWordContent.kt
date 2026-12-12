@@ -21,6 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.wordpracticeapp.domain.addword.CreateWordError
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordCategoryOption
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordReadyContent
@@ -58,7 +59,13 @@ fun AddWordContent(
     val headerTop = WordPracticeDimens.addWordHeaderTop
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
-    val saveErrorMessage = content.saveError?.let { strings.addWordSaveErrorMessage(it) }
+    val termFieldError = content.saveError.takeIf {
+        it == CreateWordError.AlreadyInLibrary || it == CreateWordError.EmptyTerm
+    }
+    val termFieldErrorMessage = termFieldError?.let { strings.addWordSaveErrorMessage(it) }
+    val otherSaveErrorMessage = content.saveError
+        ?.takeUnless { it == CreateWordError.AlreadyInLibrary || it == CreateWordError.EmptyTerm }
+        ?.let { strings.addWordSaveErrorMessage(it) }
     val translationPlaceholder =
         strings.addWordTranslationFieldPlaceholder(content.translationField.placeholder)
 
@@ -84,6 +91,8 @@ fun AddWordContent(
                 label = strings.addWordTermLabel,
                 placeholder = strings.addWordTermPlaceholder,
                 enabled = !content.saving,
+                isError = termFieldError != null,
+                errorMessage = termFieldErrorMessage,
                 modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
             )
             WordPracticeTextField(
@@ -118,9 +127,9 @@ fun AddWordContent(
                     onClick = onAddCategoryClick,
                 )
             }
-            if (content.saveError != null && saveErrorMessage != null) {
+            if (otherSaveErrorMessage != null) {
                 Text(
-                    text = saveErrorMessage,
+                    text = otherSaveErrorMessage,
                     modifier = Modifier.padding(top = WordPracticeSpacing.space4),
                     style = WordPracticeTypography.fieldLabel,
                     color = colors.favorite,

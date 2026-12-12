@@ -254,6 +254,31 @@ object WordPracticeTypography {
             ).uiTrimmed()
         }
 
+    val homeErrorTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 26.sp,
+                lineHeight = 32.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val homeErrorMessage: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
     val homeSectionTitle: TextStyle
         @Composable get() {
             val colors = WordPracticeTheme.colors
@@ -630,6 +655,66 @@ object WordPracticeTypography {
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    val sheetLoadErrorTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val sheetLoadErrorMessage: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    val actionErrorBannerTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val actionErrorBannerMessage: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                lineHeight = 17.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    val actionErrorBannerIconMark: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                lineHeight = 20.sp,
+                color = colors.heroText,
             ).uiTrimmed()
         }
 

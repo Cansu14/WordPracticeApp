@@ -39,6 +39,7 @@ fun WordPracticeButterButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     showLeadingPlus: Boolean = false,
+    leadingIcon: (@Composable (Color) -> Unit)? = null,
     labelStyle: TextStyle? = null,
     prominentShadow: Boolean = false,
     showShadow: Boolean = true,
@@ -95,8 +96,9 @@ fun WordPracticeButterButton(
                 horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (showLeadingPlus) {
-                    WordPracticePlusIcon(
+                when {
+                    leadingIcon != null -> leadingIcon(contentColor)
+                    showLeadingPlus -> WordPracticePlusIcon(
                         tint = contentColor,
                         modifier = Modifier.size(WordPracticeDimens.wordsCategorySettingsIconSize),
                     )

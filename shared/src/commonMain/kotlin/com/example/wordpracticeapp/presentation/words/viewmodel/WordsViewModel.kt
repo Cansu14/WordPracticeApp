@@ -9,6 +9,9 @@ import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionErrorVisibleDuration
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -23,6 +26,8 @@ class WordsViewModel(
     initialState = WordsState(),
     reducer = reducer,
 ) {
+    private var actionErrorDismissJob: Job? = null
+
     init {
         viewModelScope.launch {
             observeUserWordsChanges(Unit).collect {
@@ -35,6 +40,7 @@ class WordsViewModel(
             is WordsIntent.DeleteWordClicked -> {
                 val ready = state.value.status as? WordsStatus.Ready ?: return
                 if (ready.content.deletingWordIds.contains(event.wordId)) return
+                cancelActionErrorDismiss()
                 super.sendIntent(event)
                 deleteWord(event.wordId)
             }
@@ -43,12 +49,25 @@ class WordsViewModel(
                 super.sendIntent(event)
                 when (event) {
                     WordsIntent.Opened -> loadInitialLibrary()
-                    WordsIntent.RetryClicked -> loadLibrary()
                     WordsIntent.ScreenResumed -> refreshIfStale()
+                    is WordsIntent.DeleteWordFailed -> scheduleActionErrorDismiss()
                     else -> Unit
                 }
             }
         }
+    }
+
+    private fun scheduleActionErrorDismiss() {
+        actionErrorDismissJob?.cancel()
+        actionErrorDismissJob = viewModelScope.launch {
+            delay(WordActionErrorVisibleDuration)
+            sendIntent(WordsIntent.ActionErrorDismissed)
+        }
+    }
+
+    private fun cancelActionErrorDismiss() {
+        actionErrorDismissJob?.cancel()
+        actionErrorDismissJob = null
     }
 
     private fun loadInitialLibrary() {

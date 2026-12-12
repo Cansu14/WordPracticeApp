@@ -10,9 +10,7 @@ class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
         state: AddWordState,
         intent: AddWordIntent,
     ): Pair<AddWordState, AddWordEffect?> = when (intent) {
-        AddWordIntent.Opened,
-        AddWordIntent.RetryClicked,
-        -> state.copy(status = AddWordStatus.Loading) to null
+        AddWordIntent.Opened -> state.copy(status = AddWordStatus.Loading) to null
 
         is AddWordIntent.CategoriesLoadSucceeded -> {
             val previous = state.status as? AddWordStatus.Ready

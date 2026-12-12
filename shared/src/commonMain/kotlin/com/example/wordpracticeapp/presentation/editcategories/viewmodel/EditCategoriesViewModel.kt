@@ -11,6 +11,9 @@ import com.example.wordpracticeapp.domain.editcategories.toCreateCategoryError
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionErrorVisibleDuration
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -24,11 +27,14 @@ class EditCategoriesViewModel(
     initialState = EditCategoriesState(),
     reducer = reducer,
 ) {
+    private var actionErrorDismissJob: Job? = null
+
     override fun sendIntent(event: EditCategoriesIntent) {
         when (event) {
             is EditCategoriesIntent.DeleteCategoryClicked -> {
                 val ready = state.value.status as? EditCategoriesStatus.Ready ?: return
                 if (ready.content.deletingCategoryIds.contains(event.categoryId)) return
+                cancelActionErrorDismiss()
                 super.sendIntent(event)
                 deleteCategory(event.categoryId)
             }
@@ -41,9 +47,9 @@ class EditCategoriesViewModel(
             else -> {
                 super.sendIntent(event)
                 when (event) {
-                    EditCategoriesIntent.Opened,
-                    EditCategoriesIntent.RetryClicked,
-                    -> loadCategories()
+                    EditCategoriesIntent.Opened -> loadCategories()
+
+                    is EditCategoriesIntent.DeleteCategoryFailed -> scheduleActionErrorDismiss()
 
                     else -> Unit
                 }
@@ -97,5 +103,18 @@ class EditCategoriesViewModel(
                 sendIntent(EditCategoriesIntent.DeleteCategoryFailed(categoryId))
             }
         }
+    }
+
+    private fun scheduleActionErrorDismiss() {
+        actionErrorDismissJob?.cancel()
+        actionErrorDismissJob = viewModelScope.launch {
+            delay(WordActionErrorVisibleDuration)
+            sendIntent(EditCategoriesIntent.ActionErrorDismissed)
+        }
+    }
+
+    private fun cancelActionErrorDismiss() {
+        actionErrorDismissJob?.cancel()
+        actionErrorDismissJob = null
     }
 }

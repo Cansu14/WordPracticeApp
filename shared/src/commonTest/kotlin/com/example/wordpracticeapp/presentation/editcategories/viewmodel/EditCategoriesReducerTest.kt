@@ -4,6 +4,7 @@ import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
 import com.example.wordpracticeapp.domain.words.WordsLoadError
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -191,7 +192,7 @@ class EditCategoriesReducerTest {
     }
 
     @Test
-    fun deleteCategoryFailed_removesDeletingId() {
+    fun deleteCategoryFailed_removesDeletingIdAndSetsActionError() {
         val readyState = EditCategoriesState(
             status = EditCategoriesStatus.Ready(
                 EditCategoriesReadyContent(
@@ -203,6 +204,22 @@ class EditCategoriesReducerTest {
         val (state, _) = reducer.reduce(readyState, EditCategoriesIntent.DeleteCategoryFailed("c1"))
         val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
         assertEquals(emptySet(), ready.content.deletingCategoryIds)
+        assertEquals(WordActionError.DeleteCategoryFailed("c1"), ready.content.actionError)
+    }
+
+    @Test
+    fun actionErrorDismissed_clearsBanner() {
+        val readyState = EditCategoriesState(
+            status = EditCategoriesStatus.Ready(
+                EditCategoriesReadyContent(
+                    categories = listOf(EditCategoryRow("c1", "Time", 1)),
+                    actionError = WordActionError.DeleteCategoryFailed("c1"),
+                ),
+            ),
+        )
+        val (state, _) = reducer.reduce(readyState, EditCategoriesIntent.ActionErrorDismissed)
+        val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
+        assertNull(ready.content.actionError)
     }
 
     @Test

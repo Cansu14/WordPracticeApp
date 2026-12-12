@@ -6,7 +6,7 @@ import com.example.wordpracticeapp.domain.addword.WordTranslationResolveResult
 interface WordsRepository {
     suspend fun getWordsLibrary(): WordsLibrary
 
-    suspend fun resolveWordTranslation(term: String): WordTranslationResolveResult
+    suspend fun resolveWordTranslation(term: String, persist: Boolean): WordTranslationResolveResult
 
     suspend fun createUserWord(
         term: String,
