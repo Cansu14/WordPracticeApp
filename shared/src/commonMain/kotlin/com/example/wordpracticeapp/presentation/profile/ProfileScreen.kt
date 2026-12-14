@@ -19,9 +19,6 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ProfileScreen(
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = koinViewModel(),
-    onNavigateToHome: () -> Unit = {},
-    onNavigateToWords: () -> Unit = {},
-    onNavigateToPractice: () -> Unit = {},
     onUiLanguageChanged: (com.example.wordpracticeapp.domain.language.UiLanguage) -> Unit = {},
     onSignedOut: () -> Unit = {},
 ) {
@@ -34,9 +31,6 @@ fun ProfileScreen(
     LaunchedEffect(viewModel) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
-                ProfileEffect.NavigateToHome -> onNavigateToHome()
-                ProfileEffect.NavigateToWords -> onNavigateToWords()
-                ProfileEffect.NavigateToPractice -> onNavigateToPractice()
                 is ProfileEffect.UiLanguageChanged -> onUiLanguageChanged(effect.language)
                 ProfileEffect.SignedOut -> onSignedOut()
             }
@@ -45,10 +39,7 @@ fun ProfileScreen(
 
     Box(modifier = modifier) {
         when (val status = state.status) {
-            ProfileStatus.Loading -> ProfileLoading(
-                modifier = Modifier.fillMaxSize(),
-                onBottomTabSelected = { viewModel.sendIntent(ProfileIntent.BottomTabSelected(it)) },
-            )
+            ProfileStatus.Loading -> ProfileLoading(modifier = Modifier.fillMaxSize())
 
             is ProfileStatus.Ready -> {
                 ProfileContent(
@@ -57,7 +48,6 @@ fun ProfileScreen(
                     onUiLanguageSelected = { viewModel.sendIntent(ProfileIntent.UiLanguageOptionSelected(it)) },
                     onNotificationsToggled = { viewModel.sendIntent(ProfileIntent.NotificationsToggled(it)) },
                     onLogOutClick = { viewModel.sendIntent(ProfileIntent.LogOutClicked) },
-                    onBottomTabSelected = { viewModel.sendIntent(ProfileIntent.BottomTabSelected(it)) },
                 )
                 if (status.content.logOutConfirmVisible) {
                     ProfileLogOutConfirmDialog(
@@ -70,7 +60,6 @@ fun ProfileScreen(
             is ProfileStatus.Error -> ProfileError(
                 modifier = Modifier.fillMaxSize(),
                 error = status.error,
-                onBottomTabSelected = { viewModel.sendIntent(ProfileIntent.BottomTabSelected(it)) },
             )
         }
     }

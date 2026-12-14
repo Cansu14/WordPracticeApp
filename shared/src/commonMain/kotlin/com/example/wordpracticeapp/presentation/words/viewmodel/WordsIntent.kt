@@ -33,5 +33,4 @@ sealed class WordsIntent : Reducer.Intent {
 
     data object SetCategoryDismissed : WordsIntent()
 
-    data class BottomTabSelected(val tab: com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab) : WordsIntent()
 }

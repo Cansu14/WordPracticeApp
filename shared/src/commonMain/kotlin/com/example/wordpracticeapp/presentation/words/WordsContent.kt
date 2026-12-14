@@ -24,12 +24,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategorySettingsIcon
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCircleIconButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeFab
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSearchField
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeWordCard
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
@@ -56,7 +54,6 @@ fun WordsContent(
     onDeleteWordClick: (String) -> Unit,
     onAddWordClick: () -> Unit,
     onEditCategoriesClick: () -> Unit,
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
@@ -66,17 +63,12 @@ fun WordsContent(
             .fillMaxSize()
             .background(colors.bg),
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            Box(
+        Box(modifier = Modifier.fillMaxSize()) {
+            Column(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState()),
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
-                ) {
                     WordsHeader(
                         visibleCount = content.visibleWords.size,
                         searchQuery = content.searchQuery,
@@ -114,22 +106,17 @@ fun WordsContent(
                         }
                     }
                 }
-                content.actionError?.let { error ->
-                    WordPracticeActionErrorBanner(
-                        error = error,
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(
-                                horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset,
-                                vertical = WordPracticeDimens.actionErrorBannerBottomGap,
-                            ),
-                    )
-                }
+            content.actionError?.let { error ->
+                WordPracticeActionErrorBanner(
+                    error = error,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(
+                            horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset,
+                            vertical = WordPracticeDimens.actionErrorBannerBottomGap,
+                        ),
+                )
             }
-            WordPracticeBottomNav(
-                selectedTab = WordPracticeMainTab.Words,
-                onTabSelected = onBottomTabSelected,
-            )
         }
         WordPracticeFab(
             onClick = onAddWordClick,
@@ -260,7 +247,6 @@ private fun WordsContentPreviewLight() {
                 onDeleteWordClick = {},
                 onAddWordClick = {},
                 onEditCategoriesClick = {},
-                onBottomTabSelected = {},
             )
         }
     }

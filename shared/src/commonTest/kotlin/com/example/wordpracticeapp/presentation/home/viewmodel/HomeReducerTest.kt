@@ -5,7 +5,6 @@ import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.domain.home.UserWordCard
 import com.example.wordpracticeapp.domain.home.WordOfTheDay
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -60,15 +59,6 @@ class HomeReducerTest {
         )
         assertIs<HomeStatus.Ready>(next.status)
         assertIs<HomeEffect.NavigateToPractice>(effect)
-    }
-
-    @Test
-    fun bottomTabWords_emitsNavigateEffect() {
-        val (_, effect) = reducer.reduce(
-            HomeState(status = HomeStatus.Ready(previewReady())),
-            HomeIntent.BottomTabSelected(WordPracticeMainTab.Words),
-        )
-        assertIs<HomeEffect.NavigateToWords>(effect)
     }
 
     @Test

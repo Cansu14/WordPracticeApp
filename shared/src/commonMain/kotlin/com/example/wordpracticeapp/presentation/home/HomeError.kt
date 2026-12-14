@@ -11,8 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.domain.home.HomeLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
@@ -24,7 +22,6 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 @Composable
 fun HomeError(
     error: HomeLoadError,
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
@@ -32,37 +29,27 @@ fun HomeError(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .padding(
+                top = WordPracticeDimens.homeHeaderTop,
+                start = WordPracticeDimens.screenHorizontal,
+                end = WordPracticeDimens.screenHorizontal,
+            ),
     ) {
-        Column(
+        Text(
+            text = strings.homeHeadline,
+            style = WordPracticeTypography.loginTitle,
+        )
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .padding(
-                    top = WordPracticeDimens.homeHeaderTop,
-                    start = WordPracticeDimens.screenHorizontal,
-                    end = WordPracticeDimens.screenHorizontal,
-                ),
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = strings.homeHeadline,
-                style = WordPracticeTypography.loginTitle,
+            WordPracticeUnknownErrorContent(
+                message = strings.homeLoadErrorMessage(error),
             )
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                WordPracticeUnknownErrorContent(
-                    message = strings.homeLoadErrorMessage(error),
-                )
-            }
         }
-        WordPracticeBottomNav(
-            selectedTab = WordPracticeMainTab.Home,
-            onTabSelected = onBottomTabSelected,
-        )
     }
 }
 
@@ -76,7 +63,7 @@ fun HomeError(
 @Composable
 internal fun HomeErrorPreviewLight() {
     HomePreviewTheme(dark = false) {
-        HomeError(error = HomeLoadError.Unknown(), onBottomTabSelected = {})
+        HomeError(error = HomeLoadError.Unknown())
     }
 }
 
@@ -90,6 +77,6 @@ internal fun HomeErrorPreviewLight() {
 @Composable
 internal fun HomeErrorPreviewDark() {
     HomePreviewTheme(dark = true) {
-        HomeError(error = HomeLoadError.Unknown(), onBottomTabSelected = {})
+        HomeError(error = HomeLoadError.Unknown())
     }
 }

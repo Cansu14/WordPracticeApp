@@ -3,7 +3,6 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
 class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
@@ -66,8 +65,6 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
             content.copy(actionError = null)
         } to null
 
-        is HomeIntent.BottomTabSelected -> state to intent.tab.toEffect()
-
         HomeIntent.PracticeSummaryClicked -> state to HomeEffect.NavigateToPractice
 
         is HomeIntent.WordCardClicked -> updateReady(state) { content ->
@@ -115,10 +112,4 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         },
     )
 
-    private fun WordPracticeMainTab.toEffect(): HomeEffect? = when (this) {
-        WordPracticeMainTab.Home -> null
-        WordPracticeMainTab.Words -> HomeEffect.NavigateToWords
-        WordPracticeMainTab.Practice -> HomeEffect.NavigateToPractice
-        WordPracticeMainTab.Profile -> HomeEffect.NavigateToProfile
-    }
 }

@@ -13,9 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCenteredShimmerLineLoading
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeProfileHeaderRowLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeProfileNotificationsRowLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeProfilePracticeResultsCardLoading
@@ -30,27 +28,20 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 
 @Composable
-fun ProfileLoading(
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
+fun ProfileLoading(modifier: Modifier = Modifier) {
     val colors = WordPracticeTheme.colors
     WordPracticeShimmerHost {
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .background(colors.bg),
+                .background(colors.bg)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = WordPracticeDimens.screenHorizontal)
+                .padding(
+                    top = WordPracticeDimens.profileHeaderTop,
+                    bottom = WordPracticeDimens.profileScrollBottom,
+                ),
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = WordPracticeDimens.screenHorizontal)
-                    .padding(
-                        top = WordPracticeDimens.profileHeaderTop,
-                        bottom = WordPracticeDimens.profileScrollBottom,
-                    ),
-            ) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
@@ -76,11 +67,6 @@ fun ProfileLoading(
                         height = WordPracticeDimens.homeLoadingBoneHeightMd,
                     )
                 }
-            }
-            WordPracticeBottomNav(
-                selectedTab = WordPracticeMainTab.Profile,
-                onTabSelected = onBottomTabSelected,
-            )
         }
     }
 }

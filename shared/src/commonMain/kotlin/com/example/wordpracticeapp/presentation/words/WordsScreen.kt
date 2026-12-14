@@ -18,12 +18,9 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun WordsScreen(
-    onNavigateToHome: () -> Unit,
+    onNavigateToEditCategories: () -> Unit,
+    onNavigateToAddWord: () -> Unit,
     viewModel: WordsViewModel = koinViewModel(),
-    onNavigateToPractice: () -> Unit = {},
-    onNavigateToProfile: () -> Unit = {},
-    onNavigateToAddWord: () -> Unit = {},
-    onNavigateToEditCategories: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -35,9 +32,6 @@ fun WordsScreen(
     LaunchedEffect(viewModel) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
-                WordsEffect.NavigateToHome -> onNavigateToHome()
-                WordsEffect.NavigateToPractice -> onNavigateToPractice()
-                WordsEffect.NavigateToProfile -> onNavigateToProfile()
                 WordsEffect.NavigateToAddWord -> onNavigateToAddWord()
                 WordsEffect.NavigateToEditCategories -> onNavigateToEditCategories()
             }
@@ -46,10 +40,7 @@ fun WordsScreen(
 
     Box(modifier = modifier) {
         when (val status = state.status) {
-            WordsStatus.Loading -> WordsLoading(
-                modifier = Modifier.fillMaxSize(),
-                onBottomTabSelected = { viewModel.sendIntent(WordsIntent.BottomTabSelected(it)) },
-            )
+            WordsStatus.Loading -> WordsLoading(modifier = Modifier.fillMaxSize())
 
             is WordsStatus.Ready -> {
                 WordsContent(
@@ -61,7 +52,6 @@ fun WordsScreen(
                     onDeleteWordClick = { viewModel.sendIntent(WordsIntent.DeleteWordClicked(it)) },
                     onAddWordClick = { viewModel.sendIntent(WordsIntent.AddWordClicked) },
                     onEditCategoriesClick = { viewModel.sendIntent(WordsIntent.EditCategoriesClicked) },
-                    onBottomTabSelected = { viewModel.sendIntent(WordsIntent.BottomTabSelected(it)) },
                 )
                 status.content.setCategoryLaunch?.let { launch ->
                     key(launch.wordId) {
@@ -79,7 +69,6 @@ fun WordsScreen(
             is WordsStatus.Error -> WordsError(
                 error = status.error,
                 modifier = Modifier.fillMaxSize(),
-                onBottomTabSelected = { viewModel.sendIntent(WordsIntent.BottomTabSelected(it)) },
             )
         }
     }

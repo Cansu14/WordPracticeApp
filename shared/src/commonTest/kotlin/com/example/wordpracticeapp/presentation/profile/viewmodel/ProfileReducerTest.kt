@@ -2,7 +2,6 @@ package com.example.wordpracticeapp.presentation.profile.viewmodel
 
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.domain.profile.ProfileSummary
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -96,12 +95,4 @@ class ProfileReducerTest {
         assertNull(effect)
     }
 
-    @Test
-    fun bottomTabHome_emitsNavigateEffect() {
-        val (_, effect) = reducer.reduce(
-            ProfileState(status = ProfileStatus.Loading),
-            ProfileIntent.BottomTabSelected(WordPracticeMainTab.Home),
-        )
-        assertEquals(ProfileEffect.NavigateToHome, effect)
-    }
 }

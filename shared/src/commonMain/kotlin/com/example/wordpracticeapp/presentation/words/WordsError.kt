@@ -11,8 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
@@ -24,7 +22,6 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 @Composable
 fun WordsError(
     error: WordsLoadError,
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
@@ -32,37 +29,27 @@ fun WordsError(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .padding(
+                top = WordPracticeDimens.wordsHeaderTop,
+                start = WordPracticeDimens.screenHorizontal,
+                end = WordPracticeDimens.screenHorizontal,
+            ),
     ) {
-        Column(
+        Text(
+            text = strings.wordsScreenTitle,
+            style = WordPracticeTypography.wordsScreenTitle,
+        )
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .padding(
-                    top = WordPracticeDimens.wordsHeaderTop,
-                    start = WordPracticeDimens.screenHorizontal,
-                    end = WordPracticeDimens.screenHorizontal,
-                ),
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = strings.wordsScreenTitle,
-                style = WordPracticeTypography.wordsScreenTitle,
+            WordPracticeUnknownErrorContent(
+                message = strings.wordsLoadErrorMessage(error),
             )
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                WordPracticeUnknownErrorContent(
-                    message = strings.wordsLoadErrorMessage(error),
-                )
-            }
         }
-        WordPracticeBottomNav(
-            selectedTab = WordPracticeMainTab.Words,
-            onTabSelected = onBottomTabSelected,
-        )
     }
 }
 
@@ -76,7 +63,7 @@ fun WordsError(
 @Composable
 internal fun WordsErrorPreviewLight() {
     WordsPreviewTheme(dark = false) {
-        WordsError(error = WordsLoadError.Unknown(), onBottomTabSelected = {})
+        WordsError(error = WordsLoadError.Unknown())
     }
 }
 
@@ -90,6 +77,6 @@ internal fun WordsErrorPreviewLight() {
 @Composable
 internal fun WordsErrorPreviewDark() {
     WordsPreviewTheme(dark = true) {
-        WordsError(error = WordsLoadError.Unknown(), onBottomTabSelected = {})
+        WordsError(error = WordsLoadError.Unknown())
     }
 }

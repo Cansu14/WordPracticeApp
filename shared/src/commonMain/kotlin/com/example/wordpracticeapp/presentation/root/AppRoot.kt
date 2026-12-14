@@ -2,7 +2,9 @@ package com.example.wordpracticeapp.presentation.root
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -19,6 +21,9 @@ import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
 import com.example.wordpracticeapp.presentation.addword.AddWordScreen
 import com.example.wordpracticeapp.presentation.editcategories.EditCategoriesScreen
+import com.example.wordpracticeapp.presentation.practice.PracticeScreen
+import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeIntent
+import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeViewModel
 import com.example.wordpracticeapp.presentation.profile.ProfileScreen
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileIntent
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileViewModel
@@ -32,6 +37,7 @@ import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootIntent
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootViewModel
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -91,11 +97,16 @@ internal fun AppRootContent(
         viewModel.sendIntent(AppRootIntent.RouteChanged(currentRoute))
     }
 
-    NavHost(
-        navController = navController,
-        startDestination = state.startDestination!!,
-        modifier = modifier,
-    ) {
+    val mainTab = currentRoute.toMainTab()
+
+    Column(modifier = modifier.fillMaxSize()) {
+        NavHost(
+            navController = navController,
+            startDestination = state.startDestination!!,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+        ) {
         composable(AppRoute.Login) {
             LoginScreen(
                 onNavigateToHome = {
@@ -134,13 +145,8 @@ internal fun AppRootContent(
             }
             HomeScreen(
                 viewModel = homeViewModel,
-                onNavigateToWords = {
-                    navController.navigate(AppRoute.Words) {
-                        launchSingleTop = true
-                    }
-                },
-                onNavigateToProfile = {
-                    navController.navigate(AppRoute.Profile) {
+                onNavigateToPractice = {
+                    navController.navigate(AppRoute.Practice) {
                         launchSingleTop = true
                     }
                 },
@@ -155,16 +161,6 @@ internal fun AppRootContent(
             }
             WordsScreen(
                 viewModel = wordsViewModel,
-                onNavigateToHome = {
-                    navController.navigate(AppRoute.Home) {
-                        launchSingleTop = true
-                    }
-                },
-                onNavigateToProfile = {
-                    navController.navigate(AppRoute.Profile) {
-                        launchSingleTop = true
-                    }
-                },
                 onNavigateToEditCategories = {
                     navController.navigate(AppRoute.EditCategories)
                 },
@@ -172,6 +168,15 @@ internal fun AppRootContent(
                     navController.navigate(AppRoute.AddWord)
                 },
             )
+        }
+        composable(AppRoute.Practice) {
+            val practiceViewModel: PracticeViewModel = koinViewModel()
+            LaunchedEffect(currentRoute) {
+                if (currentRoute == AppRoute.Practice) {
+                    practiceViewModel.sendIntent(PracticeIntent.ScreenResumed)
+                }
+            }
+            PracticeScreen(viewModel = practiceViewModel)
         }
         composable(AppRoute.Profile) {
             val profileViewModel: ProfileViewModel = koinViewModel()
@@ -182,16 +187,6 @@ internal fun AppRootContent(
             }
             ProfileScreen(
                 viewModel = profileViewModel,
-                onNavigateToHome = {
-                    navController.navigate(AppRoute.Home) {
-                        launchSingleTop = true
-                    }
-                },
-                onNavigateToWords = {
-                    navController.navigate(AppRoute.Words) {
-                        launchSingleTop = true
-                    }
-                },
                 onUiLanguageChanged = { language ->
                     viewModel.sendIntent(AppRootIntent.UiLanguageSelected(language))
                 },
@@ -210,6 +205,20 @@ internal fun AppRootContent(
         composable(AppRoute.EditCategories) {
             EditCategoriesScreen(
                 onNavigateBack = { navController.popBackStack() },
+            )
+        }
+        }
+        if (mainTab != null) {
+            WordPracticeBottomNav(
+                selectedTab = mainTab,
+                onTabSelected = { tab ->
+                    val route = tab.toRoute()
+                    if (route != currentRoute) {
+                        navController.navigate(route) {
+                            launchSingleTop = true
+                        }
+                    }
+                },
             )
         }
     }

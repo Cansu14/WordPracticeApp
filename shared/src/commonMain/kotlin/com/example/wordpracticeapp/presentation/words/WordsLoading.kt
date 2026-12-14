@@ -12,9 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeFabLoading
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSearchFieldLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerChipLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
@@ -25,10 +23,7 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 
 @Composable
-fun WordsLoading(
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
+fun WordsLoading(modifier: Modifier = Modifier) {
     val colors = WordPracticeTheme.colors
     WordPracticeShimmerHost {
         Box(
@@ -37,32 +32,22 @@ fun WordsLoading(
                 .background(colors.bg),
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
+                WordsLoadingHeader()
                 Column(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .padding(
+                            start = WordPracticeDimens.screenHorizontal,
+                            end = WordPracticeDimens.screenHorizontal,
+                            top = WordPracticeSpacing.space3,
+                            bottom = WordPracticeDimens.wordsListBottomPadding,
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
                 ) {
-                    WordsLoadingHeader()
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = WordPracticeDimens.screenHorizontal,
-                                end = WordPracticeDimens.screenHorizontal,
-                                top = WordPracticeSpacing.space3,
-                                bottom = WordPracticeDimens.wordsListBottomPadding,
-                            ),
-                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
-                    ) {
-                        repeat(WordPracticeDimens.wordsLoadingCardCount) {
-                            WordPracticeWordCardLoading()
-                        }
+                    repeat(WordPracticeDimens.wordsLoadingCardCount) {
+                        WordPracticeWordCardLoading()
                     }
                 }
-                WordPracticeBottomNav(
-                    selectedTab = WordPracticeMainTab.Words,
-                    onTabSelected = onBottomTabSelected,
-                )
             }
             WordPracticeFabLoading(
                 modifier = Modifier

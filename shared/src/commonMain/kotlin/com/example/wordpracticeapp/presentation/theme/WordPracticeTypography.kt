@@ -303,6 +303,40 @@ object WordPracticeTypography {
             ).uiTrimmed()
         }
 
+    val practiceHeroSessionTitle: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.heroText,
+            ).uiTrimmed()
+        }
+
+    val practiceHeroFilterLabel: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                color = colors.heroText,
+            ).uiTrimmed()
+        }
+
+    val practiceHeroStackQuestionMark: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.fredoka,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 44.sp,
+            lineHeight = 48.sp,
+            letterSpacing = (-0.02).em,
+        ).uiTrimmed()
+
     val homePracticeRingCount: TextStyle
         @Composable get() {
             val colors = WordPracticeTheme.colors

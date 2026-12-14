@@ -33,8 +33,6 @@ import com.example.wordpracticeapp.domain.home.DailyPracticeGoal
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeWordCard
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeRecentWord
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeReadyContent
@@ -62,24 +60,18 @@ fun HomeContent(
     onPracticeSummaryClick: () -> Unit,
     onWordCardClick: (String) -> Unit,
     onDeleteWordClick: (String) -> Unit,
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val goal = DailyPracticeGoal.TARGET_SESSIONS
     val remaining = (goal - content.dailyPracticeCount).coerceAtLeast(0)
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
             .background(colors.bg),
     ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-        ) {
-            Column(
+        Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
@@ -137,22 +129,17 @@ fun HomeContent(
                     }
                 }
             }
-            content.actionError?.let { error ->
-                WordPracticeActionErrorBanner(
-                    error = error,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(
-                            horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset,
-                            vertical = WordPracticeDimens.actionErrorBannerBottomGap,
-                        ),
-                )
-            }
+        content.actionError?.let { error ->
+            WordPracticeActionErrorBanner(
+                error = error,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(
+                        horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset,
+                        vertical = WordPracticeDimens.actionErrorBannerBottomGap,
+                    ),
+            )
         }
-        WordPracticeBottomNav(
-            selectedTab = WordPracticeMainTab.Home,
-            onTabSelected = onBottomTabSelected,
-        )
     }
 }
 
@@ -390,7 +377,6 @@ private fun HomeContentWotdAddedPreviewLight() {
                 onPracticeSummaryClick = {},
                 onWordCardClick = {},
                 onDeleteWordClick = {},
-                onBottomTabSelected = {},
             )
         }
     }
@@ -414,7 +400,6 @@ private fun HomeContentActionErrorPreviewLight() {
                 onPracticeSummaryClick = {},
                 onWordCardClick = {},
                 onDeleteWordClick = {},
-                onBottomTabSelected = {},
             )
         }
     }
@@ -428,7 +413,6 @@ private fun HomeContentPreviewBody() {
         onPracticeSummaryClick = {},
         onWordCardClick = {},
         onDeleteWordClick = {},
-        onBottomTabSelected = {},
     )
 }
 

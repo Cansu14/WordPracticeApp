@@ -58,6 +58,26 @@ fun WordPracticeCategorySettingsIcon(tint: Color, modifier: Modifier = Modifier)
 }
 
 @Composable
+fun WordPracticeFilterCardsIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = filterCardsIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun WordPracticePlayIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = playIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier.size(WordPracticeDimens.practiceHeroFilterIconSize),
+    )
+}
+
+@Composable
 fun WordPracticePlusIcon(
     tint: Color,
     modifier: Modifier = Modifier,
@@ -207,6 +227,57 @@ private val backChevronIcon: ImageVector by lazy {
             moveTo(15f, 6f)
             lineTo(9f, 12f)
             lineTo(15f, 18f)
+        }
+    }.build()
+}
+
+private val playIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "Play",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        path(
+            fill = SolidColor(Color.Black),
+            fillAlpha = 1f,
+            stroke = null,
+            pathFillType = PathFillType.EvenOdd,
+        ) {
+            moveTo(8.5f, 5.5f)
+            lineTo(18.5f, 12f)
+            lineTo(8.5f, 18.5f)
+            close()
+        }
+    }.build()
+}
+
+private val filterCardsIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "FilterCards",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        strokeTabPath {
+            moveTo(4f, 8f)
+            horizontalLineTo(20f)
+            moveTo(4f, 16f)
+            horizontalLineTo(20f)
+        }
+        path(
+            fill = SolidColor(Color.Black),
+            stroke = null,
+            pathFillType = PathFillType.EvenOdd,
+        ) {
+            moveTo(9f, 8f)
+            arcTo(2.25f, 2.25f, 0f, true, true, 9.01f, 8f)
+            close()
+            moveTo(15f, 16f)
+            arcTo(2.25f, 2.25f, 0f, true, true, 15.01f, 16f)
+            close()
         }
     }.build()
 }

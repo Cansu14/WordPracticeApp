@@ -17,6 +17,8 @@ import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCat
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesViewModel
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileReducer
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileViewModel
+import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeReducer
+import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeViewModel
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReducer
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootReducer
@@ -81,6 +83,15 @@ val presentationModule = module {
             loadEditCategories = get(),
             deleteUserCategory = get(),
             notifyUserWordsChanged = get(),
+            reducer = get(),
+        )
+    }
+    factory { PracticeReducer() }
+    viewModel {
+        PracticeViewModel(
+            ensureDemoPreview = get(),
+            getWordsLibrary = get(),
+            observeUserWordsChanges = get(),
             reducer = get(),
         )
     }

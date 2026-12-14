@@ -11,8 +11,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.wordpracticeapp.domain.language.UiLanguage
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.profile.composable.ProfileHeaderRow
 import com.example.wordpracticeapp.presentation.profile.composable.ProfilePreferencesSection
 import com.example.wordpracticeapp.presentation.profile.composable.ProfilePracticeResultsSection
@@ -28,25 +26,20 @@ fun ProfileContent(
     onUiLanguageSelected: (UiLanguage) -> Unit,
     onNotificationsToggled: (Boolean) -> Unit,
     onLogOutClick: () -> Unit,
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = WordPracticeTheme.colors
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = WordPracticeDimens.screenHorizontal)
+            .padding(
+                top = WordPracticeDimens.profileHeaderTop,
+                bottom = WordPracticeDimens.profileScrollBottom,
+            ),
     ) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = WordPracticeDimens.screenHorizontal)
-                .padding(
-                    top = WordPracticeDimens.profileHeaderTop,
-                    bottom = WordPracticeDimens.profileScrollBottom,
-                ),
-        ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
@@ -73,10 +66,5 @@ fun ProfileContent(
                 onLogOutClick = onLogOutClick,
                 modifier = Modifier.padding(top = WordPracticeDimens.profilePreferencesSectionTop),
             )
-        }
-        WordPracticeBottomNav(
-            selectedTab = WordPracticeMainTab.Profile,
-            onTabSelected = onBottomTabSelected,
-        )
     }
 }

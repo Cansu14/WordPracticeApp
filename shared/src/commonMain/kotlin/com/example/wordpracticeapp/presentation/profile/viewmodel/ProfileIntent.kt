@@ -4,8 +4,6 @@ import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.domain.profile.ProfileSummary
 import com.example.wordpracticeapp.domain.words.WordsLoadError
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
-
 sealed interface ProfileIntent : Reducer.Intent {
     data object Opened : ProfileIntent
 
@@ -31,5 +29,4 @@ sealed interface ProfileIntent : Reducer.Intent {
 
     data object LogOutFailed : ProfileIntent
 
-    data class BottomTabSelected(val tab: WordPracticeMainTab) : ProfileIntent
 }

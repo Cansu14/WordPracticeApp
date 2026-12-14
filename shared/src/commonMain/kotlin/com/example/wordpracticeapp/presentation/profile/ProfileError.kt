@@ -12,21 +12,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.words.WordsLoadError
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.profileLoadErrorMessage
+import com.example.wordpracticeapp.presentation.profile.composable.ProfilePreviewTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticePreview
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
-import com.example.wordpracticeapp.presentation.profile.composable.ProfilePreviewTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun ProfileError(
     error: WordsLoadError,
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
@@ -34,37 +31,27 @@ fun ProfileError(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .padding(
+                top = WordPracticeDimens.profileHeaderTop,
+                start = WordPracticeDimens.screenHorizontal,
+                end = WordPracticeDimens.screenHorizontal,
+            ),
     ) {
-        Column(
+        Text(
+            text = strings.homeNavProfileLabel,
+            style = WordPracticeTypography.loginTitle,
+        )
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .padding(
-                    top = WordPracticeDimens.profileHeaderTop,
-                    start = WordPracticeDimens.screenHorizontal,
-                    end = WordPracticeDimens.screenHorizontal,
-                ),
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = strings.homeNavProfileLabel,
-                style = WordPracticeTypography.loginTitle,
+            WordPracticeUnknownErrorContent(
+                message = strings.profileLoadErrorMessage(error),
             )
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                WordPracticeUnknownErrorContent(
-                    message = strings.profileLoadErrorMessage(error),
-                )
-            }
         }
-        WordPracticeBottomNav(
-            selectedTab = WordPracticeMainTab.Profile,
-            onTabSelected = onBottomTabSelected,
-        )
     }
 }
 
@@ -78,7 +65,7 @@ fun ProfileError(
 @Composable
 internal fun ProfileErrorPreviewLight() {
     ProfilePreviewTheme(dark = false) {
-        ProfileError(error = WordsLoadError.Unknown(), onBottomTabSelected = {})
+        ProfileError(error = WordsLoadError.Unknown())
     }
 }
 
@@ -92,6 +79,6 @@ internal fun ProfileErrorPreviewLight() {
 @Composable
 internal fun ProfileErrorPreviewDark() {
     ProfilePreviewTheme(dark = true) {
-        ProfileError(error = WordsLoadError.Unknown(), onBottomTabSelected = {})
+        ProfileError(error = WordsLoadError.Unknown())
     }
 }

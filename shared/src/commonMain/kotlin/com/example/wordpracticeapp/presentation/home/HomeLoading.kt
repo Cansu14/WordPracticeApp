@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeHomePracticeSummaryCardLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeHomeWotdHeroCardLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeLoadingSectionBlock
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerLineLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeWordCardLoading
@@ -21,48 +19,36 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 
 @Composable
-fun HomeLoading(
-    onBottomTabSelected: (WordPracticeMainTab) -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
+fun HomeLoading(modifier: Modifier = Modifier) {
     val colors = WordPracticeTheme.colors
     WordPracticeShimmerHost {
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .background(colors.bg),
+                .background(colors.bg)
+                .padding(
+                    top = WordPracticeDimens.homeHeaderTop,
+                    start = WordPracticeDimens.screenHorizontal,
+                    end = WordPracticeDimens.screenHorizontal,
+                    bottom = WordPracticeSpacing.space4,
+                ),
+            verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.homeSectionGap),
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(
-                        top = WordPracticeDimens.homeHeaderTop,
-                        start = WordPracticeDimens.screenHorizontal,
-                        end = WordPracticeDimens.screenHorizontal,
-                        bottom = WordPracticeSpacing.space4,
-                    ),
-                verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.homeSectionGap),
+            WordPracticeShimmerLineLoading(
+                width = WordPracticeDimens.homeLoadingHeadlineWidth,
+                height = WordPracticeDimens.homeLoadingHeadlineHeight,
+            )
+            WordPracticeHomeWotdHeroCardLoading()
+            WordPracticeHomePracticeSummaryCardLoading()
+            WordPracticeLoadingSectionBlock(
+                titleBoneWidth = WordPracticeDimens.homeLoadingSectionTitleWidth,
+                titleToContentGap = WordPracticeDimens.homeLoadingRecentlyAddedTitleToCardsGap,
             ) {
-                WordPracticeShimmerLineLoading(
-                    width = WordPracticeDimens.homeLoadingHeadlineWidth,
-                    height = WordPracticeDimens.homeLoadingHeadlineHeight,
-                )
-                WordPracticeHomeWotdHeroCardLoading()
-                WordPracticeHomePracticeSummaryCardLoading()
-                WordPracticeLoadingSectionBlock(
-                    titleBoneWidth = WordPracticeDimens.homeLoadingSectionTitleWidth,
-                    titleToContentGap = WordPracticeDimens.homeLoadingRecentlyAddedTitleToCardsGap,
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3)) {
-                        WordPracticeWordCardLoading()
-                        WordPracticeWordCardLoading()
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3)) {
+                    WordPracticeWordCardLoading()
+                    WordPracticeWordCardLoading()
                 }
             }
-            WordPracticeBottomNav(
-                selectedTab = WordPracticeMainTab.Home,
-                onTabSelected = onBottomTabSelected,
-            )
         }
     }
 }

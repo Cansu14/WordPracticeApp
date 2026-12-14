@@ -8,7 +8,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeEffect
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeStatus
@@ -22,8 +21,6 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
     onNavigateToPractice: () -> Unit = {},
-    onNavigateToWords: () -> Unit = {},
-    onNavigateToProfile: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {
@@ -34,18 +31,13 @@ fun HomeScreen(
         viewModel.effect.collectLatest { effect ->
             when (effect) {
                 HomeEffect.NavigateToPractice -> onNavigateToPractice()
-                HomeEffect.NavigateToWords -> onNavigateToWords()
-                HomeEffect.NavigateToProfile -> onNavigateToProfile()
             }
         }
     }
 
     Box(modifier = modifier) {
         when (val status = state.status) {
-            HomeStatus.Loading -> HomeLoading(
-                modifier = Modifier.fillMaxSize(),
-                onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
-            )
+            HomeStatus.Loading -> HomeLoading(modifier = Modifier.fillMaxSize())
 
             is HomeStatus.Ready -> {
                 HomeContent(
@@ -55,7 +47,6 @@ fun HomeScreen(
                     onPracticeSummaryClick = { viewModel.sendIntent(HomeIntent.PracticeSummaryClicked) },
                     onWordCardClick = { viewModel.sendIntent(HomeIntent.WordCardClicked(it)) },
                     onDeleteWordClick = { viewModel.sendIntent(HomeIntent.DeleteWordClicked(it)) },
-                    onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
                 )
                 status.content.setCategoryLaunch?.let { launch ->
                     key(launch.wordId) {
@@ -73,7 +64,6 @@ fun HomeScreen(
             is HomeStatus.Error -> HomeError(
                 error = status.error,
                 modifier = Modifier.fillMaxSize(),
-                onBottomTabSelected = { viewModel.sendIntent(HomeIntent.BottomTabSelected(it)) },
             )
         }
     }

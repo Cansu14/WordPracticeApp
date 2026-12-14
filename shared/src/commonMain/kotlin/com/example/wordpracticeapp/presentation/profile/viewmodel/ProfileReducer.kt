@@ -2,7 +2,6 @@ package com.example.wordpracticeapp.presentation.profile.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.profile.ProfileSummary
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 
 class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
     override fun reduce(
@@ -52,10 +51,6 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
             content.copy(logOutInFlight = false)
         } to null
 
-        is ProfileIntent.BottomTabSelected -> {
-            val effect = intent.tab.toEffect()
-            state to effect
-        }
     }
 
     private fun updateReady(
@@ -77,10 +72,4 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
         notificationsEnabled = notificationsEnabled,
     )
 
-    private fun WordPracticeMainTab.toEffect(): ProfileEffect? = when (this) {
-        WordPracticeMainTab.Home -> ProfileEffect.NavigateToHome
-        WordPracticeMainTab.Words -> ProfileEffect.NavigateToWords
-        WordPracticeMainTab.Practice -> ProfileEffect.NavigateToPractice
-        WordPracticeMainTab.Profile -> null
-    }
 }
