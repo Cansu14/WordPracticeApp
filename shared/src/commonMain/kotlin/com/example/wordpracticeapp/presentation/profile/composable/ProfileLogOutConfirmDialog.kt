@@ -1,4 +1,4 @@
-package com.example.wordpracticeapp.presentation.profile
+package com.example.wordpracticeapp.presentation.profile.composable
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

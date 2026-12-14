@@ -4,7 +4,6 @@ import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.addword.CreateWordError
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.common.base.Reducer
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 
 @Immutable
 data class AddWordState(
@@ -64,7 +63,7 @@ data class AddWordReadyContent(
     val saving: Boolean = false,
     val pendingSave: PendingSave? = null,
     val saveError: CreateWordError? = null,
-    val addCategorySheet: AddCategorySheetState = AddCategorySheetState.Hidden,
+    val addCategorySheetOpen: Boolean = false,
     val missingTranslationPrompt: MissingTranslationPromptState = MissingTranslationPromptState.Hidden,
 ) {
     val translationField: TranslationFieldModel

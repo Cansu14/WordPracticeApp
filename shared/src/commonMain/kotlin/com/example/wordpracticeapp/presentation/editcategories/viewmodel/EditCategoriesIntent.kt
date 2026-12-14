@@ -1,7 +1,6 @@
 package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 
@@ -18,11 +17,7 @@ sealed class EditCategoriesIntent : Reducer.Intent {
 
     data object AddCategorySheetDismissed : EditCategoriesIntent()
 
-    data class AddCategoryNameChanged(val name: String) : EditCategoriesIntent()
-
-    data object AddCategorySaveClicked : EditCategoriesIntent()
-
-    data class AddCategorySaveFailed(val error: CreateCategoryError) : EditCategoriesIntent()
+    data class CategoryCreatedFromSheet(val category: UserCategoryWithWordCount) : EditCategoriesIntent()
 
     data class DeleteCategoryClicked(val categoryId: String) : EditCategoriesIntent()
 

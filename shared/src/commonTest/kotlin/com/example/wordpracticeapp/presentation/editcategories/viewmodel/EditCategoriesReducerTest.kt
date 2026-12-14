@@ -1,7 +1,5 @@
 package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
@@ -65,28 +63,7 @@ class EditCategoriesReducerTest {
         )
         val (state, _) = reducer.reduce(readyState, EditCategoriesIntent.AddCategoryClicked)
         val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        val sheet = assertIs<AddCategorySheetState.Visible>(ready.content.addCategorySheet)
-        assertEquals("", sheet.nameInput)
-    }
-
-    @Test
-    fun addCategorySaveFailed_showsError() {
-        val readyState = EditCategoriesState(
-            status = EditCategoriesStatus.Ready(
-                EditCategoriesReadyContent(
-                    categories = emptyList(),
-                    addCategorySheet = AddCategorySheetState.Visible(nameInput = "Travel", saving = true),
-                ),
-            ),
-        )
-        val (state, _) = reducer.reduce(
-            readyState,
-            EditCategoriesIntent.AddCategorySaveFailed(CreateCategoryError.DuplicateName),
-        )
-        val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        val sheet = assertIs<AddCategorySheetState.Visible>(ready.content.addCategorySheet)
-        assertEquals(CreateCategoryError.DuplicateName, sheet.saveError)
-        assertEquals(false, sheet.saving)
+        assertEquals(true, ready.content.addCategorySheetOpen)
     }
 
     @Test
@@ -100,53 +77,23 @@ class EditCategoriesReducerTest {
 
     @Test
     fun addCategorySheetDismissed_closesSheet() {
-        val readyState = readyWithSheet(AddCategorySheetState.Visible(nameInput = "Travel"))
+        val readyState = readyWithSheetOpen()
         val (state, _) = reducer.reduce(readyState, EditCategoriesIntent.AddCategorySheetDismissed)
         val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        assertEquals(AddCategorySheetState.Hidden, ready.content.addCategorySheet)
+        assertEquals(false, ready.content.addCategorySheetOpen)
     }
 
     @Test
-    fun addCategorySheetDismissed_ignoredWhileSaving() {
-        val readyState = readyWithSheet(
-            AddCategorySheetState.Visible(nameInput = "Travel", saving = true),
-        )
-        val (state, _) = reducer.reduce(readyState, EditCategoriesIntent.AddCategorySheetDismissed)
-        val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        assertIs<AddCategorySheetState.Visible>(ready.content.addCategorySheet)
-    }
-
-    @Test
-    fun addCategoryNameChanged_updatesInputAndClearsError() {
-        val readyState = readyWithSheet(
-            AddCategorySheetState.Visible(
-                nameInput = "",
-                saveError = CreateCategoryError.EmptyName,
-            ),
-        )
+    fun categoryCreatedFromSheet_closesSheet() {
+        val readyState = readyWithSheetOpen()
         val (state, _) = reducer.reduce(
             readyState,
-            EditCategoriesIntent.AddCategoryNameChanged("Nature"),
-        )
-        val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        val sheet = assertIs<AddCategorySheetState.Visible>(ready.content.addCategorySheet)
-        assertEquals("Nature", sheet.nameInput)
-        assertNull(sheet.saveError)
-    }
-
-    @Test
-    fun addCategorySaveClicked_setsSavingAndClearsError() {
-        val readyState = readyWithSheet(
-            AddCategorySheetState.Visible(
-                nameInput = "Travel",
-                saveError = CreateCategoryError.DuplicateName,
+            EditCategoriesIntent.CategoryCreatedFromSheet(
+                UserCategoryWithWordCount("c2", "Travel", 0),
             ),
         )
-        val (state, _) = reducer.reduce(readyState, EditCategoriesIntent.AddCategorySaveClicked)
         val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        val sheet = assertIs<AddCategorySheetState.Visible>(ready.content.addCategorySheet)
-        assertEquals(true, sheet.saving)
-        assertNull(sheet.saveError)
+        assertEquals(false, ready.content.addCategorySheetOpen)
     }
 
     @Test
@@ -155,7 +102,7 @@ class EditCategoriesReducerTest {
             status = EditCategoriesStatus.Ready(
                 EditCategoriesReadyContent(
                     categories = listOf(EditCategoryRow("c1", "Time", 1)),
-                    addCategorySheet = AddCategorySheetState.Visible(nameInput = "Travel", saving = true),
+                    addCategorySheetOpen = true,
                 ),
             ),
         )
@@ -169,7 +116,7 @@ class EditCategoriesReducerTest {
             ),
         )
         val ready = assertIs<EditCategoriesStatus.Ready>(state.status)
-        assertEquals(AddCategorySheetState.Hidden, ready.content.addCategorySheet)
+        assertEquals(false, ready.content.addCategorySheetOpen)
         assertEquals(2, ready.content.categories.size)
     }
 
@@ -229,12 +176,12 @@ class EditCategoriesReducerTest {
         assertIs<EditCategoriesStatus.Loading>(state.status)
     }
 
-    private fun readyWithSheet(sheet: AddCategorySheetState.Visible): EditCategoriesState =
+    private fun readyWithSheetOpen(): EditCategoriesState =
         EditCategoriesState(
             status = EditCategoriesStatus.Ready(
                 EditCategoriesReadyContent(
                     categories = listOf(EditCategoryRow("c1", "Time", 1)),
-                    addCategorySheet = sheet,
+                    addCategorySheetOpen = true,
                 ),
             ),
         )

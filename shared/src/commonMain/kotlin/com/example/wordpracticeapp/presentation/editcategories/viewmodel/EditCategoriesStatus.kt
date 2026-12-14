@@ -2,7 +2,6 @@ package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.words.WordsLoadError
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 
 sealed interface EditCategoriesStatus {
@@ -17,7 +16,7 @@ sealed interface EditCategoriesStatus {
 data class EditCategoriesReadyContent(
     val categories: List<EditCategoryRow>,
     val deletingCategoryIds: Set<String> = emptySet(),
-    val addCategorySheet: AddCategorySheetState = AddCategorySheetState.Hidden,
+    val addCategorySheetOpen: Boolean = false,
     val actionError: WordActionError? = null,
 )
 

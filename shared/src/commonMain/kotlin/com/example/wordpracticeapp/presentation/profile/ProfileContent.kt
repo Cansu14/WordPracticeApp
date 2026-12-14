@@ -13,6 +13,10 @@ import androidx.compose.ui.Modifier
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
+import com.example.wordpracticeapp.presentation.profile.composable.ProfileHeaderRow
+import com.example.wordpracticeapp.presentation.profile.composable.ProfilePreferencesSection
+import com.example.wordpracticeapp.presentation.profile.composable.ProfilePracticeResultsSection
+import com.example.wordpracticeapp.presentation.profile.composable.ProfileTotalWordsCard
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileReadyContent
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing

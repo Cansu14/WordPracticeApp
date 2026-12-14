@@ -1,4 +1,4 @@
-package com.example.wordpracticeapp.presentation.profile
+package com.example.wordpracticeapp.presentation.profile.composable
 
 import com.example.wordpracticeapp.domain.appearance.AppearanceMode
 

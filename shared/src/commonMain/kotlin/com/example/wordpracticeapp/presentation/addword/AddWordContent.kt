@@ -200,3 +200,19 @@ private fun AddWordContentPreview() {
         }
     }
 }
+
+
+@Preview(
+    name = "Add word loading — light",
+    widthDp = 390,
+    heightDp = 844,
+    showBackground = true,
+)
+@Composable
+private fun AddWordLoadingPreviewLight() {
+    WordPracticeTheme {
+        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
+            AddWordLoading(onBackClick = {})
+        }
+    }
+}

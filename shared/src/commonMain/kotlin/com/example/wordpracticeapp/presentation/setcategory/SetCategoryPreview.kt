@@ -37,19 +37,6 @@ private fun SetCategorySheetPreviewDark() {
 }
 
 @Preview(
-    name = "Set category sheet — loading",
-    widthDp = SET_CATEGORY_PREVIEW_WIDTH_DP,
-    heightDp = SET_CATEGORY_PREVIEW_HEIGHT_DP,
-    showBackground = true,
-)
-@Composable
-private fun SetCategorySheetPreviewLoading() {
-    SetCategoryPreviewTheme(dark = false) {
-        SetCategorySheetLoadingPreviewBody()
-    }
-}
-
-@Preview(
     name = "Set category sheet — load error",
     widthDp = SET_CATEGORY_PREVIEW_WIDTH_DP,
     heightDp = SET_CATEGORY_PREVIEW_HEIGHT_DP,
@@ -82,21 +69,6 @@ private fun SetCategorySheetReadyPreviewBody() {
         SetCategorySheetLayout(
             categoriesState = SetCategoryCategoriesState.Ready(categories),
             selectedCategoryId = categories.first().id,
-            saving = false,
-            saveError = null,
-            onCategoryToggle = {},
-            onSaveClick = {},
-            onCancelClick = {},
-        )
-    }
-}
-
-@Composable
-private fun SetCategorySheetLoadingPreviewBody() {
-    SetCategorySheetPreviewScaffold {
-        SetCategorySheetLayout(
-            categoriesState = SetCategoryCategoriesState.Loading,
-            selectedCategoryId = null,
             saving = false,
             saveError = null,
             onCategoryToggle = {},

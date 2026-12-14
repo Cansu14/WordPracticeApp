@@ -18,6 +18,4 @@ object WordPracticeOpacities {
 
     /** Profile avatar — light purple halo. */
     const val profileAvatarShadow = 0.24f
-
-
 }

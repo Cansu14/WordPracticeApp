@@ -1,40 +1,31 @@
 package com.example.wordpracticeapp.presentation.editcategories
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButtonLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerBone
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeEditCategoryRowLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenSubtitleLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
-import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
-import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.editCategoriesCard
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
-import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun EditCategoriesLoading(
@@ -60,22 +51,19 @@ fun EditCategoriesLoading(
                     .padding(horizontal = horizontal)
                     .padding(top = scrollTopInset),
             ) {
-                Text(
-                    text = strings.wordsEditCategoriesLabel,
-                    style = WordPracticeTypography.loginTitle,
+                WordPracticeScreenTitleLoading(
+                    width = WordPracticeDimens.editCategoriesLoadingTitleWidth,
                 )
-                Text(
-                    text = strings.editCategoriesSubtitle,
+                WordPracticeScreenSubtitleLoading(
+                    width = WordPracticeDimens.editCategoriesLoadingSubtitleWidth,
                     modifier = Modifier.padding(top = WordPracticeSpacing.space1),
-                    style = WordPracticeTypography.loginSubtitle,
-                    color = colors.text2,
                 )
                 Column(
                     modifier = Modifier.padding(top = WordPracticeSpacing.space4),
                     verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
                 ) {
                     repeat(WordPracticeDimens.editCategoriesLoadingCardCount) {
-                        EditCategoriesLoadingCard()
+                        WordPracticeEditCategoryRowLoading()
                     }
                 }
                 Spacer(Modifier.height(WordPracticeDimens.editCategoriesScrollBottomInset))
@@ -88,13 +76,7 @@ fun EditCategoriesLoading(
                     .padding(horizontal = horizontal)
                     .padding(top = headerTop),
             )
-            WordPracticeButterButton(
-                text = strings.editCategoriesAddLabel,
-                onClick = {},
-                enabled = false,
-                showLeadingPlus = true,
-                labelStyle = WordPracticeTypography.editCategoriesAddCategoryLabel,
-                prominentShadow = true,
+            WordPracticeButterButtonLoading(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
@@ -103,53 +85,6 @@ fun EditCategoriesLoading(
                     .navigationBarsPadding(),
             )
         }
-    }
-}
-
-@Composable
-private fun EditCategoriesLoadingCard(modifier: Modifier = Modifier) {
-    val colors = WordPracticeTheme.colors
-    val shape = RoundedCornerShape(WordPracticeRadii.editCategoriesCard)
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = WordPracticeSpacing.space1)
-            .heightIn(min = WordPracticeDimens.editCategoriesCardMinHeight)
-            .editCategoriesCard()
-            .background(colors.surface, shape)
-            .border(
-                width = WordPracticeDimens.fieldBorderWidth,
-                color = colors.border,
-                shape = shape,
-            )
-            .padding(
-                start = WordPracticeSpacing.space5,
-                end = WordPracticeSpacing.space3,
-                top = WordPracticeSpacing.space3,
-                bottom = WordPracticeSpacing.space3,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
-        ) {
-            WordPracticeShimmerBone(
-                modifier = Modifier
-                    .width(WordPracticeDimens.editCategoriesLoadingNameWidth)
-                    .height(WordPracticeDimens.editCategoriesLoadingNameHeight),
-            )
-            WordPracticeShimmerBone(
-                modifier = Modifier
-                    .width(WordPracticeDimens.editCategoriesLoadingCountWidth)
-                    .height(WordPracticeDimens.editCategoriesLoadingCountHeight),
-            )
-        }
-        WordPracticeShimmerBone(
-            modifier = Modifier.size(WordPracticeDimens.editCategoriesRowDeleteButtonSize),
-            shape = CircleShape,
-        )
     }
 }
 

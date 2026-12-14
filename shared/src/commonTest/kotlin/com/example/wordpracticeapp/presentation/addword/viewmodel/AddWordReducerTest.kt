@@ -1,10 +1,8 @@
 package com.example.wordpracticeapp.presentation.addword.viewmodel
 
 import com.example.wordpracticeapp.domain.addword.CreateWordError
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.setcategory.UserCategory
 import com.example.wordpracticeapp.domain.words.WordsLoadError
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -23,7 +21,7 @@ class AddWordReducerTest {
         selectedCategoryId: String? = null,
         saving: Boolean = false,
         saveError: CreateWordError? = null,
-        sheet: AddCategorySheetState = AddCategorySheetState.Hidden,
+        addCategorySheetOpen: Boolean = false,
         prompt: MissingTranslationPromptState = MissingTranslationPromptState.Hidden,
         preview: TranslationPreviewState = TranslationPreviewState.Idle,
     ) = AddWordState(
@@ -35,7 +33,7 @@ class AddWordReducerTest {
                 translationPreview = preview,
                 saving = saving,
                 saveError = saveError,
-                addCategorySheet = sheet,
+                addCategorySheetOpen = addCategorySheetOpen,
                 missingTranslationPrompt = prompt,
             ),
         ),
@@ -131,14 +129,9 @@ class AddWordReducerTest {
     }
 
     @Test
-    fun addCategorySaveFailed_showsSheetError() {
-        val state = readyState(
-            sheet = AddCategorySheetState.Visible(nameInput = "", saving = true),
-        )
-        val err = CreateCategoryError.EmptyName
-        val (next, _) = reducer.reduce(state, AddWordIntent.AddCategorySaveFailed(err))
+    fun addCategoryClicked_opensSheet() {
+        val (next, _) = reducer.reduce(readyState(), AddWordIntent.AddCategoryClicked)
         val ready = assertIs<AddWordStatus.Ready>(next.status)
-        val sheet = assertIs<AddCategorySheetState.Visible>(ready.content.addCategorySheet)
-        assertEquals(err, sheet.saveError)
+        assertEquals(true, ready.content.addCategorySheetOpen)
     }
 }

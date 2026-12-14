@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.presentation.addword
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -12,7 +13,18 @@ import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordIntent
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordStatus
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordViewModel
 import com.example.wordpracticeapp.presentation.addword.viewmodel.MissingTranslationPromptState
-import com.example.wordpracticeapp.presentation.editcategories.AnimatedAddCategorySheetHost
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.addcategory.ADD_CATEGORY_SHEET_EXIT_HOLD_MS
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheet
+import com.example.wordpracticeapp.presentation.addcategory.viewmodel.AddCategoryHostKey
+import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -44,6 +56,16 @@ fun AddWordScreen(
 
         is AddWordStatus.Ready -> {
             val content = status.content
+            var addCategorySheetMounted by remember { mutableStateOf(false) }
+            if (content.addCategorySheetOpen) {
+                addCategorySheetMounted = true
+            }
+            LaunchedEffect(content.addCategorySheetOpen) {
+                if (!content.addCategorySheetOpen) {
+                    delay(ADD_CATEGORY_SHEET_EXIT_HOLD_MS)
+                    addCategorySheetMounted = false
+                }
+            }
             Box(modifier.fillMaxSize()) {
                 AddWordContent(
                     content = content,
@@ -54,13 +76,17 @@ fun AddWordScreen(
                     onSaveClick = { viewModel.sendIntent(AddWordIntent.SaveClicked) },
                     modifier = Modifier.fillMaxSize(),
                 )
-                AnimatedAddCategorySheetHost(
-                    sheet = content.addCategorySheet,
-                    onNameChange = { viewModel.sendIntent(AddWordIntent.AddCategoryNameChanged(it)) },
-                    onSaveClick = { viewModel.sendIntent(AddWordIntent.AddCategorySaveClicked) },
-                    onDismiss = { viewModel.sendIntent(AddWordIntent.AddCategorySheetDismissed) },
-                    modifier = Modifier.fillMaxSize(),
-                )
+                if (addCategorySheetMounted) {
+                    AddCategorySheet(
+                        visible = content.addCategorySheetOpen,
+                        hostKey = AddCategoryHostKey.ADD_WORD,
+                        onDismiss = { viewModel.sendIntent(AddWordIntent.AddCategorySheetDismissed) },
+                        onCategoryCreated = { category ->
+                            viewModel.sendIntent(AddWordIntent.CategoryCreatedFromSheet(category))
+                        },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 when (content.missingTranslationPrompt) {
                     MissingTranslationPromptState.Hidden -> Unit
                     MissingTranslationPromptState.Visible -> {

@@ -1,4 +1,4 @@
-package com.example.wordpracticeapp.presentation.profile
+package com.example.wordpracticeapp.presentation.profile.composable
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

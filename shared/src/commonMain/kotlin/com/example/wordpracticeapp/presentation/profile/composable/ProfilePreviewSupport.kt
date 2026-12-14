@@ -1,6 +1,7 @@
-package com.example.wordpracticeapp.presentation.profile
+package com.example.wordpracticeapp.presentation.profile.composable
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import com.example.wordpracticeapp.domain.appearance.AppearanceMode
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.i18n.LocalUiLanguage
@@ -18,7 +19,7 @@ internal fun ProfilePreviewTheme(
 ) {
     val appearance = if (dark) AppearanceMode.Dark else AppearanceMode.Light
     WordPracticeTheme(appearance = appearance) {
-        androidx.compose.runtime.CompositionLocalProvider(
+        CompositionLocalProvider(
             LocalAppearanceSelection provides AppearanceSelection(
                 mode = appearance,
                 onSelect = {},

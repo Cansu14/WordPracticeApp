@@ -10,13 +10,9 @@ import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationParams
 import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.WordTranslationResolveResult
 import com.example.wordpracticeapp.domain.addword.toCreateWordError
-import com.example.wordpracticeapp.domain.editcategories.CreateUserCategoryParams
-import com.example.wordpracticeapp.domain.editcategories.CreateUserCategoryUseCaseImpl
-import com.example.wordpracticeapp.domain.editcategories.toCreateCategoryError
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -24,7 +20,6 @@ import kotlinx.coroutines.launch
 
 class AddWordViewModel(
     private val listUserCategories: ListUserCategoriesUseCaseImpl,
-    private val createUserCategory: CreateUserCategoryUseCaseImpl,
     private val resolveWordTranslation: ResolveWordTranslationUseCaseImpl,
     private val createUserWord: CreateUserWordUseCaseImpl,
     private val notifyUserWordsChanged: NotifyUserWordsChangedUseCaseImpl,
@@ -46,7 +41,7 @@ class AddWordViewModel(
             AddWordIntent.SaveWithoutTranslationConfirmed,
             -> executePendingSave()
 
-            AddWordIntent.AddCategorySaveClicked -> createCategoryIfSubmitting()
+            is AddWordIntent.CategoryCreatedFromSheet -> reloadCategoriesSelecting(event.category.id)
 
             else -> Unit
         }
@@ -240,31 +235,15 @@ class AddWordViewModel(
         }
     }
 
-    private fun createCategoryIfSubmitting() {
-        val ready = state.value.status as? AddWordStatus.Ready ?: return
-        val sheet = ready.content.addCategorySheet as? AddCategorySheetState.Visible ?: return
-        if (!sheet.saving) return
-        val name = sheet.nameInput.trim()
+    private fun reloadCategoriesSelecting(categoryId: String) {
         viewModelScope.launch {
-            runCatching {
-                createUserCategory(CreateUserCategoryParams(name = name)).first()
-            }.onSuccess { created ->
-                notifyUserWordsChanged(Unit).first()
-                runCatching { listUserCategories(Unit).first() }
-                    .onSuccess { categories ->
-                        sendIntent(
-                            AddWordIntent.AddCategorySaveSucceeded(
-                                categories = categories,
-                                newCategoryId = created.id,
-                            ),
-                        )
+            runCatching { listUserCategories(Unit).first() }
+                .onSuccess { categories ->
+                    sendIntent(AddWordIntent.CategoriesLoadSucceeded(categories))
+                    if (categories.any { it.id == categoryId }) {
+                        sendIntent(AddWordIntent.CategorySelected(categoryId))
                     }
-                    .onFailure { error ->
-                        sendIntent(AddWordIntent.AddCategorySaveFailed(error.toCreateCategoryError()))
-                    }
-            }.onFailure { throwable ->
-                sendIntent(AddWordIntent.AddCategorySaveFailed(throwable.toCreateCategoryError()))
-            }
+                }
         }
     }
 

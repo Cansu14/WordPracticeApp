@@ -2,7 +2,7 @@ package com.example.wordpracticeapp.presentation.addword.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.addword.CreateWordError
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
+import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
 import com.example.wordpracticeapp.domain.setcategory.UserCategory
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 
@@ -27,6 +27,8 @@ sealed class AddWordIntent : Reducer.Intent {
 
     data class CategoryToggled(val categoryId: String) : AddWordIntent()
 
+    data class CategorySelected(val categoryId: String) : AddWordIntent()
+
     data object SaveClicked : AddWordIntent()
 
     data object SaveResolveMissing : AddWordIntent()
@@ -47,14 +49,7 @@ sealed class AddWordIntent : Reducer.Intent {
 
     data object AddCategorySheetDismissed : AddWordIntent()
 
-    data class AddCategoryNameChanged(val name: String) : AddWordIntent()
-
-    data object AddCategorySaveClicked : AddWordIntent()
-
-    data class AddCategorySaveFailed(val error: CreateCategoryError) : AddWordIntent()
-
-    data class AddCategorySaveSucceeded(
-        val categories: List<UserCategory>,
-        val newCategoryId: String,
+    data class CategoryCreatedFromSheet(
+        val category: UserCategoryWithWordCount,
     ) : AddWordIntent()
 }

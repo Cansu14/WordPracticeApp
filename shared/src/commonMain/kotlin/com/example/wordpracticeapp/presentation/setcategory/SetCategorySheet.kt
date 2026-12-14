@@ -25,18 +25,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordpracticeapp.domain.setcategory.SetCategoryLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButtonLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCenteredShimmerLineLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSheetLoadErrorCard
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerBone
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScrollContentFade
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.setCategoryLoadErrorMessage
 import com.example.wordpracticeapp.presentation.i18n.setCategorySaveErrorMessage
@@ -164,54 +165,72 @@ internal fun SetCategorySheetLayout(
                 .clip(RoundedCornerShape(2.dp))
                 .background(colors.text2.copy(alpha = WordPracticeOpacities.sheetDragHandle)),
         )
-        Text(
-            text = strings.setCategoryTitle,
-            modifier = Modifier.padding(top = WordPracticeSpacing.space2),
-            style = WordPracticeTypography.setCategorySheetTitle,
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-        ) {
-            SetCategoryChipsSection(
-                categoriesState = categoriesState,
-                selectedCategoryId = selectedCategoryId,
-                onCategoryToggle = onCategoryToggle,
-                modifier = Modifier.fillMaxSize(),
-            )
-            if (categoriesState is SetCategoryCategoriesState.Ready) {
-                SetCategoryChipsScrollFade(
-                    modifier = Modifier.align(Alignment.BottomCenter),
-                )
+        if (categoriesState is SetCategoryCategoriesState.Loading) {
+            WordPracticeShimmerHost {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                ) {
+                    WordPracticeScreenTitleLoading(
+                        width = WordPracticeDimens.setCategoryLoadingTitleWidth,
+                        modifier = Modifier.padding(top = WordPracticeSpacing.space2),
+                    )
+                    SetCategoryChipsLoading(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .padding(top = WordPracticeSpacing.space3),
+                    )
+                    SetCategorySheetActionsShimmer()
+                }
             }
+        } else {
+            Text(
+                text = strings.setCategoryTitle,
+                modifier = Modifier.padding(top = WordPracticeSpacing.space2),
+                style = WordPracticeTypography.setCategorySheetTitle,
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+            ) {
+                SetCategoryChipsSection(
+                    categoriesState = categoriesState,
+                    selectedCategoryId = selectedCategoryId,
+                    onCategoryToggle = onCategoryToggle,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                if (categoriesState is SetCategoryCategoriesState.Ready) {
+                    WordPracticeScrollContentFade(
+                        fadeColor = colors.surface,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                    )
+                }
+            }
+            SetCategorySheetActions(
+                saveEnabled = categoriesState is SetCategoryCategoriesState.Ready,
+                saveLoading = saving,
+                saveError = saveError,
+                onSaveClick = onSaveClick,
+                onCancelClick = onCancelClick,
+            )
         }
-        SetCategorySheetActions(
-            saveEnabled = categoriesState is SetCategoryCategoriesState.Ready,
-            saveLoading = saving,
-            saveError = saveError,
-            onSaveClick = onSaveClick,
-            onCancelClick = onCancelClick,
-        )
     }
 }
 
 @Composable
-private fun SetCategoryChipsScrollFade(modifier: Modifier = Modifier) {
-    val colors = WordPracticeTheme.colors
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(WordPracticeDimens.setCategoryChipsFadeHeight)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        colors.surface.copy(alpha = 0f),
-                        colors.surface,
-                    ),
-                ),
-            ),
-    )
+private fun SetCategorySheetActionsShimmer() {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        WordPracticeButterButtonLoading(
+            modifier = Modifier.padding(top = WordPracticeSpacing.space2),
+        )
+        WordPracticeCenteredShimmerLineLoading(
+            width = WordPracticeDimens.setCategoryLoadingCancelLabelWidth,
+            height = WordPracticeDimens.homeLoadingBoneHeightMd,
+        )
+    }
 }
 
 @Composable
@@ -234,7 +253,7 @@ private fun SetCategorySheetActions(
         WordPracticeButterButton(
             text = strings.setCategorySaveLabel,
             onClick = onSaveClick,
-            enabled = saveEnabled && saveError == null,
+            enabled = saveEnabled && !saveLoading,
             loading = saveLoading,
             modifier = Modifier.padding(top = WordPracticeSpacing.space2),
         )
@@ -266,13 +285,7 @@ private fun SetCategoryChipsSection(
     val chipsScroll = rememberScrollState()
     Box(modifier = modifier.fillMaxSize()) {
         when (categoriesState) {
-            SetCategoryCategoriesState.Loading -> {
-                SetCategoryChipsLoading(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = WordPracticeSpacing.space3),
-                )
-            }
+            SetCategoryCategoriesState.Loading -> Unit
 
             is SetCategoryCategoriesState.Error -> {
                 val strings = LocalUiStrings.current
@@ -307,30 +320,3 @@ private fun SetCategoryChipsSection(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun SetCategoryChipsLoading(modifier: Modifier = Modifier) {
-    WordPracticeShimmerHost {
-        FlowRow(
-            modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
-            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
-        ) {
-            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthMedium)
-            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthLong)
-            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthShort)
-            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthLong)
-            SetCategoryLoadingChip(WordPracticeDimens.setCategoryLoadingChipWidthMedium)
-        }
-    }
-}
-
-@Composable
-private fun SetCategoryLoadingChip(width: Dp) {
-    WordPracticeShimmerBone(
-        modifier = Modifier
-            .width(width)
-            .height(WordPracticeDimens.chipHeight),
-        shape = RoundedCornerShape(WordPracticeRadii.chip),
-    )
-}

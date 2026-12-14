@@ -5,9 +5,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
+import com.example.wordpracticeapp.presentation.addcategory.ADD_CATEGORY_SHEET_EXIT_HOLD_MS
+import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheet
+import kotlinx.coroutines.delay
+import com.example.wordpracticeapp.presentation.addcategory.viewmodel.AddCategoryHostKey
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesEffect
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesIntent
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesStatus
@@ -42,7 +48,16 @@ fun EditCategoriesScreen(
         )
 
         is EditCategoriesStatus.Ready -> {
-            val sheet = status.content.addCategorySheet
+            var addCategorySheetMounted by remember { mutableStateOf(false) }
+            if (status.content.addCategorySheetOpen) {
+                addCategorySheetMounted = true
+            }
+            LaunchedEffect(status.content.addCategorySheetOpen) {
+                if (!status.content.addCategorySheetOpen) {
+                    delay(ADD_CATEGORY_SHEET_EXIT_HOLD_MS)
+                    addCategorySheetMounted = false
+                }
+            }
             Box(modifier.fillMaxSize()) {
                 EditCategoriesContent(
                     content = status.content,
@@ -51,13 +66,19 @@ fun EditCategoriesScreen(
                     onDeleteCategoryClick = { viewModel.sendIntent(EditCategoriesIntent.DeleteCategoryClicked(it)) },
                     modifier = Modifier.fillMaxSize(),
                 )
-                AnimatedAddCategorySheetHost(
-                    sheet = sheet,
-                    onNameChange = { viewModel.sendIntent(EditCategoriesIntent.AddCategoryNameChanged(it)) },
-                    onSaveClick = { viewModel.sendIntent(EditCategoriesIntent.AddCategorySaveClicked) },
-                    onDismiss = { viewModel.sendIntent(EditCategoriesIntent.AddCategorySheetDismissed) },
-                    modifier = Modifier.fillMaxSize(),
-                )
+                if (addCategorySheetMounted) {
+                    AddCategorySheet(
+                        visible = status.content.addCategorySheetOpen,
+                        hostKey = AddCategoryHostKey.EDIT_CATEGORIES,
+                        onDismiss = {
+                            viewModel.sendIntent(EditCategoriesIntent.AddCategorySheetDismissed)
+                        },
+                        onCategoryCreated = { category ->
+                            viewModel.sendIntent(EditCategoriesIntent.CategoryCreatedFromSheet(category))
+                        },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
         }
 

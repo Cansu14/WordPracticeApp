@@ -1,9 +1,7 @@
 package com.example.wordpracticeapp.presentation.editcategories.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.editcategories.UserCategoryWithWordCount
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 
 class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState, EditCategoriesEffect> {
@@ -29,46 +27,15 @@ class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState,
         EditCategoriesIntent.BackClicked -> state to EditCategoriesEffect.NavigateBack
 
         EditCategoriesIntent.AddCategoryClicked -> updateReady(state) { content ->
-            content.copy(addCategorySheet = AddCategorySheetState.Visible(nameInput = ""))
+            content.copy(addCategorySheetOpen = true)
         } to null
 
         EditCategoriesIntent.AddCategorySheetDismissed -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            if (sheet.saving) content else content.copy(addCategorySheet = AddCategorySheetState.Hidden)
+            content.copy(addCategorySheetOpen = false)
         } to null
 
-        is EditCategoriesIntent.AddCategoryNameChanged -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            content.copy(
-                addCategorySheet = sheet.copy(
-                    nameInput = intent.name,
-                    saveError = null,
-                ),
-            )
-        } to null
-
-        EditCategoriesIntent.AddCategorySaveClicked -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            if (sheet.saving) return@updateReady content
-            val trimmed = sheet.nameInput.trim()
-            if (trimmed.isEmpty()) {
-                return@updateReady content.copy(
-                    addCategorySheet = sheet.copy(
-                        saving = false,
-                        saveError = CreateCategoryError.EmptyName,
-                    ),
-                )
-            }
-            content.copy(
-                addCategorySheet = sheet.copy(saving = true, saveError = null),
-            )
-        } to null
-
-        is EditCategoriesIntent.AddCategorySaveFailed -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            content.copy(
-                addCategorySheet = sheet.copy(saving = false, saveError = intent.error),
-            )
+        is EditCategoriesIntent.CategoryCreatedFromSheet -> updateReady(state) { content ->
+            content.copy(addCategorySheetOpen = false)
         } to null
 
         is EditCategoriesIntent.DeleteCategoryClicked -> updateReady(state) { content ->
@@ -112,7 +79,7 @@ class EditCategoriesReducer : Reducer<EditCategoriesIntent, EditCategoriesState,
         deletingCategoryIds = preserveDeleting.filter { id ->
             any { row -> row.id == id }
         }.toSet(),
-        addCategorySheet = AddCategorySheetState.Hidden,
+        addCategorySheetOpen = false,
         actionError = preserveActionError,
     )
 }

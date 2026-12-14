@@ -6,17 +6,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCenteredScreenTitleLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
-import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun LoginLoading(
@@ -35,12 +34,11 @@ fun LoginLoading(
                     end = WordPracticeDimens.screenHorizontal,
                 ),
         ) {
-            Text(
-                text = strings.loginTitle,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-                style = WordPracticeTypography.loginTitle,
-            )
+            WordPracticeShimmerHost {
+                WordPracticeCenteredScreenTitleLoading(
+                    width = WordPracticeDimens.authLoadingTitleWidth,
+                )
+            }
             Box(
                 modifier = Modifier
                     .weight(1f)

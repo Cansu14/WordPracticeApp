@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.profile.composable.ProfileLogOutConfirmDialog
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileEffect
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileIntent
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileStatus
@@ -69,7 +70,6 @@ fun ProfileScreen(
             is ProfileStatus.Error -> ProfileError(
                 modifier = Modifier.fillMaxSize(),
                 error = status.error,
-                onRetryClick = { viewModel.sendIntent(ProfileIntent.RetryClicked) },
                 onBottomTabSelected = { viewModel.sendIntent(ProfileIntent.BottomTabSelected(it)) },
             )
         }

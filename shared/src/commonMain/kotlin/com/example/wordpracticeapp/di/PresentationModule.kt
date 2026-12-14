@@ -6,6 +6,8 @@ import com.example.wordpracticeapp.presentation.login.viewmodel.LoginReducer
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginViewModel
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterReducer
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterViewModel
+import com.example.wordpracticeapp.presentation.addcategory.viewmodel.AddCategoryReducer
+import com.example.wordpracticeapp.presentation.addcategory.viewmodel.AddCategoryViewModel
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryReducer
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryViewModel
@@ -55,11 +57,18 @@ val presentationModule = module {
             reducer = get(),
         )
     }
+    factory { AddCategoryReducer() }
+    viewModel {
+        AddCategoryViewModel(
+            createUserCategory = get(),
+            notifyUserWordsChanged = get(),
+            reducer = get(),
+        )
+    }
     factory { AddWordReducer() }
     viewModel {
         AddWordViewModel(
             listUserCategories = get(),
-            createUserCategory = get(),
             resolveWordTranslation = get(),
             createUserWord = get(),
             notifyUserWordsChanged = get(),
@@ -70,7 +79,6 @@ val presentationModule = module {
     viewModel {
         EditCategoriesViewModel(
             loadEditCategories = get(),
-            createUserCategory = get(),
             deleteUserCategory = get(),
             notifyUserWordsChanged = get(),
             reducer = get(),

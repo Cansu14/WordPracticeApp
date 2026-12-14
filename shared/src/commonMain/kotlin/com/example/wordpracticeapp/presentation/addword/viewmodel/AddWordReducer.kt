@@ -1,9 +1,7 @@
 package com.example.wordpracticeapp.presentation.addword.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
-import com.example.wordpracticeapp.domain.editcategories.CreateCategoryError
 import com.example.wordpracticeapp.domain.setcategory.UserCategory
-import com.example.wordpracticeapp.presentation.addcategory.AddCategorySheetState
 
 class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
     override fun reduce(
@@ -22,7 +20,7 @@ class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
                         selectedCategoryId = previous?.content?.selectedCategoryId,
                         saving = false,
                         saveError = null,
-                        addCategorySheet = previous?.content?.addCategorySheet ?: AddCategorySheetState.Hidden,
+                        addCategorySheetOpen = previous?.content?.addCategorySheetOpen ?: false,
                         missingTranslationPrompt = MissingTranslationPromptState.Hidden,
                         translationPreview = TranslationPreviewState.Idle,
                     ),
@@ -81,6 +79,10 @@ class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
             content.copy(translationPreview = TranslationPreviewState.Idle)
         } to null
 
+        is AddWordIntent.CategorySelected -> updateReady(state) { content ->
+            content.copy(selectedCategoryId = intent.categoryId)
+        } to null
+
         is AddWordIntent.CategoryToggled -> updateReady(state) { content ->
             content.copy(
                 selectedCategoryId = if (content.selectedCategoryId == intent.categoryId) {
@@ -119,54 +121,15 @@ class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
         } to null
 
         AddWordIntent.AddCategoryClicked -> updateReady(state) { content ->
-            content.copy(addCategorySheet = AddCategorySheetState.Visible(nameInput = ""))
+            content.copy(addCategorySheetOpen = true)
         } to null
 
         AddWordIntent.AddCategorySheetDismissed -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            if (sheet.saving) content else content.copy(addCategorySheet = AddCategorySheetState.Hidden)
+            content.copy(addCategorySheetOpen = false)
         } to null
 
-        is AddWordIntent.AddCategoryNameChanged -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            content.copy(
-                addCategorySheet = sheet.copy(
-                    nameInput = intent.name,
-                    saveError = null,
-                ),
-            )
-        } to null
-
-        AddWordIntent.AddCategorySaveClicked -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            if (sheet.saving) return@updateReady content
-            val trimmed = sheet.nameInput.trim()
-            if (trimmed.isEmpty()) {
-                return@updateReady content.copy(
-                    addCategorySheet = sheet.copy(
-                        saving = false,
-                        saveError = CreateCategoryError.EmptyName,
-                    ),
-                )
-            }
-            content.copy(
-                addCategorySheet = sheet.copy(saving = true, saveError = null),
-            )
-        } to null
-
-        is AddWordIntent.AddCategorySaveFailed -> updateReady(state) { content ->
-            val sheet = content.addCategorySheet as? AddCategorySheetState.Visible ?: return@updateReady content
-            content.copy(
-                addCategorySheet = sheet.copy(saving = false, saveError = intent.error),
-            )
-        } to null
-
-        is AddWordIntent.AddCategorySaveSucceeded -> updateReady(state) { content ->
-            content.copy(
-                categories = intent.categories.toOptions(),
-                selectedCategoryId = intent.newCategoryId,
-                addCategorySheet = AddCategorySheetState.Hidden,
-            )
+        is AddWordIntent.CategoryCreatedFromSheet -> updateReady(state) { content ->
+            content.copy(addCategorySheetOpen = false)
         } to null
     }
 
