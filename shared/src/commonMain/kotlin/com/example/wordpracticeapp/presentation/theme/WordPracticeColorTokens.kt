@@ -62,6 +62,9 @@ data class WordPracticeColorTokens(
     fun themeSegmentIconTint(selected: Boolean): Color =
         if (selected) onPrimary else text2
 
+    val wordsSearchFieldBackground: Color
+        get() = if (isDark) surfaceAlt else surface
+
     /** Practice hero — opaque purple “Filter cards” pill (light chip is a step lighter than dark). */
     val practiceHeroFilterButtonBackground: Color
         get() = heroChip
@@ -69,9 +72,6 @@ data class WordPracticeColorTokens(
     /** Practice hero stack — front flashcard matches dark cream card in every theme. */
     val practiceHeroStackFrontCardBackground: Color
         get() = WordPracticeColors.dark.invBg
-
-    val practiceHeroStackQuestionMarkColor: Color
-        get() = WordPracticeColors.dark.invText
 
     val practiceHeroStackFrontCardBorderColor: Color
         get() = WordPracticeColors.dark.invSub

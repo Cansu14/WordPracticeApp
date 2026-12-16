@@ -1,7 +1,12 @@
 package com.example.wordpracticeapp.presentation.practice.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
-import com.example.wordpracticeapp.domain.words.WordsLibrary
+import com.example.wordpracticeapp.domain.practice.PracticeSessionConfig
+import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
+import com.example.wordpracticeapp.domain.words.LibraryCategory
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
+import com.example.wordpracticeapp.domain.words.toggled
+
 class PracticeReducer : Reducer<PracticeIntent, PracticeState, PracticeEffect> {
     override fun reduce(
         state: PracticeState,
@@ -13,8 +18,9 @@ class PracticeReducer : Reducer<PracticeIntent, PracticeState, PracticeEffect> {
 
         is PracticeIntent.LoadSucceeded -> {
             val previous = state.status as? PracticeStatus.Ready
-            val content = intent.library.toReadyContent(
+            val content = intent.categories.toReadyContent(
                 preserveFilter = previous?.content?.categoryFilter,
+                preserveSessionConfig = previous?.content?.sessionConfig,
             )
             state.copy(status = PracticeStatus.Ready(content)) to null
         }
@@ -24,12 +30,28 @@ class PracticeReducer : Reducer<PracticeIntent, PracticeState, PracticeEffect> {
         ) to null
 
         is PracticeIntent.CategoryChipClicked -> updateReady(state) { content ->
-            content.withCategoryChipToggled(intent.categoryId)
+            content.copy(
+                categoryFilter = content.categoryFilter.toggled(intent.categoryId),
+                actionError = null,
+            )
         } to null
 
-        PracticeIntent.FilterCardsClicked,
-        PracticeIntent.StartPracticeClicked,
-        -> state to null
+        PracticeIntent.FilterCardsClicked -> updateReady(state) { content ->
+            content.copy(actionError = null)
+        } to PracticeEffect.NavigateToFilterCards
+
+        PracticeIntent.StartPracticeClicked -> state to null
+
+        is PracticeIntent.StartPracticePersistSucceeded ->
+            state to PracticeEffect.NavigateToPracticeSession(intent.launch)
+
+        PracticeIntent.StartPracticePersistFailed -> updateReady(state) { content ->
+            content.copy(actionError = WordActionError.StartPracticeFailed)
+        } to null
+
+        is PracticeIntent.SessionConfigLoaded -> updateReady(state) { content ->
+            content.copy(sessionConfig = intent.config)
+        } to null
     }
 
     private fun updateReady(
@@ -40,32 +62,12 @@ class PracticeReducer : Reducer<PracticeIntent, PracticeState, PracticeEffect> {
         return state.copy(status = PracticeStatus.Ready(transform(ready.content)))
     }
 
-    private fun WordsLibrary.toReadyContent(
-        preserveFilter: PracticeCategoryFilter? = null,
+    private fun List<LibraryCategory>.toReadyContent(
+        preserveFilter: LibraryCategoryFilter? = null,
+        preserveSessionConfig: PracticeSessionConfig? = null,
     ): PracticeReadyContent = PracticeReadyContent(
-        categories = categories.map { PracticeCategoryOption(id = it.id, name = it.name) },
-        categoryFilter = preserveFilter ?: PracticeCategoryFilter.All,
+        categories = this,
+        categoryFilter = preserveFilter ?: LibraryCategoryFilter.All,
+        sessionConfig = preserveSessionConfig ?: PracticeSessionConfig.Default,
     )
-
-    private fun PracticeReadyContent.withCategoryChipToggled(categoryId: String): PracticeReadyContent {
-        val nextFilter = when {
-            categoryId == PRACTICE_FILTER_ALL_ID -> PracticeCategoryFilter.All
-            categoryFilter is PracticeCategoryFilter.All -> PracticeCategoryFilter.Categories(setOf(categoryId))
-            categoryFilter is PracticeCategoryFilter.Categories -> {
-                val toggled = if (categoryId in categoryFilter.ids) {
-                    categoryFilter.ids - categoryId
-                } else {
-                    categoryFilter.ids + categoryId
-                }
-                if (toggled.isEmpty()) {
-                    PracticeCategoryFilter.All
-                } else {
-                    PracticeCategoryFilter.Categories(toggled)
-                }
-            }
-            else -> categoryFilter
-        }
-        return copy(categoryFilter = nextFilter)
-    }
-
 }

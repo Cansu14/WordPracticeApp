@@ -17,6 +17,10 @@ import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCat
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesViewModel
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileReducer
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileViewModel
+import com.example.wordpracticeapp.presentation.filtercards.viewmodel.FilterCardsReducer
+import com.example.wordpracticeapp.presentation.filtercards.viewmodel.FilterCardsViewModel
+import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionReducer
+import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionViewModel
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeReducer
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeViewModel
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReducer
@@ -90,8 +94,26 @@ val presentationModule = module {
     viewModel {
         PracticeViewModel(
             ensureDemoPreview = get(),
-            getWordsLibrary = get(),
+            getLibraryCategories = get(),
             observeUserWordsChanges = get(),
+            getPracticeSessionConfig = get(),
+            savePendingPracticeSessionLaunch = get(),
+            reducer = get(),
+        )
+    }
+    factory { FilterCardsReducer() }
+    viewModel {
+        FilterCardsViewModel(
+            getPracticeSessionConfig = get(),
+            savePracticeSessionConfig = get(),
+            reducer = get(),
+        )
+    }
+    factory { PracticeSessionReducer() }
+    viewModel {
+        PracticeSessionViewModel(
+            getPendingPracticeSessionLaunch = get(),
+            clearPendingPracticeSessionLaunch = get(),
             reducer = get(),
         )
     }

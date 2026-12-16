@@ -7,12 +7,6 @@ object WordPracticeOpacities {
 
     const val homeHeroButtonDecoration = 0.35f
 
-    /** Practice hero — rearmost stack card on purple fill. */
-    const val practiceHeroStackLavenderCard = 0.72f
-
-    /** Practice hero — white front stack card hairline on purple. */
-    const val practiceHeroStackFrontCardBorder = 0.55f
-
     /** Practice hero — rearmost stack card outline on purple fill. */
     const val practiceHeroStackBackCardBorder = 0.32f
 

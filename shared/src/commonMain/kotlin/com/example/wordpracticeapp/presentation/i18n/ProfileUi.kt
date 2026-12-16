@@ -10,5 +10,5 @@ fun UiStrings.profileLoadErrorMessage(error: WordsLoadError): String = when (err
 fun UiStrings.profilePracticePercentLabel(correct: Int, wrong: Int): String {
     val total = correct + wrong
     val percent = if (total == 0) 0 else correct * 100 / total
-    return profilePracticePercentFormat.format(percent)
+    return profilePracticePercentFormat.replace("%d", percent.toString())
 }

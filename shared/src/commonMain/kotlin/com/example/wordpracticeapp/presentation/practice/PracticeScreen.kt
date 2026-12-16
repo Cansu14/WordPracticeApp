@@ -7,13 +7,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.domain.practice.PracticeSessionLaunch
+import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeEffect
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeIntent
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeStatus
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeViewModel
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun PracticeScreen(
+    onNavigateToFilterCards: () -> Unit,
+    onNavigateToPracticeSession: (PracticeSessionLaunch) -> Unit,
     viewModel: PracticeViewModel = koinViewModel(),
     modifier: Modifier = Modifier,
 ) {
@@ -21,6 +26,15 @@ fun PracticeScreen(
 
     LaunchedEffect(Unit) {
         viewModel.sendIntent(PracticeIntent.Opened)
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.effect.collectLatest { effect ->
+            when (effect) {
+                PracticeEffect.NavigateToFilterCards -> onNavigateToFilterCards()
+                is PracticeEffect.NavigateToPracticeSession -> onNavigateToPracticeSession(effect.launch)
+            }
+        }
     }
 
     Box(modifier = modifier) {

@@ -184,33 +184,19 @@ private fun PracticeSessionCardsIllustration(modifier: Modifier = Modifier) {
             shape = cardShape,
             backgroundColor = colors.heroButton,
         )
-        Box(
-            modifier = Modifier
-                .stackCardLayer(
-                    offsetX = WordPracticeDimens.practiceHeroFrontCardOffsetX,
-                    offsetY = WordPracticeDimens.practiceHeroFrontCardOffsetY,
-                    rotationZ = WordPracticeDimens.practiceHeroFrontCardRotation,
-                )
-                .size(
-                    width = WordPracticeDimens.practiceHeroFrontCardWidth,
-                    height = WordPracticeDimens.practiceHeroFrontCardHeight,
-                )
-                .softCard()
-                .clip(cardShape)
-                .background(colors.practiceHeroStackFrontCardBackground)
-                .border(
-                    width = WordPracticeDimens.fieldBorderWidth,
-                    color = colors.practiceHeroStackFrontCardBorderColor,
-                    shape = cardShape,
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = "?",
-                style = WordPracticeTypography.practiceHeroStackQuestionMark,
-                color = colors.practiceHeroStackQuestionMarkColor,
-            )
-        }
+        PracticeStackCard(
+            modifier = Modifier.stackCardLayer(
+                offsetX = WordPracticeDimens.practiceHeroFrontCardOffsetX,
+                offsetY = WordPracticeDimens.practiceHeroFrontCardOffsetY,
+                rotationZ = WordPracticeDimens.practiceHeroFrontCardRotation,
+            ),
+            width = WordPracticeDimens.practiceHeroFrontCardWidth,
+            height = WordPracticeDimens.practiceHeroFrontCardHeight,
+            shape = cardShape,
+            backgroundColor = colors.practiceHeroStackFrontCardBackground,
+            borderColor = colors.practiceHeroStackFrontCardBorderColor,
+            elevated = true,
+        )
     }
 }
 
@@ -233,9 +219,11 @@ private fun PracticeStackCard(
     backgroundColor: Color,
     modifier: Modifier = Modifier,
     borderColor: Color? = null,
+    elevated: Boolean = false,
 ) {
     Box(
         modifier = modifier
+            .then(if (elevated) Modifier.softCard() else Modifier)
             .size(width = width, height = height)
             .clip(shape)
             .background(backgroundColor)

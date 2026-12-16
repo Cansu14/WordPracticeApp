@@ -48,6 +48,16 @@ fun WordPracticeBackChevronIcon(tint: Color, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun WordPracticeLanguageDirectionArrowIcon(tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = languageDirectionArrowIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier.size(WordPracticeDimens.filterCardsLanguageDirectionArrowSize),
+    )
+}
+
+@Composable
 fun WordPracticeCategorySettingsIcon(tint: Color, modifier: Modifier = Modifier) {
     Icon(
         imageVector = categorySettingsIcon,
@@ -203,6 +213,24 @@ private val fabAddIcon: ImageVector by lazy {
             verticalLineTo(19f)
             moveTo(5f, 12f)
             horizontalLineTo(19f)
+        }
+    }.build()
+}
+
+private val languageDirectionArrowIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "LanguageDirectionArrow",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        strokeTabPath(strokeWidth = EMPHASIZED_STROKE) {
+            moveTo(5f, 12f)
+            lineTo(19f, 12f)
+            moveTo(13f, 6f)
+            lineTo(19f, 12f)
+            lineTo(13f, 18f)
         }
     }.build()
 }

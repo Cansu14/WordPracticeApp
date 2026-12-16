@@ -7,6 +7,7 @@ fun UiStrings.wordActionErrorTitle(error: WordActionError): String = when (error
     WordActionError.RemoveFailed -> wordActionErrorRemoveTitle
     is WordActionError.DeleteFailed -> wordActionErrorDeleteTitle
     is WordActionError.DeleteCategoryFailed -> wordActionErrorDeleteCategoryTitle
+    WordActionError.StartPracticeFailed -> wordActionErrorStartPracticeTitle
 }
 
 fun UiStrings.wordActionErrorMessage(error: WordActionError): String = when (error) {
@@ -14,4 +15,5 @@ fun UiStrings.wordActionErrorMessage(error: WordActionError): String = when (err
     WordActionError.RemoveFailed -> wordActionErrorRemoveMessage
     is WordActionError.DeleteFailed -> wordActionErrorDeleteMessage
     is WordActionError.DeleteCategoryFailed -> wordActionErrorDeleteCategoryMessage
+    WordActionError.StartPracticeFailed -> wordActionErrorStartPracticeMessage
 }

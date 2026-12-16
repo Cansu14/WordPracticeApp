@@ -16,14 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChipLabelTone
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticePlayIcon
 import com.example.wordpracticeapp.presentation.practice.composable.PracticeSessionHeroCard
-import com.example.wordpracticeapp.presentation.practice.viewmodel.PRACTICE_FILTER_ALL_ID
-import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeCategoryFilter
-import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeCategoryOption
+import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_ALL_ID
+import com.example.wordpracticeapp.domain.words.LibraryCategory
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeReadyContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_HEIGHT_DP
@@ -87,12 +88,12 @@ fun PracticeContent(
                 Box(Modifier.width(screenHorizontal))
                 WordPracticeCategoryChip(
                     label = strings.wordsFilterAllLabel,
-                    selected = content.categoryFilter is PracticeCategoryFilter.All,
-                    onClick = { onCategoryChipClick(PRACTICE_FILTER_ALL_ID) },
+                    selected = content.categoryFilter is LibraryCategoryFilter.All,
+                    onClick = { onCategoryChipClick(LIBRARY_CATEGORY_FILTER_ALL_ID) },
                     unselectedLabelTone = WordPracticeCategoryChipLabelTone.Prominent,
                 )
                 content.categories.forEach { category ->
-                    val selected = content.categoryFilter is PracticeCategoryFilter.Categories &&
+                    val selected = content.categoryFilter is LibraryCategoryFilter.Categories &&
                         category.id in content.categoryFilter.ids
                     WordPracticeCategoryChip(
                         label = category.name,
@@ -115,6 +116,12 @@ fun PracticeContent(
                 verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.practiceHeroToStartPracticeGap),
             ) {
                 PracticeSessionHeroCard(onFilterCardsClick = onFilterCardsClick)
+                content.actionError?.let { error ->
+                    WordPracticeActionErrorBanner(
+                        error = error,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 WordPracticeButterButton(
                     text = strings.practiceStartPracticeLabel,
                     onClick = onStartPracticeClick,
@@ -165,9 +172,9 @@ internal fun PracticeContentPreviewDark() {
 
 internal fun previewPracticeReadyContent(): PracticeReadyContent = PracticeReadyContent(
     categories = listOf(
-        PracticeCategoryOption("1", "Time"),
-        PracticeCategoryOption("2", "Personality"),
-        PracticeCategoryOption("3", "Communication"),
+        LibraryCategory(id = "1", name = "Time"),
+        LibraryCategory(id = "2", name = "Personality"),
+        LibraryCategory(id = "3", name = "Communication"),
     ),
-    categoryFilter = PracticeCategoryFilter.All,
+    categoryFilter = LibraryCategoryFilter.All,
 )

@@ -21,6 +21,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordAction
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScrollContentFade
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesReadyContent
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoryRow
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
@@ -43,44 +44,88 @@ fun EditCategoriesContent(
     val headerTop = WordPracticeDimens.editCategoriesHeaderTop
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
+    val listFadeHeight = WordPracticeDimens.editCategoriesListFadeHeight
+    val footerBottom = WordPracticeDimens.editCategoriesFooterBottom
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(colors.bg),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = horizontal)
-                .padding(top = scrollTopInset),
-        ) {
-            Text(
-                text = strings.wordsEditCategoriesLabel,
-                style = WordPracticeTypography.loginTitle,
-            )
-            Text(
-                text = strings.editCategoriesSubtitle,
-                modifier = Modifier.padding(top = WordPracticeSpacing.space1),
-                style = WordPracticeTypography.loginSubtitle,
-                color = colors.text2,
-            )
-            Column(
-                modifier = Modifier.padding(top = WordPracticeSpacing.space4),
-                verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+        Column(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
             ) {
-                content.categories.forEach { category ->
-                    EditCategoriesCategoryCard(
-                        name = category.name,
-                        wordCount = category.wordCount,
-                        deleteContentDescription = strings.editCategoriesDeleteCategoryLabel,
-                        deleteInFlight = category.id in content.deletingCategoryIds,
-                        deleteEnabled = category.id !in content.deletingCategoryIds,
-                        onDeleteClick = { onDeleteCategoryClick(category.id) },
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = horizontal)
+                        .padding(top = scrollTopInset),
+                ) {
+                    Text(
+                        text = strings.wordsEditCategoriesLabel,
+                        style = WordPracticeTypography.loginTitle,
+                    )
+                    Text(
+                        text = strings.editCategoriesSubtitle,
+                        modifier = Modifier.padding(top = WordPracticeSpacing.space1),
+                        style = WordPracticeTypography.loginSubtitle,
+                        color = colors.text2,
+                    )
+                    Column(
+                        modifier = Modifier.padding(top = WordPracticeSpacing.space4),
+                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+                    ) {
+                        content.categories.forEach { category ->
+                            EditCategoriesCategoryCard(
+                                name = category.name,
+                                wordCount = category.wordCount,
+                                deleteContentDescription = strings.editCategoriesDeleteCategoryLabel,
+                                deleteInFlight = category.id in content.deletingCategoryIds,
+                                deleteEnabled = category.id !in content.deletingCategoryIds,
+                                onDeleteClick = { onDeleteCategoryClick(category.id) },
+                            )
+                        }
+                    }
+                    Spacer(
+                        Modifier.height(
+                            listFadeHeight + WordPracticeSpacing.space3,
+                        ),
                     )
                 }
+                WordPracticeScrollContentFade(
+                    fadeColor = colors.bg,
+                    height = listFadeHeight,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
             }
-            Spacer(Modifier.height(WordPracticeDimens.editCategoriesScrollBottomInset))
+            content.actionError?.let { error ->
+                WordPracticeActionErrorBanner(
+                    error = error,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset)
+                        .padding(bottom = WordPracticeSpacing.space3),
+                )
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.bg)
+                    .navigationBarsPadding()
+                    .padding(horizontal = horizontal)
+                    .padding(bottom = footerBottom),
+            ) {
+                WordPracticeButterButton(
+                    text = strings.editCategoriesAddLabel,
+                    onClick = onAddCategoryClick,
+                    showLeadingPlus = true,
+                    labelStyle = WordPracticeTypography.editCategoriesAddCategoryLabel,
+                    prominentShadow = true,
+                )
+            }
         }
         WordPracticeScreenBackButton(
             contentDescription = strings.navigateBackContentDescription,
@@ -89,29 +134,6 @@ fun EditCategoriesContent(
                 .align(Alignment.TopStart)
                 .padding(horizontal = horizontal)
                 .padding(top = headerTop),
-        )
-        content.actionError?.let { error ->
-            WordPracticeActionErrorBanner(
-                error = error,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(horizontal = WordPracticeDimens.actionErrorBannerHorizontalInset)
-                    .padding(bottom = WordPracticeDimens.editCategoriesActionErrorAboveFooter)
-                    .navigationBarsPadding(),
-            )
-        }
-        WordPracticeButterButton(
-            text = strings.editCategoriesAddLabel,
-            onClick = onAddCategoryClick,
-            showLeadingPlus = true,
-            labelStyle = WordPracticeTypography.editCategoriesAddCategoryLabel,
-            prominentShadow = true,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = horizontal)
-                .padding(bottom = WordPracticeDimens.editCategoriesFooterBottom)
-                .navigationBarsPadding(),
         )
     }
 }

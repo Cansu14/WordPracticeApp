@@ -28,7 +28,7 @@ fun WordPracticeSearchFieldLoading(
             .fillMaxWidth()
             .height(WordPracticeDimens.searchHeight)
             .clip(RoundedCornerShape(WordPracticeDimens.searchFieldLoadingRadius))
-            .background(colors.surface)
+            .background(colors.wordsSearchFieldBackground)
             .padding(horizontal = WordPracticeSpacing.space4),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),

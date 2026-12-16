@@ -1,6 +1,7 @@
 package com.example.wordpracticeapp.presentation.words.viewmodel
 
 import androidx.compose.runtime.Immutable
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
@@ -19,7 +20,7 @@ data class WordsReadyContent(
     val allWords: List<WordsListWord>,
     val categories: List<WordsCategoryOption>,
     val searchQuery: String,
-    val categoryFilter: WordsCategoryFilter,
+    val categoryFilter: LibraryCategoryFilter,
     val visibleWords: List<WordsListWord>,
     val deletingWordIds: Set<String> = emptySet(),
     val setCategoryLaunch: SetCategoryLaunch? = null,

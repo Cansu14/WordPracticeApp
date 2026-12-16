@@ -89,6 +89,7 @@ object WordPracticeDimens {
     val homeBottomNavOuterPaddingTop = 8.dp
     val homeBottomNavOuterPaddingBottom = 18.dp
     val homeBottomNavInnerHeight = 52.dp
+    val editCategoriesListFadeHeight = 40.dp
     val bottomNavItemIconLabelGap = 2.dp
     val loginIconSize = 22.dp
     val loginIconGap = 10.dp
@@ -118,9 +119,13 @@ object WordPracticeDimens {
     val actionErrorBannerHorizontalInset = WordPracticeSpacing.space4
     val wordsHeaderTop = 56.dp
     val wordsListBottomPadding = 72.dp
+    val wordsNoResultsTopPadding = 40.dp
     val wordsFabBottomInset = 20.dp
     val wordsFabWithActionErrorBottomInset = 88.dp
     val wordsSearchIconSize = 24.dp
+    val wordsNoResultsSearchIconSize = 52.dp
+    val wordsNoResultsMinusBadgeSize = 28.dp
+    val wordsNoResultsMinusIconSize = 16.dp
     val wordsCountBadgeHeight = 28.dp
     val wordsCategorySettingsButtonSize = 36.dp
     val wordsCategorySettingsIconSize = 20.dp
@@ -144,15 +149,11 @@ object WordPracticeDimens {
     val editCategoriesRowDeleteButtonSize = 38.dp
     val editCategoriesRowDeleteIconSize = 20.dp
     val editCategoriesFooterBottom = 34.dp
-    val editCategoriesScrollBottomInset =
-        butterButtonHeight + editCategoriesFooterBottom + 12.dp
     val editCategoriesLoadingCardCount = 5
     val editCategoriesLoadingNameWidth = 112.dp
     val editCategoriesLoadingNameHeight = 16.dp
     val editCategoriesLoadingCountWidth = 72.dp
     val editCategoriesLoadingCountHeight = 12.dp
-    val editCategoriesActionErrorAboveFooter =
-        editCategoriesFooterBottom + butterButtonHeight + WordPracticeSpacing.space3
     val addWordHeaderTop = editCategoriesHeaderTop
     val addWordFooterBottom = editCategoriesFooterBottom
     val addWordScrollBottomInset =
@@ -238,8 +239,23 @@ object WordPracticeDimens {
     const val practiceHeroFrontCardRotation = -4f
     val practiceHeroSessionTitleTop = WordPracticeSpacing.space3
     val practiceHeroFilterIconSize = 20.dp
+    val filterCardsLanguageDirectionSegmentedHeight = 52.dp
+    val filterCardsLanguageDirectionArrowSize = 14.dp
+    val filterCardsSectionTitleLoadingWidth = 132.dp
+    val filterCardsSectionTitleLoadingHeight = 22.dp
+    val filterCardsCountChipHorizontalPadding = 10.dp
+    val filterCardsCountChipShimmerWidthAll = 44.dp
+    val filterCardsCountChipShimmerWidthNumeric = 40.dp
+    val filterCardsModeRowMinHeight = editCategoriesCardMinHeight
+    val filterCardsModeIconCircleSize = 44.dp
+    val filterCardsModeIconGraphicSize = 22.dp
+    val filterCardsRadioSize = 24.dp
+    val filterCardsRadioCheckSize = 14.dp
+    val filterCardsFooterBottom = editCategoriesFooterBottom
     val practiceLoadingSubtitleWidth = 248.dp
     val practiceLoadingChooseCategoryWidth = 144.dp
-    val practiceLoadingHeroMinHeight = practiceHeroCardMinHeight
+    val practiceLoadingHeroEyebrowWidth = 112.dp
+    val practiceLoadingHeroSessionTitleWidth = 200.dp
+    val practiceLoadingHeroSessionTitleHeight = 28.dp
     val practiceContentBottomPadding = WordPracticeSpacing.space4
 }

@@ -1,6 +1,8 @@
 package com.example.wordpracticeapp.presentation.words.viewmodel
 
+import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_ALL_ID
 import com.example.wordpracticeapp.domain.words.LibraryCategory
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.LibraryWord
 import com.example.wordpracticeapp.domain.words.WordsLibrary
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
@@ -28,7 +30,7 @@ class WordsReducerTest {
     fun loadSucceeded_defaultsToAllFilter() {
         val (next, _) = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library))
         val ready = next.status as WordsStatus.Ready
-        assertTrue(ready.content.categoryFilter is WordsCategoryFilter.All)
+        assertTrue(ready.content.categoryFilter is LibraryCategoryFilter.All)
         assertEquals(2, ready.content.visibleWords.size)
     }
 
@@ -49,12 +51,12 @@ class WordsReducerTest {
         val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
         val afterCat = reducer.reduce(loaded, WordsIntent.CategoryChipClicked("c1")).first
         val readyCat = afterCat.status as WordsStatus.Ready
-        assertEquals(WordsCategoryFilter.Categories(setOf("c1")), readyCat.content.categoryFilter)
+        assertEquals(LibraryCategoryFilter.Categories(setOf("c1")), readyCat.content.categoryFilter)
         assertEquals(1, readyCat.content.visibleWords.size)
 
         val afterSecond = reducer.reduce(afterCat, WordsIntent.CategoryChipClicked("c2")).first
         val multi = afterSecond.status as WordsStatus.Ready
-        assertEquals(WordsCategoryFilter.Categories(setOf("c1", "c2")), multi.content.categoryFilter)
+        assertEquals(LibraryCategoryFilter.Categories(setOf("c1", "c2")), multi.content.categoryFilter)
         assertEquals(2, multi.content.visibleWords.size)
     }
 
@@ -78,7 +80,7 @@ class WordsReducerTest {
                         allWords = emptyList(),
                         categories = emptyList(),
                         searchQuery = "",
-                        categoryFilter = WordsCategoryFilter.All,
+                        categoryFilter = LibraryCategoryFilter.All,
                         visibleWords = emptyList(),
                         deletingWordIds = setOf("w1"),
                     ),
@@ -109,7 +111,7 @@ class WordsReducerTest {
                         allWords = emptyList(),
                         categories = emptyList(),
                         searchQuery = "",
-                        categoryFilter = WordsCategoryFilter.All,
+                        categoryFilter = LibraryCategoryFilter.All,
                         visibleWords = emptyList(),
                         actionError = WordActionError.DeleteFailed("w1"),
                     ),
@@ -132,9 +134,9 @@ class WordsReducerTest {
     fun categoryChip_allResetsSelection() {
         val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
         val filtered = reducer.reduce(loaded, WordsIntent.CategoryChipClicked("c1")).first
-        val (next, _) = reducer.reduce(filtered, WordsIntent.CategoryChipClicked(WORDS_FILTER_ALL_ID))
+        val (next, _) = reducer.reduce(filtered, WordsIntent.CategoryChipClicked(LIBRARY_CATEGORY_FILTER_ALL_ID))
         val ready = next.status as WordsStatus.Ready
-        assertTrue(ready.content.categoryFilter is WordsCategoryFilter.All)
+        assertTrue(ready.content.categoryFilter is LibraryCategoryFilter.All)
         assertEquals(2, ready.content.visibleWords.size)
     }
 }

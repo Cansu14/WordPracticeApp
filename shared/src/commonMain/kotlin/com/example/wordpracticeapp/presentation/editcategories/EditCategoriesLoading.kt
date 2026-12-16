@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButtonLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScrollContentFade
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeEditCategoryRowLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenSubtitleLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
@@ -38,35 +39,64 @@ fun EditCategoriesLoading(
     val headerTop = WordPracticeDimens.editCategoriesHeaderTop
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
+    val listFadeHeight = WordPracticeDimens.editCategoriesListFadeHeight
+    val footerBottom = WordPracticeDimens.editCategoriesFooterBottom
     WordPracticeShimmerHost {
         Box(
             modifier = modifier
                 .fillMaxSize()
                 .background(colors.bg),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = horizontal)
-                    .padding(top = scrollTopInset),
-            ) {
-                WordPracticeScreenTitleLoading(
-                    width = WordPracticeDimens.editCategoriesLoadingTitleWidth,
-                )
-                WordPracticeScreenSubtitleLoading(
-                    width = WordPracticeDimens.editCategoriesLoadingSubtitleWidth,
-                    modifier = Modifier.padding(top = WordPracticeSpacing.space1),
-                )
-                Column(
-                    modifier = Modifier.padding(top = WordPracticeSpacing.space4),
-                    verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+            Column(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
                 ) {
-                    repeat(WordPracticeDimens.editCategoriesLoadingCardCount) {
-                        WordPracticeEditCategoryRowLoading()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = horizontal)
+                            .padding(top = scrollTopInset),
+                    ) {
+                        WordPracticeScreenTitleLoading(
+                            width = WordPracticeDimens.editCategoriesLoadingTitleWidth,
+                        )
+                        WordPracticeScreenSubtitleLoading(
+                            width = WordPracticeDimens.editCategoriesLoadingSubtitleWidth,
+                            modifier = Modifier.padding(top = WordPracticeSpacing.space1),
+                        )
+                        Column(
+                            modifier = Modifier.padding(top = WordPracticeSpacing.space4),
+                            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+                        ) {
+                            repeat(WordPracticeDimens.editCategoriesLoadingCardCount) {
+                                WordPracticeEditCategoryRowLoading()
+                            }
+                        }
+                        Spacer(
+                            Modifier.height(
+                                listFadeHeight + WordPracticeSpacing.space3,
+                            ),
+                        )
                     }
+                    WordPracticeScrollContentFade(
+                        fadeColor = colors.bg,
+                        height = listFadeHeight,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                    )
                 }
-                Spacer(Modifier.height(WordPracticeDimens.editCategoriesScrollBottomInset))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(colors.bg)
+                        .navigationBarsPadding()
+                        .padding(horizontal = horizontal)
+                        .padding(bottom = footerBottom),
+                ) {
+                    WordPracticeButterButtonLoading()
+                }
             }
             WordPracticeScreenBackButton(
                 contentDescription = strings.navigateBackContentDescription,
@@ -75,14 +105,6 @@ fun EditCategoriesLoading(
                     .align(Alignment.TopStart)
                     .padding(horizontal = horizontal)
                     .padding(top = headerTop),
-            )
-            WordPracticeButterButtonLoading(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = horizontal)
-                    .padding(bottom = WordPracticeDimens.editCategoriesFooterBottom)
-                    .navigationBarsPadding(),
             )
         }
     }

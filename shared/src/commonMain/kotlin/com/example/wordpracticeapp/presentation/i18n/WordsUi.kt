@@ -11,3 +11,6 @@ fun UiStrings.wordsLoadErrorMessage(error: WordsLoadError): String = when (error
     WordsLoadError.Network -> wordsLoadErrorNetwork
     is WordsLoadError.Unknown -> wordsLoadErrorUnknown
 }
+
+fun UiStrings.wordsNoResultsMessage(query: String): String =
+    wordsNoResultsMessageFormat.replace("%s", query.trim())

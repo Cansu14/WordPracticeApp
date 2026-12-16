@@ -1,7 +1,9 @@
 package com.example.wordpracticeapp.presentation.words.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.WordsLibrary
+import com.example.wordpracticeapp.domain.words.toggled
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 
@@ -92,7 +94,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
             allWords = listWords,
             categories = categoryOptions,
             searchQuery = preserveFrom?.searchQuery ?: "",
-            categoryFilter = preserveFrom?.categoryFilter ?: WordsCategoryFilter.All,
+            categoryFilter = preserveFrom?.categoryFilter ?: LibraryCategoryFilter.All,
             visibleWords = emptyList(),
             deletingWordIds = emptySet(),
             setCategoryLaunch = null,
@@ -104,28 +106,14 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
     private fun WordsReadyContent.withSearchQuery(query: String): WordsReadyContent =
         rebuild(searchQuery = query)
 
-    private fun WordsReadyContent.withCategoryChipToggled(categoryId: String): WordsReadyContent {
-        val nextFilter = when {
-            categoryId == WORDS_FILTER_ALL_ID -> WordsCategoryFilter.All
-            categoryFilter is WordsCategoryFilter.All -> WordsCategoryFilter.Categories(setOf(categoryId))
-            categoryFilter is WordsCategoryFilter.Categories -> {
-                val toggled = if (categoryId in categoryFilter.ids) {
-                    categoryFilter.ids - categoryId
-                } else {
-                    categoryFilter.ids + categoryId
-                }
-                if (toggled.isEmpty()) WordsCategoryFilter.All else WordsCategoryFilter.Categories(toggled)
-            }
-            else -> categoryFilter
-        }
-        return rebuild(categoryFilter = nextFilter)
-    }
+    private fun WordsReadyContent.withCategoryChipToggled(categoryId: String): WordsReadyContent =
+        rebuild(categoryFilter = categoryFilter.toggled(categoryId))
 
     private fun WordsReadyContent.rebuild(
         allWords: List<WordsListWord> = this.allWords,
         categories: List<WordsCategoryOption> = this.categories,
         searchQuery: String = this.searchQuery,
-        categoryFilter: WordsCategoryFilter = this.categoryFilter,
+        categoryFilter: LibraryCategoryFilter = this.categoryFilter,
         deletingWordIds: Set<String> = this.deletingWordIds,
         setCategoryLaunch: SetCategoryLaunch? = this.setCategoryLaunch,
         actionError: WordActionError? = this.actionError,

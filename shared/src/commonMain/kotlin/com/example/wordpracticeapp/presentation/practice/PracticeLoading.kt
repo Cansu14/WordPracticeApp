@@ -2,18 +2,16 @@ package com.example.wordpracticeapp.presentation.practice
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButtonLoading
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeHomeWotdHeroCardLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSessionHeroCardLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerChipLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
@@ -79,17 +77,9 @@ fun PracticeLoading(modifier: Modifier = Modifier) {
                         top = WordPracticeSpacing.space4,
                         bottom = WordPracticeDimens.practiceContentBottomPadding,
                     ),
-                verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
+                verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.practiceHeroToStartPracticeGap),
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(WordPracticeDimens.practiceLoadingHeroMinHeight),
-                ) {
-                    WordPracticeHomeWotdHeroCardLoading(
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
+                WordPracticeSessionHeroCardLoading()
                 WordPracticeButterButtonLoading()
             }
         }

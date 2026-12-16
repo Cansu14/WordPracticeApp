@@ -64,7 +64,7 @@ fun WordPracticeSearchField(
                 .height(WordPracticeDimens.searchHeight)
                 .searchField()
                 .clip(shape)
-                .background(colors.surface)
+                .background(colors.wordsSearchFieldBackground)
                 .border(WordPracticeDimens.fieldBorderWidth, borderColor, shape)
                 .padding(horizontal = WordPracticeDimens.fieldHorizontalPadding),
             verticalAlignment = Alignment.CenterVertically,
@@ -78,7 +78,11 @@ fun WordPracticeSearchField(
                 onValueChange = onValueChange,
                 enabled = enabled,
                 singleLine = true,
-                textStyle = WordPracticeTypography.fieldInput.copy(color = colors.text1),
+                textStyle = if (value.isNotEmpty()) {
+                    WordPracticeTypography.wordsSearchQuery
+                } else {
+                    WordPracticeTypography.fieldInput.copy(color = colors.text1)
+                },
                 cursorBrush = SolidColor(colors.primary),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = keyboardActions,

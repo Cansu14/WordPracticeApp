@@ -1,22 +1,13 @@
 package com.example.wordpracticeapp.presentation.words.viewmodel
 
 import androidx.compose.runtime.Immutable
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.LibraryWord
-
-/** Sentinel id for the synthetic “All” filter chip (not a server category). */
-const val WORDS_FILTER_ALL_ID = "__all__"
-
-@Immutable
-sealed interface WordsCategoryFilter {
-    data object All : WordsCategoryFilter
-
-    data class Categories(val ids: Set<String>) : WordsCategoryFilter
-}
 
 internal fun filterLibraryWords(
     words: List<WordsListWord>,
     searchQuery: String,
-    categoryFilter: WordsCategoryFilter,
+    categoryFilter: LibraryCategoryFilter,
 ): List<WordsListWord> {
     val query = searchQuery.trim()
     return words.filter { word ->
@@ -24,8 +15,8 @@ internal fun filterLibraryWords(
             word.term.contains(query, ignoreCase = true) ||
             word.translation.contains(query, ignoreCase = true)
         val matchesCategory = when (categoryFilter) {
-            WordsCategoryFilter.All -> true
-            is WordsCategoryFilter.Categories -> word.categoryId != null && word.categoryId in categoryFilter.ids
+            LibraryCategoryFilter.All -> true
+            is LibraryCategoryFilter.Categories -> word.categoryId != null && word.categoryId in categoryFilter.ids
         }
         matchesSearch && matchesCategory
     }

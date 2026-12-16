@@ -8,7 +8,9 @@ import com.example.wordpracticeapp.data.editcategories.SupabaseEditCategoriesRep
 import com.example.wordpracticeapp.data.setcategory.SupabaseSetCategoryRepository
 import com.example.wordpracticeapp.data.library.UserWordsChangeNotifierImpl
 import com.example.wordpracticeapp.data.profile.SupabaseProfileRepository
+import com.example.wordpracticeapp.data.practice.LocalPracticeSetupRepository
 import com.example.wordpracticeapp.data.words.SupabaseWordsRepository
+import com.example.wordpracticeapp.domain.practice.PracticeSetupRepository
 import com.example.wordpracticeapp.domain.profile.ProfileRepository
 import com.example.wordpracticeapp.domain.library.UserWordsChangeNotifier
 import com.example.wordpracticeapp.data.language.LocalUiLanguageRepository
@@ -42,4 +44,5 @@ val dataModule = module {
     single<WordsRepository> { SupabaseWordsRepository(get()) }
     single<ProfileRepository> { SupabaseProfileRepository(get()) }
     single<UserWordsChangeNotifier> { UserWordsChangeNotifierImpl() }
+    single<PracticeSetupRepository> { LocalPracticeSetupRepository(get()) }
 }

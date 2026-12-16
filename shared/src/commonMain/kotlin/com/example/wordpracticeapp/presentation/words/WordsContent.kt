@@ -39,8 +39,8 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
-import com.example.wordpracticeapp.presentation.words.viewmodel.WORDS_FILTER_ALL_ID
-import com.example.wordpracticeapp.presentation.words.viewmodel.WordsCategoryFilter
+import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_ALL_ID
+import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsCategoryOption
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsListWord
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReadyContent
@@ -78,31 +78,46 @@ fun WordsContent(
                         onCategoryChipClick = onCategoryChipClick,
                         onEditCategoriesClick = onEditCategoriesClick,
                     )
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = WordPracticeDimens.screenHorizontal,
-                                end = WordPracticeDimens.screenHorizontal,
-                                top = WordPracticeSpacing.space3,
-                                bottom = WordPracticeDimens.wordsListBottomPadding,
-                            ),
-                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
-                    ) {
-                        content.visibleWords.forEach { word ->
-                            val deleting = content.deletingWordIds.contains(word.id)
-                            val cardEnabled = !deleting && !content.overlayBlocksWordActions
-                            WordPracticeWordCard(
-                                term = word.term,
-                                translation = strings.wordTranslationDisplay(word.translation),
-                                categoryName = word.categoryName,
-                                deleteContentDescription = strings.homeDeleteWordLabel,
-                                deleteEnabled = cardEnabled,
-                                deleteInFlight = deleting,
-                                cardClickEnabled = cardEnabled,
-                                onCardClick = { onWordCardClick(word.id) },
-                                onDeleteClick = { onDeleteWordClick(word.id) },
-                            )
+                    val showNoResults = content.searchQuery.isNotBlank() && content.visibleWords.isEmpty()
+                    if (showNoResults) {
+                        WordsNoResultsContent(
+                            searchQuery = content.searchQuery,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    start = WordPracticeDimens.screenHorizontal,
+                                    end = WordPracticeDimens.screenHorizontal,
+                                    top = WordPracticeDimens.wordsNoResultsTopPadding,
+                                    bottom = WordPracticeDimens.wordsListBottomPadding,
+                                ),
+                        )
+                    } else {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    start = WordPracticeDimens.screenHorizontal,
+                                    end = WordPracticeDimens.screenHorizontal,
+                                    top = WordPracticeSpacing.space3,
+                                    bottom = WordPracticeDimens.wordsListBottomPadding,
+                                ),
+                            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+                        ) {
+                            content.visibleWords.forEach { word ->
+                                val deleting = content.deletingWordIds.contains(word.id)
+                                val cardEnabled = !deleting && !content.overlayBlocksWordActions
+                                WordPracticeWordCard(
+                                    term = word.term,
+                                    translation = strings.wordTranslationDisplay(word.translation),
+                                    categoryName = word.categoryName,
+                                    deleteContentDescription = strings.homeDeleteWordLabel,
+                                    deleteEnabled = cardEnabled,
+                                    deleteInFlight = deleting,
+                                    cardClickEnabled = cardEnabled,
+                                    onCardClick = { onWordCardClick(word.id) },
+                                    onDeleteClick = { onDeleteWordClick(word.id) },
+                                )
+                            }
                         }
                     }
                 }
@@ -141,7 +156,7 @@ private fun WordsHeader(
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
     categories: List<WordsCategoryOption>,
-    categoryFilter: WordsCategoryFilter,
+    categoryFilter: LibraryCategoryFilter,
     onCategoryChipClick: (String) -> Unit,
     onEditCategoriesClick: () -> Unit,
 ) {
@@ -212,11 +227,11 @@ private fun WordsHeader(
             }
             WordPracticeCategoryChip(
                 label = strings.wordsFilterAllLabel,
-                selected = categoryFilter is WordsCategoryFilter.All,
-                onClick = { onCategoryChipClick(WORDS_FILTER_ALL_ID) },
+                selected = categoryFilter is LibraryCategoryFilter.All,
+                onClick = { onCategoryChipClick(LIBRARY_CATEGORY_FILTER_ALL_ID) },
             )
             categories.forEach { category ->
-                val selected = categoryFilter is WordsCategoryFilter.Categories &&
+                val selected = categoryFilter is LibraryCategoryFilter.Categories &&
                     category.id in categoryFilter.ids
                 WordPracticeCategoryChip(
                     label = category.name,
@@ -225,6 +240,32 @@ private fun WordsHeader(
                 )
             }
             Box(Modifier.width(screenHorizontal))
+        }
+    }
+}
+
+@Preview(
+    name = "Words no results — light",
+    widthDp = WORDS_PREVIEW_WIDTH_DP,
+    heightDp = WORDS_PREVIEW_HEIGHT_DP,
+    showBackground = true,
+)
+@Composable
+private fun WordsNoResultsPreviewLight() {
+    WordsPreviewTheme(dark = false) {
+        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
+            WordsContent(
+                content = previewWordsReadyContent().copy(
+                    searchQuery = "zebrra",
+                    visibleWords = emptyList(),
+                ),
+                onSearchQueryChange = {},
+                onCategoryChipClick = {},
+                onWordCardClick = {},
+                onDeleteWordClick = {},
+                onAddWordClick = {},
+                onEditCategoriesClick = {},
+            )
         }
     }
 }
@@ -267,6 +308,6 @@ private fun previewWordsReadyContent(): WordsReadyContent {
             WordsCategoryOption("c2", "Work"),
             WordsCategoryOption("c3", "Travel"),
         ),
-        categoryFilter = WordsCategoryFilter.All,
+        categoryFilter = LibraryCategoryFilter.All,
     )
 }

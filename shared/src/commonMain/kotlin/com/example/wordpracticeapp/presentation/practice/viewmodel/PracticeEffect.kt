@@ -1,6 +1,10 @@
 package com.example.wordpracticeapp.presentation.practice.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
+import com.example.wordpracticeapp.domain.practice.PracticeSessionLaunch
 
-/** No one-shot practice-setup effects yet; sessions will add navigation here. */
-sealed interface PracticeEffect : Reducer.Effect
+sealed interface PracticeEffect : Reducer.Effect {
+    data object NavigateToFilterCards : PracticeEffect
+
+    data class NavigateToPracticeSession(val launch: PracticeSessionLaunch) : PracticeEffect
+}

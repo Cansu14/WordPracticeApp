@@ -13,6 +13,8 @@ sealed interface WordActionError {
     data class DeleteFailed(val wordId: String) : WordActionError
 
     data class DeleteCategoryFailed(val categoryId: String) : WordActionError
+
+    data object StartPracticeFailed : WordActionError
 }
 
 val WordActionErrorVisibleDuration = 3.seconds

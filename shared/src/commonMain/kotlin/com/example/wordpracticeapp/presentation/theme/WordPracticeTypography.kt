@@ -2,7 +2,6 @@ package com.example.wordpracticeapp.presentation.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -12,12 +11,11 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 private fun TextStyle.uiTrimmed(trim: LineHeightStyle.Trim = LineHeightStyle.Trim.Both): TextStyle = copy(
-    platformStyle = PlatformTextStyle(includeFontPadding = false),
     lineHeightStyle = LineHeightStyle(
         alignment = LineHeightStyle.Alignment.Center,
         trim = trim,
     ),
-)
+).withUiTrimPlatformStyle()
 
 object WordPracticeTypography {
     @Composable
@@ -328,15 +326,6 @@ object WordPracticeTypography {
             ).uiTrimmed()
         }
 
-    val practiceHeroStackQuestionMark: TextStyle
-        @Composable get() = TextStyle(
-            fontFamily = WordPracticeFontFamily.fredoka,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 44.sp,
-            lineHeight = 48.sp,
-            letterSpacing = (-0.02).em,
-        ).uiTrimmed()
-
     val homePracticeRingCount: TextStyle
         @Composable get() {
             val colors = WordPracticeTheme.colors
@@ -387,6 +376,25 @@ object WordPracticeTypography {
 
     val wordsScreenTitle: TextStyle
         @Composable get() = loginTitle
+
+    val wordsSearchQuery: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                letterSpacing = (-0.01).em,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    val wordsNoResultsTitle: TextStyle
+        @Composable get() = homeErrorTitle
+
+    val wordsNoResultsMessage: TextStyle
+        @Composable get() = homeErrorMessage
 
     val editCategoriesRowName: TextStyle
         @Composable get() {
@@ -611,6 +619,24 @@ object WordPracticeTypography {
             lineHeight = 18.sp,
         ).uiTrimmed()
 
+    /** Filter cards — language direction segment (unselected). */
+    val filterCardsLanguageDirectionSegmentLabel: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunito,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ).uiTrimmed()
+
+    /** Filter cards — language direction segment (selected on primary fill). */
+    val filterCardsLanguageDirectionSegmentLabelSelected: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunitoExtraBold,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ).uiTrimmed()
+
     /** Theme picker — unselected segment (Light / Dark / System). */
     val profileThemeSegmentLabel: TextStyle
         @Composable get() = TextStyle(
@@ -756,6 +782,15 @@ object WordPracticeTypography {
         @Composable get() = TextStyle(
             fontFamily = WordPracticeFontFamily.nunito,
             fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ).uiTrimmed()
+
+    /** Filter cards — selected card-count chip. */
+    val filterCardsCountChipSelected: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = WordPracticeFontFamily.nunitoExtraBold,
+            fontWeight = FontWeight.ExtraBold,
             fontSize = 14.sp,
             lineHeight = 20.sp,
         ).uiTrimmed()

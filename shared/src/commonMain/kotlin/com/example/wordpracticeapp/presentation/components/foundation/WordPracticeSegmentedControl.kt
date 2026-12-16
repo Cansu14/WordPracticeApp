@@ -37,6 +37,7 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 data class WordPracticeSegmentedItem(
     val label: String,
     val leading: (@Composable () -> Unit)? = null,
+    val labelContent: (@Composable (textStyle: TextStyle, color: Color) -> Unit)? = null,
 )
 
 @Composable
@@ -111,14 +112,20 @@ fun WordPracticeSegmentedControl(
                             leading()
                         }
                     }
-                    Text(
-                        text = segment.label,
-                        modifier = Modifier.padding(
-                            start = if (segment.leading != null) WordPracticeSpacing.space1 else 0.dp,
-                        ),
-                        style = if (selected) selectedLabelStyle else unselectedLabelStyle,
-                        color = if (selected) colors.onPrimary else colors.text2,
-                    )
+                    val labelStyle = if (selected) selectedLabelStyle else unselectedLabelStyle
+                    val labelColor = if (selected) colors.onPrimary else colors.text2
+                    if (segment.labelContent != null) {
+                        segment.labelContent(labelStyle, labelColor)
+                    } else {
+                        Text(
+                            text = segment.label,
+                            modifier = Modifier.padding(
+                                start = if (segment.leading != null) WordPracticeSpacing.space1 else 0.dp,
+                            ),
+                            style = labelStyle,
+                            color = labelColor,
+                        )
+                    }
                 }
             }
         }

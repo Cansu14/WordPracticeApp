@@ -19,11 +19,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.wordpracticeapp.presentation.theme.WordPracticeColorTokens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeOpacities
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
+import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
@@ -43,6 +46,9 @@ fun WordPracticeCategoryChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     unselectedLabelTone: WordPracticeCategoryChipLabelTone = WordPracticeCategoryChipLabelTone.Muted,
+    contentHorizontalPadding: Dp = WordPracticeSpacing.space4,
+    selectedLabelStyle: TextStyle? = null,
+    unselectedLabelStyle: TextStyle? = null,
 ) {
     val colors = WordPracticeTheme.colors
     val unselectedLabelColor = unselectedCategoryChipLabelColor(
@@ -82,16 +88,16 @@ fun WordPracticeCategoryChip(
                     role = Role.Button,
                     onClick = onClick,
                 )
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = contentHorizontalPadding),
             contentAlignment = Alignment.Center,
         ) {
+            val resolvedSelectedStyle =
+                selectedLabelStyle ?: WordPracticeTypography.categoryChipSelected
+            val resolvedUnselectedStyle =
+                unselectedLabelStyle ?: WordPracticeTypography.categoryChipDefault
             Text(
                 text = label,
-                style = if (selected) {
-                    WordPracticeTypography.categoryChipSelected
-                } else {
-                    WordPracticeTypography.categoryChipDefault
-                },
+                style = if (selected) resolvedSelectedStyle else resolvedUnselectedStyle,
                 color = if (selected) colors.onPrimary else unselectedLabelColor,
             )
         }

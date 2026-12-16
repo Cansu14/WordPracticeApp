@@ -4,15 +4,20 @@ import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
-import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.GetPracticeSessionConfigUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.PracticeSessionLaunch
+import com.example.wordpracticeapp.domain.practice.SavePendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.words.GetLibraryCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class PracticeViewModel(
     private val ensureDemoPreview: EnsureDemoPreviewUseCaseImpl,
-    private val getWordsLibrary: GetWordsLibraryUseCaseImpl,
+    private val getLibraryCategories: GetLibraryCategoriesUseCaseImpl,
     private val observeUserWordsChanges: ObserveUserWordsChangesUseCaseImpl,
+    private val getPracticeSessionConfig: GetPracticeSessionConfigUseCaseImpl,
+    private val savePendingPracticeSessionLaunch: SavePendingPracticeSessionLaunchUseCaseImpl,
     reducer: PracticeReducer,
 ) : BaseViewModel<PracticeIntent, PracticeState, PracticeEffect>(
     initialState = PracticeState(),
@@ -27,21 +32,31 @@ class PracticeViewModel(
     }
 
     override fun sendIntent(event: PracticeIntent) {
-        super.sendIntent(event)
         when (event) {
-            PracticeIntent.Opened -> loadInitial()
-            PracticeIntent.ScreenResumed -> refreshIfStale()
-            else -> Unit
+            PracticeIntent.Opened -> {
+                super.sendIntent(event)
+                loadCategories()
+            }
+
+            PracticeIntent.StartPracticeClicked -> persistAndStartPractice()
+
+            else -> {
+                super.sendIntent(event)
+                if (event == PracticeIntent.ScreenResumed) {
+                    refreshSessionConfig()
+                }
+            }
         }
     }
 
-    private fun loadInitial() {
+    private fun loadCategories() {
         viewModelScope.launch {
             runCatching {
                 ensureDemoPreview(Unit).first()
-                getWordsLibrary(Unit).first()
-            }.onSuccess { library ->
-                sendIntent(PracticeIntent.LoadSucceeded(library))
+                getLibraryCategories(Unit).first()
+            }.onSuccess { categories ->
+                sendIntent(PracticeIntent.LoadSucceeded(categories))
+                refreshSessionConfig()
             }.onFailure { throwable ->
                 sendIntent(PracticeIntent.LoadFailed(throwable.toWordsLoadError()))
             }
@@ -52,13 +67,41 @@ class PracticeViewModel(
         val status = state.value.status
         if (status !is PracticeStatus.Ready && status !is PracticeStatus.Error) return
         viewModelScope.launch {
-            runCatching { getWordsLibrary(Unit).first() }
-                .onSuccess { library ->
-                    sendIntent(PracticeIntent.LoadSucceeded(library))
+            runCatching { getLibraryCategories(Unit).first() }
+                .onSuccess { categories ->
+                    sendIntent(PracticeIntent.LoadSucceeded(categories))
+                    refreshSessionConfig()
                 }.onFailure { throwable ->
                     if (status is PracticeStatus.Ready) {
                         sendIntent(PracticeIntent.LoadFailed(throwable.toWordsLoadError()))
                     }
+                }
+        }
+    }
+
+    private fun refreshSessionConfig() {
+        viewModelScope.launch {
+            runCatching { getPracticeSessionConfig(Unit).first() }
+                .onSuccess { config ->
+                    sendIntent(PracticeIntent.SessionConfigLoaded(config))
+                }
+        }
+    }
+
+    private fun persistAndStartPractice() {
+        viewModelScope.launch {
+            val ready = state.value.status as? PracticeStatus.Ready ?: return@launch
+            val launch = PracticeSessionLaunch(
+                sessionConfig = ready.content.sessionConfig,
+                categoryFilter = ready.content.categoryFilter,
+                categoryCatalog = ready.content.categories,
+            )
+            runCatching { savePendingPracticeSessionLaunch(launch).first() }
+                .onSuccess {
+                    sendIntent(PracticeIntent.StartPracticePersistSucceeded(launch))
+                }
+                .onFailure {
+                    sendIntent(PracticeIntent.StartPracticePersistFailed)
                 }
         }
     }

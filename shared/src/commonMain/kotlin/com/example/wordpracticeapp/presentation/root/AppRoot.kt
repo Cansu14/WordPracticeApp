@@ -22,6 +22,8 @@ import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
 import com.example.wordpracticeapp.presentation.addword.AddWordScreen
 import com.example.wordpracticeapp.presentation.editcategories.EditCategoriesScreen
 import com.example.wordpracticeapp.presentation.practice.PracticeScreen
+import com.example.wordpracticeapp.presentation.filtercards.FilterCardsScreen
+import com.example.wordpracticeapp.presentation.practice.session.PracticeSessionScreen
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeIntent
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeViewModel
 import com.example.wordpracticeapp.presentation.profile.ProfileScreen
@@ -176,7 +178,15 @@ internal fun AppRootContent(
                     practiceViewModel.sendIntent(PracticeIntent.ScreenResumed)
                 }
             }
-            PracticeScreen(viewModel = practiceViewModel)
+            PracticeScreen(
+                viewModel = practiceViewModel,
+                onNavigateToFilterCards = {
+                    navController.navigate(AppRoute.FilterCards)
+                },
+                onNavigateToPracticeSession = {
+                    navController.navigate(AppRoute.PracticeSession)
+                },
+            )
         }
         composable(AppRoute.Profile) {
             val profileViewModel: ProfileViewModel = koinViewModel()
@@ -205,6 +215,18 @@ internal fun AppRootContent(
         composable(AppRoute.EditCategories) {
             EditCategoriesScreen(
                 onNavigateBack = { navController.popBackStack() },
+            )
+        }
+        composable(AppRoute.FilterCards) {
+            FilterCardsScreen(
+                onNavigateBack = { navController.popBackStack() },
+            )
+        }
+        composable(AppRoute.PracticeSession) {
+            PracticeSessionScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
+                },
             )
         }
         }

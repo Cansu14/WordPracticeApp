@@ -21,6 +21,12 @@ import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseI
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.CreateUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.ClearPendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.GetPendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.GetPracticeSessionConfigUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.SavePendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.SavePracticeSessionConfigUseCaseImpl
+import com.example.wordpracticeapp.domain.words.GetLibraryCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
 import org.koin.dsl.module
@@ -44,9 +50,15 @@ val domainModule = module {
     factory { CreateUserCategoryUseCaseImpl(get()) }
     factory { DeleteUserCategoryUseCaseImpl(get()) }
     factory { UpdateWordCategoryUseCaseImpl(get()) }
+    factory { GetLibraryCategoriesUseCaseImpl(get()) }
     factory { GetWordsLibraryUseCaseImpl(get()) }
     factory { CreateUserWordUseCaseImpl(get()) }
     factory { ResolveWordTranslationUseCaseImpl(get()) }
     factory { ObserveUserWordsChangesUseCaseImpl(get()) }
     factory { NotifyUserWordsChangedUseCaseImpl(get()) }
+    factory { GetPracticeSessionConfigUseCaseImpl(get()) }
+    factory { SavePracticeSessionConfigUseCaseImpl(get()) }
+    factory { GetPendingPracticeSessionLaunchUseCaseImpl(get()) }
+    factory { SavePendingPracticeSessionLaunchUseCaseImpl(get()) }
+    factory { ClearPendingPracticeSessionLaunchUseCaseImpl(get()) }
 }
