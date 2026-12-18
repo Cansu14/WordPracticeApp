@@ -57,7 +57,6 @@ import kotlin.math.min
 fun HomeContent(
     content: HomeReadyContent,
     onWotdActionClick: () -> Unit,
-    onPracticeSummaryClick: () -> Unit,
     onWordCardClick: (String) -> Unit,
     onDeleteWordClick: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -98,7 +97,6 @@ fun HomeContent(
                     completedSessions = content.dailyPracticeCount,
                     goalSessions = goal,
                     remainingLabel = strings.homePracticeRemainingLabel(remaining),
-                    onClick = onPracticeSummaryClick,
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space1)) {
                     Text(
@@ -232,7 +230,6 @@ private fun HomePracticeSummaryCard(
     completedSessions: Int,
     goalSessions: Int,
     remainingLabel: String,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = WordPracticeTheme.colors
@@ -244,8 +241,7 @@ private fun HomePracticeSummaryCard(
             .fillMaxWidth()
             .softCard()
             .clip(shape)
-            .background(colors.goalBg)
-            .clickable(role = Role.Button, onClick = onClick),
+            .background(colors.goalBg),
     ) {
         Box(
             modifier = Modifier
@@ -374,7 +370,6 @@ private fun HomeContentWotdAddedPreviewLight() {
             HomeContent(
                 content = previewHomeReadyContent().copy(wotdInMyWords = true),
                 onWotdActionClick = {},
-                onPracticeSummaryClick = {},
                 onWordCardClick = {},
                 onDeleteWordClick = {},
             )
@@ -397,7 +392,6 @@ private fun HomeContentActionErrorPreviewLight() {
                     actionError = WordActionError.AddFailed,
                 ),
                 onWotdActionClick = {},
-                onPracticeSummaryClick = {},
                 onWordCardClick = {},
                 onDeleteWordClick = {},
             )
@@ -410,7 +404,6 @@ private fun HomeContentPreviewBody() {
     HomeContent(
         content = previewHomeReadyContent(),
         onWotdActionClick = {},
-        onPracticeSummaryClick = {},
         onWordCardClick = {},
         onDeleteWordClick = {},
     )

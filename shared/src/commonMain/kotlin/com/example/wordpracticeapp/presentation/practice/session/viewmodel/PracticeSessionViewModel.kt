@@ -2,14 +2,18 @@ package com.example.wordpracticeapp.presentation.practice.session.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
+import com.example.wordpracticeapp.domain.practice.BuildPracticeDeckUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.ClearPendingPracticeSessionLaunchUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.GetPendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.SavePendingPracticeDeckUseCaseImpl
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class PracticeSessionViewModel(
     private val getPendingPracticeSessionLaunch: GetPendingPracticeSessionLaunchUseCaseImpl,
     private val clearPendingPracticeSessionLaunch: ClearPendingPracticeSessionLaunchUseCaseImpl,
+    private val buildPracticeDeck: BuildPracticeDeckUseCaseImpl,
+    private val savePendingPracticeDeck: SavePendingPracticeDeckUseCaseImpl,
     reducer: PracticeSessionReducer,
 ) : BaseViewModel<PracticeSessionIntent, PracticeSessionState, PracticeSessionEffect>(
     initialState = PracticeSessionState(),
@@ -19,7 +23,7 @@ class PracticeSessionViewModel(
         when (event) {
             PracticeSessionIntent.Opened -> {
                 super.sendIntent(event)
-                loadPendingLaunch()
+                prepareDeck()
             }
 
             PracticeSessionIntent.BackClicked -> {
@@ -33,19 +37,24 @@ class PracticeSessionViewModel(
         }
     }
 
-    private fun loadPendingLaunch() {
+    private fun prepareDeck() {
         viewModelScope.launch {
-            runCatching { getPendingPracticeSessionLaunch(Unit).first() }
-                .onSuccess { launch ->
-                    if (launch == null) {
-                        sendIntent(PracticeSessionIntent.LaunchLoadFailed)
-                    } else {
-                        sendIntent(PracticeSessionIntent.LaunchLoadSucceeded(launch))
-                    }
+            runCatching {
+                val launch = getPendingPracticeSessionLaunch(Unit).first()
+                    ?: error("missing launch")
+                sendIntent(
+                    PracticeSessionIntent.LoadingModeResolved(launch.sessionConfig.challengeMode),
+                )
+                val deck = buildPracticeDeck(launch).first()
+                if (deck.prompts.isEmpty()) {
+                    sendIntent(PracticeSessionIntent.DeckEmpty)
+                } else {
+                    savePendingPracticeDeck(deck).first()
+                    sendIntent(PracticeSessionIntent.DeckReady(deck.challengeMode))
                 }
-                .onFailure {
-                    sendIntent(PracticeSessionIntent.LaunchLoadFailed)
-                }
+            }.onFailure {
+                sendIntent(PracticeSessionIntent.LaunchLoadFailed)
+            }
         }
     }
 }

@@ -22,6 +22,7 @@ class ProfileReducerTest {
                     practiceCorrectCount = 0,
                     practiceWrongCount = 0,
                 ),
+                notificationsEnabled = true,
             ),
         )
         val ready = assertIs<ProfileStatus.Ready>(next.status)

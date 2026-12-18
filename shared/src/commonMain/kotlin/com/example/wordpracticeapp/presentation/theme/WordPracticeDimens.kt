@@ -35,6 +35,8 @@ object WordPracticeDimens {
     val chipHeight = 36.dp
     val searchHeight = 52.dp
     val tabBarHeight = 64.dp
+    /** Bottom bar show/hide animation (TourGuide-aligned). */
+    const val bottomBarAnimMillis = 220
     val fabSize = 56.dp
     val fieldBorderWidth = 1.5.dp
 
@@ -44,10 +46,14 @@ object WordPracticeDimens {
     val focusRingWidth = 3.dp
     val fieldHorizontalPadding = 18.dp
     val labelFieldGap = WordPracticeSpacing.space2
-    val loginHeaderTop = 128.dp
     val loginFooterBottom = 34.dp
+    val loginBrandLogoSize = 56.dp
+    /** Lift centered auth content slightly above true vertical center. */
+    val loginContentCenterLift = 48.dp
+    /** Gap above login/register title (below brand mark). */
+    val loginBrandMarkBottom = 56.dp
     val loginTitleSubtitleGap = 4.dp
-    val loginFormTop = 32.dp
+    val loginFormTop = WordPracticeSpacing.space5
     val loginSubmitTop = 8.dp
     val registerSubmitTop = 12.dp
     val registerFieldHintTop = 6.dp
@@ -106,7 +112,6 @@ object WordPracticeDimens {
     val addWordLoadingScreenTitleWidth = 128.dp
     val editCategoriesLoadingTitleWidth = 168.dp
     val editCategoriesLoadingSubtitleWidth = 240.dp
-    val authLoadingTitleWidth = 180.dp
     val sheetLoadErrorIconCircle = 40.dp
     val sheetLoadErrorIconSize = 20.dp
     val sheetLoadErrorCardPaddingHorizontal = WordPracticeSpacing.space4
@@ -258,4 +263,34 @@ object WordPracticeDimens {
     val practiceLoadingHeroSessionTitleWidth = 200.dp
     val practiceLoadingHeroSessionTitleHeight = 28.dp
     val practiceContentBottomPadding = WordPracticeSpacing.space4
+    val practiceGameplayProgressHeight = 8.dp
+    val practiceGameplayIndexBadgeSize = 32.dp
+    val practiceGameplayOptionMinHeight = 52.dp
+    val practiceGameplayOptionIconSize = 28.dp
+    val practiceGameplayStatusIconSize = 16.dp
+    val practiceGameplayHintButtonSize = 36.dp
+    val practiceGameplayHintIconSize = 20.dp
+    val practiceGameplayPromptCardMinHeight = 148.dp
+    val practiceGameplayCardRevealMinHeight = 72.dp
+    val practiceWritingAnswerFieldHeight = 64.dp
+    val practiceGameplayResultRingSize = 124.dp
+    val practiceGameplayResultRingStroke = 12.dp
+    val practiceGameplayResultStatIconCircle = 36.dp
+    /**
+     * Space under the butter CTA for the purple glow, kept tight above the home indicator
+     * (navigationBarsPadding handles the system inset).
+     */
+    val practiceGameplayFooterBottom = 8.dp
+    /** Card Only flashcard min height (content + loading). */
+    val practiceGameplayLoadingCardHeight = 176.dp
+    /** Writing / Card Only prompt term shimmer (matches large display type). */
+    val practiceGameplayLoadingTermHeight = 36.dp
+    val practiceGameplayLoadingPromptTitleHeight = 28.dp
+    /** Practice complete — breathing room under status bar above the title. */
+    val practiceResultHeaderTop = 56.dp
+    /** Centered finish dialog card side inset. */
+    val practiceResultDialogHorizontalMargin = WordPracticeSpacing.space5
+    val practiceResultDialogRingSize = 80.dp
+    const val PRACTICE_MC_PAGE_SIZE = 2
+    const val PRACTICE_CARD_ONLY_PAGE_SIZE = 3
 }

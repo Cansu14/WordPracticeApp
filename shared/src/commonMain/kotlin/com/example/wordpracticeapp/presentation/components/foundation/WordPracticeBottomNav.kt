@@ -1,5 +1,11 @@
 package com.example.wordpracticeapp.presentation.components.foundation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,31 +19,49 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.home.HOME_PREVIEW_WIDTH_DP
+import com.example.wordpracticeapp.presentation.home.HomePreviewTheme
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.bottomNavBar
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.wordpracticeapp.domain.language.UiLanguage
-import com.example.wordpracticeapp.presentation.home.HOME_PREVIEW_HEIGHT_DP
-import com.example.wordpracticeapp.presentation.home.HOME_PREVIEW_WIDTH_DP
-import com.example.wordpracticeapp.presentation.home.HomePreviewTheme
-import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
-import com.example.wordpracticeapp.presentation.i18n.uiStrings
 
 @Composable
 fun WordPracticeBottomNav(
+    selectedTab: WordPracticeMainTab,
+    onTabSelected: (WordPracticeMainTab) -> Unit,
+    modifier: Modifier = Modifier,
+    visible: Boolean = true,
+) {
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = slideInVertically(barTween()) { it } + fadeIn(barTween()),
+        exit = slideOutVertically(barTween()) { it } + fadeOut(barTween()),
+    ) {
+        WordPracticeBottomNavContent(
+            selectedTab = selectedTab,
+            onTabSelected = onTabSelected,
+        )
+    }
+}
+
+@Composable
+private fun WordPracticeBottomNavContent(
     selectedTab: WordPracticeMainTab,
     onTabSelected: (WordPracticeMainTab) -> Unit,
     modifier: Modifier = Modifier,
@@ -103,6 +127,8 @@ fun WordPracticeBottomNav(
         }
     }
 }
+
+private fun <T> barTween() = tween<T>(durationMillis = WordPracticeDimens.bottomBarAnimMillis)
 
 @Composable
 private fun BottomNavItem(

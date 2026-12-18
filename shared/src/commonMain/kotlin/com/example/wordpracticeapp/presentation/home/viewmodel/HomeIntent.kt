@@ -26,8 +26,6 @@ sealed class HomeIntent : Reducer.Intent {
 
     data object ActionErrorDismissed : HomeIntent()
 
-    data object PracticeSummaryClicked : HomeIntent()
-
     data class WordCardClicked(val wordId: String) : HomeIntent()
 
     data object SetCategoryDismissed : HomeIntent()

@@ -38,12 +38,16 @@ fun RegisterScreen(
     }
 
     when (val status = state.status) {
-        RegisterStatus.Loading -> RegisterLoading(modifier = modifier)
+        RegisterStatus.Loading -> RegisterLoading(
+            uiLanguage = state.uiLanguage,
+            modifier = modifier,
+        )
 
         is RegisterStatus.Ready -> {
             val isSubmitting = status.submitPhase == RegisterSubmitPhase.Submitting
             val isFormEnabled = !isSubmitting
             RegisterContent(
+                uiLanguage = state.uiLanguage,
                 email = state.email,
                 password = state.password,
                 confirmPassword = state.confirmPassword,

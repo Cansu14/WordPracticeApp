@@ -7,10 +7,17 @@ import com.example.wordpracticeapp.data.home.SupabaseHomeRepository
 import com.example.wordpracticeapp.data.editcategories.SupabaseEditCategoriesRepository
 import com.example.wordpracticeapp.data.setcategory.SupabaseSetCategoryRepository
 import com.example.wordpracticeapp.data.library.UserWordsChangeNotifierImpl
+import com.example.wordpracticeapp.data.notifications.LocalNotificationPreferencesRepository
 import com.example.wordpracticeapp.data.profile.SupabaseProfileRepository
+import com.example.wordpracticeapp.data.practice.InMemoryPracticeGameplayRepository
 import com.example.wordpracticeapp.data.practice.LocalPracticeSetupRepository
+import com.example.wordpracticeapp.data.practice.PracticeStatsChangeNotifierImpl
+import com.example.wordpracticeapp.data.practice.SupabasePracticeHistoryRepository
 import com.example.wordpracticeapp.data.words.SupabaseWordsRepository
+import com.example.wordpracticeapp.domain.practice.PracticeGameplayRepository
+import com.example.wordpracticeapp.domain.practice.PracticeHistoryRepository
 import com.example.wordpracticeapp.domain.practice.PracticeSetupRepository
+import com.example.wordpracticeapp.domain.practice.PracticeStatsChangeNotifier
 import com.example.wordpracticeapp.domain.profile.ProfileRepository
 import com.example.wordpracticeapp.domain.library.UserWordsChangeNotifier
 import com.example.wordpracticeapp.data.language.LocalUiLanguageRepository
@@ -21,6 +28,7 @@ import com.example.wordpracticeapp.domain.auth.AuthRepository
 import com.example.wordpracticeapp.domain.home.HomeRepository
 import com.example.wordpracticeapp.domain.language.UiLanguageRepository
 import com.example.wordpracticeapp.domain.editcategories.EditCategoriesRepository
+import com.example.wordpracticeapp.domain.notifications.NotificationPreferencesRepository
 import com.example.wordpracticeapp.domain.setcategory.SetCategoryRepository
 import com.example.wordpracticeapp.domain.words.WordsRepository
 import io.github.jan.supabase.SupabaseClient
@@ -32,6 +40,7 @@ val dataModule = module {
     single<SupabaseClient> { createWordPracticeSupabaseClient(get()) }
     single<AppearanceRepository> { LocalAppearanceRepository(get()) }
     single<UiLanguageRepository> { LocalUiLanguageRepository(get()) }
+    single<NotificationPreferencesRepository> { LocalNotificationPreferencesRepository(get()) }
     single<AuthRepository> { SupabaseAuthRepository(get()) }
     single<HomeRepository> {
         SupabaseHomeRepository(
@@ -42,7 +51,15 @@ val dataModule = module {
     single<SetCategoryRepository> { SupabaseSetCategoryRepository(get()) }
     single<EditCategoriesRepository> { SupabaseEditCategoriesRepository(get()) }
     single<WordsRepository> { SupabaseWordsRepository(get()) }
-    single<ProfileRepository> { SupabaseProfileRepository(get()) }
+    single<PracticeHistoryRepository> { SupabasePracticeHistoryRepository(get()) }
+    single<ProfileRepository> {
+        SupabaseProfileRepository(
+            client = get(),
+            practiceHistoryRepository = get(),
+        )
+    }
     single<UserWordsChangeNotifier> { UserWordsChangeNotifierImpl() }
+    single<PracticeStatsChangeNotifier> { PracticeStatsChangeNotifierImpl() }
     single<PracticeSetupRepository> { LocalPracticeSetupRepository(get()) }
+    single<PracticeGameplayRepository> { InMemoryPracticeGameplayRepository() }
 }

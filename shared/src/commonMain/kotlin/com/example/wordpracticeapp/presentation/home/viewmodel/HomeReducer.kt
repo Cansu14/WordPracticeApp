@@ -65,8 +65,6 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
             content.copy(actionError = null)
         } to null
 
-        HomeIntent.PracticeSummaryClicked -> state to HomeEffect.NavigateToPractice
-
         is HomeIntent.WordCardClicked -> updateReady(state) { content ->
             val word = content.recentWords.find { it.id == intent.wordId } ?: return@updateReady content
             content.copy(

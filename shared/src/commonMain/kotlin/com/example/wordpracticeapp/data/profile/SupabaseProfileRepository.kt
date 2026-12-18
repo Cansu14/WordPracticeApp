@@ -1,5 +1,7 @@
 package com.example.wordpracticeapp.data.profile
 
+import com.example.wordpracticeapp.domain.practice.PracticeAnswerTotals
+import com.example.wordpracticeapp.domain.practice.PracticeHistoryRepository
 import com.example.wordpracticeapp.domain.profile.ProfileRepository
 import com.example.wordpracticeapp.domain.profile.ProfileSummary
 import io.github.jan.supabase.SupabaseClient
@@ -13,6 +15,7 @@ private const val USER_WORDS_TABLE = "user_words"
 
 class SupabaseProfileRepository(
     private val client: SupabaseClient,
+    private val practiceHistoryRepository: PracticeHistoryRepository,
 ) : ProfileRepository {
     override suspend fun getProfileSummary(): ProfileSummary {
         val sessionUser = client.auth.currentUserOrNull()
@@ -35,13 +38,15 @@ class SupabaseProfileRepository(
                 filter {}
             }
             .decodeList<UserWordIdRowDto>()
+        val practiceTotals = runCatching {
+            practiceHistoryRepository.practiceAnswerTotals()
+        }.getOrDefault(PracticeAnswerTotals(correctCount = 0, wrongCount = 0))
         return ProfileSummary(
             displayName = displayName,
             email = email,
             totalWordCount = wordIds.size,
-            // TODO(profile-practice-results): load from practice attempt stats when Practice ships.
-            practiceCorrectCount = 0,
-            practiceWrongCount = 0,
+            practiceCorrectCount = practiceTotals.correctCount,
+            practiceWrongCount = practiceTotals.wrongCount,
         )
     }
 }

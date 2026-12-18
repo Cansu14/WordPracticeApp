@@ -21,14 +21,25 @@ import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseI
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.CreateUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.ResolveWordTranslationUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.BuildPracticeDeckUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.ClearPendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.FinishPracticeSessionUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.GetPendingPracticeDeckUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.GetPendingPracticeResultUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.GetPendingPracticeSessionLaunchUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.GetPracticeSessionConfigUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.ObservePracticeStatsChangesUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.RecordPracticeAnswersUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.SavePendingPracticeDeckUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.SavePendingPracticeResultUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.SavePendingPracticeSessionLaunchUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.SavePracticeSessionConfigUseCaseImpl
 import com.example.wordpracticeapp.domain.words.GetLibraryCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.GetNotificationPreferencesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.SetNotificationPreferencesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotificationsUseCaseImpl
 import org.koin.dsl.module
 
 val domainModule = module {
@@ -36,6 +47,9 @@ val domainModule = module {
     factory { SaveAppearanceUseCaseImpl(get()) }
     factory { GetUiLanguageUseCaseImpl(get()) }
     factory { SaveUiLanguageUseCaseImpl(get()) }
+    factory { GetNotificationPreferencesUseCaseImpl(get()) }
+    factory { SetNotificationPreferencesUseCaseImpl(get()) }
+    factory { SyncPracticeNotificationsUseCaseImpl(get()) }
     factory { HasActiveSessionUseCaseImpl(get()) }
     factory { SignInUseCaseImpl(get()) }
     factory { SignOutUseCaseImpl(get()) }
@@ -61,4 +75,12 @@ val domainModule = module {
     factory { GetPendingPracticeSessionLaunchUseCaseImpl(get()) }
     factory { SavePendingPracticeSessionLaunchUseCaseImpl(get()) }
     factory { ClearPendingPracticeSessionLaunchUseCaseImpl(get()) }
+    factory { BuildPracticeDeckUseCaseImpl(get()) }
+    factory { GetPendingPracticeDeckUseCaseImpl(get()) }
+    factory { SavePendingPracticeDeckUseCaseImpl(get()) }
+    factory { GetPendingPracticeResultUseCaseImpl(get()) }
+    factory { SavePendingPracticeResultUseCaseImpl(get()) }
+    factory { FinishPracticeSessionUseCaseImpl(get(), get(), get()) }
+    factory { RecordPracticeAnswersUseCaseImpl(get(), get()) }
+    factory { ObservePracticeStatsChangesUseCaseImpl(get()) }
 }

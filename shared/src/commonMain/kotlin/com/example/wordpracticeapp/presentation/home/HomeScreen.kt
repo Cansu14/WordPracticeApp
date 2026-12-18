@@ -8,31 +8,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.wordpracticeapp.presentation.home.viewmodel.HomeEffect
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeStatus
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
 import com.example.wordpracticeapp.presentation.setcategory.SetCategorySheet
-import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
-    onNavigateToPractice: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {
         viewModel.sendIntent(HomeIntent.Opened)
-    }
-
-    LaunchedEffect(viewModel) {
-        viewModel.effect.collectLatest { effect ->
-            when (effect) {
-                HomeEffect.NavigateToPractice -> onNavigateToPractice()
-            }
-        }
     }
 
     Box(modifier = modifier) {
@@ -44,7 +33,6 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxSize(),
                     content = status.content,
                     onWotdActionClick = { viewModel.sendIntent(HomeIntent.WotdActionClicked) },
-                    onPracticeSummaryClick = { viewModel.sendIntent(HomeIntent.PracticeSummaryClicked) },
                     onWordCardClick = { viewModel.sendIntent(HomeIntent.WordCardClicked(it)) },
                     onDeleteWordClick = { viewModel.sendIntent(HomeIntent.DeleteWordClicked(it)) },
                 )

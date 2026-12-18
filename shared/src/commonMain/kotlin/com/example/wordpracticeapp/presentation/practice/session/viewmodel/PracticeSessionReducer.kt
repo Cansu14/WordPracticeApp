@@ -7,11 +7,17 @@ class PracticeSessionReducer : Reducer<PracticeSessionIntent, PracticeSessionSta
         state: PracticeSessionState,
         intent: PracticeSessionIntent,
     ): Pair<PracticeSessionState, PracticeSessionEffect?> = when (intent) {
-        PracticeSessionIntent.Opened -> state.copy(status = PracticeSessionStatus.Loading) to null
+        PracticeSessionIntent.Opened ->
+            state.copy(status = PracticeSessionStatus.Loading()) to null
 
-        is PracticeSessionIntent.LaunchLoadSucceeded -> state.copy(
-            status = PracticeSessionStatus.Ready(launch = intent.launch),
-        ) to null
+        is PracticeSessionIntent.LoadingModeResolved ->
+            state.copy(status = PracticeSessionStatus.Loading(intent.challengeMode)) to null
+
+        is PracticeSessionIntent.DeckReady ->
+            state.copy(status = PracticeSessionStatus.Loading(intent.challengeMode)) to
+                PracticeSessionEffect.NavigateToGameplay(intent.challengeMode)
+
+        PracticeSessionIntent.DeckEmpty -> state.copy(status = PracticeSessionStatus.EmptyDeck) to null
 
         PracticeSessionIntent.LaunchLoadFailed -> state.copy(
             status = PracticeSessionStatus.LaunchLoadFailed,

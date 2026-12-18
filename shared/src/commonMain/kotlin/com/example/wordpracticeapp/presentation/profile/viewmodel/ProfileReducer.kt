@@ -15,9 +15,8 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
         ProfileIntent.ScreenResumed -> state to null
 
         is ProfileIntent.LoadSucceeded -> {
-            val previous = state.status as? ProfileStatus.Ready
             val content = intent.summary.toReadyContent(
-                notificationsEnabled = previous?.content?.notificationsEnabled ?: true,
+                notificationsEnabled = intent.notificationsEnabled,
             )
             state.copy(status = ProfileStatus.Ready(content)) to null
         }
@@ -28,7 +27,6 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
 
         is ProfileIntent.UiLanguageOptionSelected -> state to ProfileEffect.UiLanguageChanged(intent.language)
 
-        // TODO(profile-notifications-persist): persist + wire reminders when Practice ships.
         is ProfileIntent.NotificationsToggled -> updateReady(state) { content ->
             content.copy(notificationsEnabled = intent.enabled)
         } to null

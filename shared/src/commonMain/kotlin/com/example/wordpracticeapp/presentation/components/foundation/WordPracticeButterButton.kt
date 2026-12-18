@@ -40,6 +40,7 @@ fun WordPracticeButterButton(
     loading: Boolean = false,
     showLeadingPlus: Boolean = false,
     leadingIcon: (@Composable (Color) -> Unit)? = null,
+    trailingIcon: (@Composable (Color) -> Unit)? = null,
     labelStyle: TextStyle? = null,
     prominentShadow: Boolean = false,
     showShadow: Boolean = true,
@@ -108,6 +109,7 @@ fun WordPracticeButterButton(
                     style = labelStyle ?: WordPracticeTypography.buttonButter,
                     color = if (labelStyle != null) Color.Unspecified else contentColor,
                 )
+                trailingIcon?.invoke(contentColor)
             }
         }
     }

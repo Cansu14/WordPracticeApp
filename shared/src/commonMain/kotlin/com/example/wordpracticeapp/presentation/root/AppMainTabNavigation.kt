@@ -2,13 +2,6 @@ package com.example.wordpracticeapp.presentation.root
 
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
 
-internal val MAIN_TAB_ROUTES = setOf(
-    AppRoute.Home,
-    AppRoute.Words,
-    AppRoute.Practice,
-    AppRoute.Profile,
-)
-
 internal fun String?.toMainTab(): WordPracticeMainTab? = when (this) {
     AppRoute.Home -> WordPracticeMainTab.Home
     AppRoute.Words -> WordPracticeMainTab.Words

@@ -10,10 +10,15 @@ class LoginReducer : Reducer<LoginIntent, LoginState, LoginEffect> {
         intent: LoginIntent,
     ): Pair<LoginState, LoginEffect?> = when (intent) {
         LoginIntent.Opened -> state.copy(
-            status = LoginStatus.Ready(),
+            status = LoginStatus.Loading,
             email = "",
             password = "",
             showPassword = false,
+        ) to null
+
+        is LoginIntent.UiLanguageLoaded -> state.copy(
+            uiLanguage = intent.language,
+            status = LoginStatus.Ready(),
         ) to null
 
         is LoginIntent.EmailChanged -> {

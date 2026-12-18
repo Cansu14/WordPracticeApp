@@ -11,7 +11,10 @@ sealed interface ProfileIntent : Reducer.Intent {
 
     data object ScreenResumed : ProfileIntent
 
-    data class LoadSucceeded(val summary: ProfileSummary) : ProfileIntent
+    data class LoadSucceeded(
+        val summary: ProfileSummary,
+        val notificationsEnabled: Boolean,
+    ) : ProfileIntent
 
     data class LoadFailed(val error: WordsLoadError) : ProfileIntent
 

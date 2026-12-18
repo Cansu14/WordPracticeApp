@@ -1,5 +1,6 @@
 package com.example.wordpracticeapp.presentation.register
 
+import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterConfirmPasswordValidationError
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterEffect
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterEmailValidationError
@@ -20,6 +21,30 @@ class RegisterReducerTest {
     private val readyState = RegisterState(
         status = RegisterStatus.Ready(),
     )
+
+    @Test
+    fun opened_setsLoadingAndClearsFields() {
+        val (next, effect) = reducer.reduce(
+            readyState.copy(email = "a", password = "b", confirmPassword = "c"),
+            RegisterIntent.Opened,
+        )
+        assertTrue(next.status is RegisterStatus.Loading)
+        assertEquals("", next.email)
+        assertEquals("", next.password)
+        assertEquals("", next.confirmPassword)
+        assertNull(effect)
+    }
+
+    @Test
+    fun uiLanguageLoaded_setsReadyAndLanguage() {
+        val (next, effect) = reducer.reduce(
+            RegisterState(status = RegisterStatus.Loading),
+            RegisterIntent.UiLanguageLoaded(UiLanguage.Turkish),
+        )
+        assertTrue(next.status is RegisterStatus.Ready)
+        assertEquals(UiLanguage.Turkish, next.uiLanguage)
+        assertNull(effect)
+    }
 
     @Test
     fun createAccountClicked_withInvalidInput_setsFieldErrors() {

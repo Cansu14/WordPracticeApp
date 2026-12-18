@@ -2,16 +2,25 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
+import com.example.wordpracticeapp.domain.home.DailyPracticeGoal
 import com.example.wordpracticeapp.domain.home.DeleteUserWordParams
 import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
+import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdParams
 import com.example.wordpracticeapp.domain.home.toHomeLoadError
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdUseCaseImpl
+import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.GetNotificationPreferencesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotificationsParams
+import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotificationsUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.ObservePracticeStatsChangesUseCaseImpl
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionErrorVisibleDuration
+import com.example.wordpracticeapp.presentation.i18n.practiceNotificationCopy
+import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -26,6 +35,10 @@ class HomeViewModel(
     private val deleteUserWord: DeleteUserWordUseCaseImpl,
     private val observeUserWordsChanges: ObserveUserWordsChangesUseCaseImpl,
     private val notifyUserWordsChanged: NotifyUserWordsChangedUseCaseImpl,
+    private val observePracticeStatsChanges: ObservePracticeStatsChangesUseCaseImpl,
+    private val getNotificationPreferences: GetNotificationPreferencesUseCaseImpl,
+    private val syncPracticeNotifications: SyncPracticeNotificationsUseCaseImpl,
+    private val getUiLanguage: GetUiLanguageUseCaseImpl,
     reducer: HomeReducer,
     initialState: HomeState = HomeState(),
 ) : BaseViewModel<HomeIntent, HomeState, HomeEffect>(
@@ -37,6 +50,11 @@ class HomeViewModel(
     init {
         viewModelScope.launch {
             observeUserWordsChanges(Unit).collect {
+                refreshIfStale()
+            }
+        }
+        viewModelScope.launch {
+            observePracticeStatsChanges(Unit).collect {
                 refreshIfStale()
             }
         }
@@ -92,7 +110,10 @@ class HomeViewModel(
                 ensureDemoPreview(Unit).first()
                 getHomeSummary(Unit).first()
             }
-                .onSuccess { summary -> sendIntent(HomeIntent.LoadSucceeded(summary)) }
+                .onSuccess { summary ->
+                    sendIntent(HomeIntent.LoadSucceeded(summary))
+                    syncNotifications(summary)
+                }
                 .onFailure { throwable -> sendIntent(HomeIntent.LoadFailed(throwable.toHomeLoadError())) }
         }
     }
@@ -100,8 +121,27 @@ class HomeViewModel(
     private fun loadSummary() {
         viewModelScope.launch {
             runCatching { getHomeSummary(Unit).first() }
-                .onSuccess { summary -> sendIntent(HomeIntent.LoadSucceeded(summary)) }
+                .onSuccess { summary ->
+                    sendIntent(HomeIntent.LoadSucceeded(summary))
+                    syncNotifications(summary)
+                }
                 .onFailure { throwable -> sendIntent(HomeIntent.LoadFailed(throwable.toHomeLoadError())) }
+        }
+    }
+
+    private suspend fun syncNotifications(summary: HomeSummary) {
+        runCatching {
+            val enabled = getNotificationPreferences(Unit).first()
+            val language = getUiLanguage(Unit).first()
+            syncPracticeNotifications(
+                SyncPracticeNotificationsParams(
+                    enabled = enabled,
+                    wotdTerm = summary.wordOfTheDay.term,
+                    dailyPracticeCount = summary.dailyPracticeCount,
+                    dailyGoal = DailyPracticeGoal.TARGET_SESSIONS,
+                    copy = uiStrings(language).practiceNotificationCopy(),
+                ),
+            ).first()
         }
     }
 

@@ -24,7 +24,11 @@ data class WordPracticeColorTokens(
     val goalRing: Color,
     val goalTrack: Color,
     val favorite: Color,
+    /** Soft fill behind wrong/error practice feedback. */
+    val favoriteContainer: Color,
     val success: Color,
+    /** Soft fill behind correct practice feedback. */
+    val successContainer: Color,
     val heroBg: Color,
     val heroText: Color,
     val heroSub: Color,

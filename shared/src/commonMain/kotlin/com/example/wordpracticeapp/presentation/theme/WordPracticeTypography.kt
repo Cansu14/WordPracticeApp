@@ -820,4 +820,69 @@ object WordPracticeTypography {
             lineHeight = 22.sp,
         ).uiTrimmed()
 
+    /** Practice complete hero — correct count (e.g. 15). */
+    val practiceResultScoreCorrect: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 32.sp,
+                lineHeight = 38.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Practice complete hero — muted total suffix (e.g. /26). */
+    val practiceResultScoreTotal: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 18.sp,
+                lineHeight = 24.sp,
+                color = colors.text2,
+            ).uiTrimmed()
+        }
+
+    /** Practice complete percent inside the ring (e.g. 58%). */
+    val practiceResultPercentRing: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 24.sp,
+                lineHeight = 30.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Practice complete stat row label (Correct / Wrong / Not answered). */
+    val practiceResultStatLabel: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
+    /** Practice complete stat row count. */
+    val practiceResultStatCount: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.fredoka,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 24.sp,
+                lineHeight = 30.sp,
+                color = colors.text1,
+            ).uiTrimmed()
+        }
+
 }

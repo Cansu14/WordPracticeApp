@@ -3,9 +3,19 @@ package com.example.wordpracticeapp.presentation.profile.viewmodel
 import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.auth.SignOutUseCaseImpl
+import com.example.wordpracticeapp.domain.home.DailyPracticeGoal
+import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
+import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.GetNotificationPreferencesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.SetNotificationPreferencesUseCaseImpl
+import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotificationsParams
+import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotificationsUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.ObservePracticeStatsChangesUseCaseImpl
 import com.example.wordpracticeapp.domain.profile.GetProfileSummaryUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
+import com.example.wordpracticeapp.presentation.i18n.practiceNotificationCopy
+import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -13,6 +23,12 @@ class ProfileViewModel(
     private val getProfileSummary: GetProfileSummaryUseCaseImpl,
     private val signOut: SignOutUseCaseImpl,
     private val observeUserWordsChanges: ObserveUserWordsChangesUseCaseImpl,
+    private val observePracticeStatsChanges: ObservePracticeStatsChangesUseCaseImpl,
+    private val getNotificationPreferences: GetNotificationPreferencesUseCaseImpl,
+    private val setNotificationPreferences: SetNotificationPreferencesUseCaseImpl,
+    private val syncPracticeNotifications: SyncPracticeNotificationsUseCaseImpl,
+    private val getHomeSummary: GetHomeSummaryUseCaseImpl,
+    private val getUiLanguage: GetUiLanguageUseCaseImpl,
     reducer: ProfileReducer,
     initialState: ProfileState = ProfileState(),
 ) : BaseViewModel<ProfileIntent, ProfileState, ProfileEffect>(
@@ -22,6 +38,11 @@ class ProfileViewModel(
     init {
         viewModelScope.launch {
             observeUserWordsChanges(Unit).collect {
+                refreshIfStale()
+            }
+        }
+        viewModelScope.launch {
+            observePracticeStatsChanges(Unit).collect {
                 refreshIfStale()
             }
         }
@@ -42,6 +63,11 @@ class ProfileViewModel(
                 performSignOut()
             }
 
+            is ProfileIntent.NotificationsToggled -> {
+                super.sendIntent(event)
+                persistAndSyncNotifications(event.enabled)
+            }
+
             else -> {
                 super.sendIntent(event)
                 when (event) {
@@ -56,12 +82,53 @@ class ProfileViewModel(
 
     private fun loadProfile() {
         viewModelScope.launch {
-            runCatching { getProfileSummary(Unit).first() }
-                .onSuccess { summary ->
-                    sendIntent(ProfileIntent.LoadSucceeded(summary))
+            runCatching {
+                val summary = getProfileSummary(Unit).first()
+                val notificationsEnabled = getNotificationPreferences(Unit).first()
+                summary to notificationsEnabled
+            }
+                .onSuccess { (summary, notificationsEnabled) ->
+                    sendIntent(
+                        ProfileIntent.LoadSucceeded(
+                            summary = summary,
+                            notificationsEnabled = notificationsEnabled,
+                        ),
+                    )
                 }.onFailure { throwable ->
                     sendIntent(ProfileIntent.LoadFailed(throwable.toWordsLoadError()))
                 }
+        }
+    }
+
+    private fun persistAndSyncNotifications(enabled: Boolean) {
+        viewModelScope.launch {
+            runCatching {
+                setNotificationPreferences(enabled).first()
+                val language = getUiLanguage(Unit).first()
+                val copy = uiStrings(language).practiceNotificationCopy()
+                if (!enabled) {
+                    syncPracticeNotifications(
+                        SyncPracticeNotificationsParams(
+                            enabled = false,
+                            wotdTerm = null,
+                            dailyPracticeCount = 0,
+                            dailyGoal = DailyPracticeGoal.TARGET_SESSIONS,
+                            copy = copy,
+                        ),
+                    ).first()
+                    return@runCatching
+                }
+                val home = runCatching { getHomeSummary(Unit).first() }.getOrNull()
+                syncPracticeNotifications(
+                    SyncPracticeNotificationsParams(
+                        enabled = true,
+                        wotdTerm = home?.wordOfTheDay?.term,
+                        dailyPracticeCount = home?.dailyPracticeCount ?: 0,
+                        dailyGoal = DailyPracticeGoal.TARGET_SESSIONS,
+                        copy = copy,
+                    ),
+                ).first()
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 package com.example.wordpracticeapp.presentation.login
 
 import com.example.wordpracticeapp.domain.auth.AuthError
+import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginEffect
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginEmailValidationError
 import com.example.wordpracticeapp.presentation.login.viewmodel.LoginFieldErrors
@@ -23,14 +24,25 @@ class LoginReducerTest {
     )
 
     @Test
-    fun opened_setsReadyAndClearsFields() {
+    fun opened_setsLoadingAndClearsFields() {
         val (next, effect) = reducer.reduce(
             readyState.copy(email = "a", password = "b"),
             LoginIntent.Opened,
         )
-        assertTrue(next.status is LoginStatus.Ready)
+        assertTrue(next.status is LoginStatus.Loading)
         assertEquals("", next.email)
         assertEquals("", next.password)
+        assertNull(effect)
+    }
+
+    @Test
+    fun uiLanguageLoaded_setsReadyAndLanguage() {
+        val (next, effect) = reducer.reduce(
+            LoginState(status = LoginStatus.Loading),
+            LoginIntent.UiLanguageLoaded(UiLanguage.Turkish),
+        )
+        assertTrue(next.status is LoginStatus.Ready)
+        assertEquals(UiLanguage.Turkish, next.uiLanguage)
         assertNull(effect)
     }
 

@@ -5,10 +5,13 @@ import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.auth.AuthError
 import com.example.wordpracticeapp.domain.auth.SignInUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignInUseCaseParams
+import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
+import com.example.wordpracticeapp.domain.language.UiLanguage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class LoginViewModel(
+    private val getUiLanguage: GetUiLanguageUseCaseImpl,
     private val signIn: SignInUseCaseImpl,
     reducer: LoginReducer,
     initialState: LoginState = LoginState(),
@@ -19,8 +22,18 @@ class LoginViewModel(
     override fun sendIntent(event: LoginIntent) {
         super.sendIntent(event)
         when (event) {
+            LoginIntent.Opened -> loadUiLanguage()
             LoginIntent.LogInClicked -> performSignIn()
             else -> Unit
+        }
+    }
+
+    private fun loadUiLanguage() {
+        viewModelScope.launch {
+            val language = runCatching { getUiLanguage(Unit).first() }
+                .getOrNull()
+                ?: UiLanguage.English
+            sendIntent(LoginIntent.UiLanguageLoaded(language))
         }
     }
 

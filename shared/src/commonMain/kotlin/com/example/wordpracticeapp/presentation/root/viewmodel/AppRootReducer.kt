@@ -16,6 +16,7 @@ class AppRootReducer : Reducer<AppRootIntent, AppRootState, AppRootEffect> {
                 isBootstrapping = false,
                 startDestination = destination,
                 currentRoute = destination,
+                showBottomBar = AppRoute.showsBottomBar(destination),
                 appearance = intent.appearance,
                 uiLanguage = intent.uiLanguage,
             ) to null
@@ -25,7 +26,10 @@ class AppRootReducer : Reducer<AppRootIntent, AppRootState, AppRootEffect> {
 
         is AppRootIntent.AppearanceSelected -> state.copy(appearance = intent.mode) to null
 
-        is AppRootIntent.RouteChanged -> state.copy(currentRoute = intent.route) to null
+        is AppRootIntent.RouteChanged -> state.copy(
+            currentRoute = intent.route,
+            showBottomBar = AppRoute.showsBottomBar(intent.route),
+        ) to null
 
         is AppRootIntent.UiLanguageSelected -> state.copy(uiLanguage = intent.language) to null
     }

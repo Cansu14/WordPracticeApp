@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.domain.practice.PracticeChallengeMode
 import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionEffect
 import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionIntent
 import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionStatus
@@ -16,6 +17,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun PracticeSessionScreen(
     onNavigateBack: () -> Unit,
+    onNavigateToGameplay: (PracticeChallengeMode) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PracticeSessionViewModel = koinViewModel(),
 ) {
@@ -29,6 +31,7 @@ fun PracticeSessionScreen(
         viewModel.effect.collectLatest { effect ->
             when (effect) {
                 PracticeSessionEffect.NavigateBack -> onNavigateBack()
+                is PracticeSessionEffect.NavigateToGameplay -> onNavigateToGameplay(effect.challengeMode)
             }
         }
     }
@@ -36,20 +39,23 @@ fun PracticeSessionScreen(
     val onBackClick = { viewModel.sendIntent(PracticeSessionIntent.BackClicked) }
 
     when (val status = state.status) {
-        PracticeSessionStatus.Loading -> PracticeSessionLoading(
+        is PracticeSessionStatus.Loading -> PracticeSessionLoading(
             onBackClick = onBackClick,
+            challengeMode = status.challengeMode,
             modifier = modifier.fillMaxSize(),
         )
 
-        PracticeSessionStatus.LaunchLoadFailed -> PracticeSessionErrorContent(
+        PracticeSessionStatus.EmptyDeck -> PracticeSessionErrorContent(
+            messageKind = PracticeSessionErrorKind.EmptyDeck,
             onBackClick = onBackClick,
             onRetryClick = { viewModel.sendIntent(PracticeSessionIntent.Opened) },
             modifier = modifier.fillMaxSize(),
         )
 
-        is PracticeSessionStatus.Ready -> PracticeSessionContent(
-            launch = status.launch,
+        PracticeSessionStatus.LaunchLoadFailed -> PracticeSessionErrorContent(
+            messageKind = PracticeSessionErrorKind.LaunchLoadFailed,
             onBackClick = onBackClick,
+            onRetryClick = { viewModel.sendIntent(PracticeSessionIntent.Opened) },
             modifier = modifier.fillMaxSize(),
         )
     }

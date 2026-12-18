@@ -4,14 +4,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,6 +20,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.auth.AuthError
 import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeAuthFooterPrompt
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeAuthFormColumn
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBrandMark
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeEmailIcon
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeEyeIcon
@@ -33,7 +32,7 @@ import com.example.wordpracticeapp.presentation.i18n.confirmPasswordErrorText
 import com.example.wordpracticeapp.presentation.i18n.emailErrorText
 import com.example.wordpracticeapp.presentation.i18n.passwordErrorText
 import com.example.wordpracticeapp.presentation.i18n.toRegisterDisplay
-import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.login.LoginScaffold
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterConfirmPasswordValidationError
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterEmailValidationError
@@ -46,6 +45,7 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
 fun RegisterContent(
+    uiLanguage: UiLanguage,
     email: String,
     password: String,
     confirmPassword: String,
@@ -64,27 +64,23 @@ fun RegisterContent(
     onLogInClicked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val strings = LocalUiStrings.current
+    val strings = uiStrings(uiLanguage)
     val colors = WordPracticeTheme.colors
     val authDisplay = formError?.toRegisterDisplay(strings)
     val emailFieldError = fieldErrors.emailErrorText(strings) ?: authDisplay?.emailError
     val passwordFieldError = fieldErrors.passwordErrorText(strings) ?: authDisplay?.passwordError
 
     LoginScaffold(modifier) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(
-                    top = WordPracticeDimens.loginHeaderTop,
-                    start = WordPracticeDimens.screenHorizontal,
-                    end = WordPracticeDimens.screenHorizontal,
-                ),
+        WordPracticeAuthFormColumn(
+            scrollable = true,
+            modifier = Modifier.weight(1f),
         ) {
+            WordPracticeBrandMark()
             Text(
                 text = strings.registerTitle,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = WordPracticeDimens.loginBrandMarkBottom),
                 textAlign = TextAlign.Center,
                 style = WordPracticeTypography.loginTitle,
             )
@@ -176,42 +172,12 @@ fun RegisterContent(
                 )
             }
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(
-                    start = WordPracticeDimens.screenHorizontal,
-                    end = WordPracticeDimens.screenHorizontal,
-                    bottom = WordPracticeDimens.loginFooterBottom,
-                )
-                .heightIn(min = WordPracticeDimens.touchMin),
-            horizontalArrangement = Arrangement.spacedBy(
-                WordPracticeDimens.loginFooterPromptLinkGap,
-                Alignment.CenterHorizontally,
-            ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = strings.registerAltPrompt,
-                style = WordPracticeTypography.loginFooterPrompt,
-            )
-            Box(
-                modifier = Modifier
-                    .heightIn(min = WordPracticeDimens.touchMin)
-                    .clickable(
-                        enabled = isFormEnabled,
-                        role = Role.Button,
-                        onClick = onLogInClicked,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = strings.registerLogInLabel,
-                    style = WordPracticeTypography.loginFooterLink,
-                )
-            }
-        }
+        WordPracticeAuthFooterPrompt(
+            prompt = strings.registerAltPrompt,
+            linkLabel = strings.registerLogInLabel,
+            linkEnabled = isFormEnabled,
+            onLinkClick = onLogInClicked,
+        )
     }
 }
 
@@ -263,6 +229,7 @@ private fun RegisterContentPreviewDark() {
 @Composable
 private fun RegisterContentFormPreview() {
     RegisterContent(
+        uiLanguage = UiLanguage.English,
         email = "",
         password = "",
         confirmPassword = "",
@@ -285,6 +252,7 @@ private fun RegisterContentFormPreview() {
 @Composable
 private fun RegisterContentSubmittingPreviewBody() {
     RegisterContent(
+        uiLanguage = UiLanguage.Turkish,
         email = "you@example.com",
         password = "secret",
         confirmPassword = "secret",

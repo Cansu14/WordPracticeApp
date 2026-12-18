@@ -7,15 +7,25 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.practice.composable.PracticePreviewTheme
 
+enum class PracticeSessionErrorKind {
+    LaunchLoadFailed,
+    EmptyDeck,
+}
+
 @Composable
 internal fun PracticeSessionErrorContent(
     onBackClick: () -> Unit,
     onRetryClick: () -> Unit,
     modifier: Modifier = Modifier,
+    messageKind: PracticeSessionErrorKind = PracticeSessionErrorKind.LaunchLoadFailed,
 ) {
     val strings = LocalUiStrings.current
+    val message = when (messageKind) {
+        PracticeSessionErrorKind.LaunchLoadFailed -> strings.practiceSessionLaunchLoadError
+        PracticeSessionErrorKind.EmptyDeck -> strings.practiceSessionEmptyDeckError
+    }
     WordPracticeSubscreenErrorWithRetry(
-        message = strings.practiceSessionLaunchLoadError,
+        message = message,
         onBackClick = onBackClick,
         onRetryClick = onRetryClick,
         modifier = modifier,
@@ -27,5 +37,17 @@ internal fun PracticeSessionErrorContent(
 private fun PracticeSessionErrorContentPreview() {
     PracticePreviewTheme(dark = false) {
         PracticeSessionErrorContent(onBackClick = {}, onRetryClick = {})
+    }
+}
+
+@Preview(name = "Practice session empty deck — light", showBackground = true)
+@Composable
+private fun PracticeSessionEmptyDeckPreview() {
+    PracticePreviewTheme(dark = false) {
+        PracticeSessionErrorContent(
+            messageKind = PracticeSessionErrorKind.EmptyDeck,
+            onBackClick = {},
+            onRetryClick = {},
+        )
     }
 }

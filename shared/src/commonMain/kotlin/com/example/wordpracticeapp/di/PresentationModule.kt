@@ -21,6 +21,14 @@ import com.example.wordpracticeapp.presentation.filtercards.viewmodel.FilterCard
 import com.example.wordpracticeapp.presentation.filtercards.viewmodel.FilterCardsViewModel
 import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionReducer
 import com.example.wordpracticeapp.presentation.practice.session.viewmodel.PracticeSessionViewModel
+import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.PracticeMultipleChoiceReducer
+import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.PracticeMultipleChoiceViewModel
+import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingReducer
+import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingViewModel
+import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.PracticeCardOnlyReducer
+import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.PracticeCardOnlyViewModel
+import com.example.wordpracticeapp.presentation.practiceresult.viewmodel.PracticeResultReducer
+import com.example.wordpracticeapp.presentation.practiceresult.viewmodel.PracticeResultViewModel
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeReducer
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeViewModel
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsReducer
@@ -48,6 +56,12 @@ val presentationModule = module {
             getProfileSummary = get(),
             signOut = get(),
             observeUserWordsChanges = get(),
+            observePracticeStatsChanges = get(),
+            getNotificationPreferences = get(),
+            setNotificationPreferences = get(),
+            syncPracticeNotifications = get(),
+            getHomeSummary = get(),
+            getUiLanguage = get(),
             reducer = get(),
         )
     }
@@ -60,6 +74,10 @@ val presentationModule = module {
             deleteUserWord = get(),
             observeUserWordsChanges = get(),
             notifyUserWordsChanged = get(),
+            observePracticeStatsChanges = get(),
+            getNotificationPreferences = get(),
+            syncPracticeNotifications = get(),
+            getUiLanguage = get(),
             reducer = get(),
         )
     }
@@ -114,6 +132,41 @@ val presentationModule = module {
         PracticeSessionViewModel(
             getPendingPracticeSessionLaunch = get(),
             clearPendingPracticeSessionLaunch = get(),
+            buildPracticeDeck = get(),
+            savePendingPracticeDeck = get(),
+            reducer = get(),
+        )
+    }
+    factory { PracticeMultipleChoiceReducer() }
+    viewModel {
+        PracticeMultipleChoiceViewModel(
+            getPendingPracticeDeck = get(),
+            recordPracticeAnswers = get(),
+            finishPracticeSession = get(),
+            reducer = get(),
+        )
+    }
+    factory { PracticeWritingReducer() }
+    viewModel {
+        PracticeWritingViewModel(
+            getPendingPracticeDeck = get(),
+            recordPracticeAnswers = get(),
+            finishPracticeSession = get(),
+            reducer = get(),
+        )
+    }
+    factory { PracticeCardOnlyReducer() }
+    viewModel {
+        PracticeCardOnlyViewModel(
+            getPendingPracticeDeck = get(),
+            finishPracticeSession = get(),
+            reducer = get(),
+        )
+    }
+    factory { PracticeResultReducer() }
+    viewModel {
+        PracticeResultViewModel(
+            getPendingPracticeResult = get(),
             reducer = get(),
         )
     }
@@ -141,6 +194,7 @@ val presentationModule = module {
     factory { LoginReducer() }
     viewModel {
         LoginViewModel(
+            getUiLanguage = get(),
             signIn = get(),
             reducer = get(),
         )
@@ -148,6 +202,7 @@ val presentationModule = module {
     factory { RegisterReducer() }
     viewModel {
         RegisterViewModel(
+            getUiLanguage = get(),
             signUp = get(),
             reducer = get(),
         )

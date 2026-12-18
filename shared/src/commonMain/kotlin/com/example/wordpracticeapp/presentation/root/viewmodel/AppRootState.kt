@@ -11,6 +11,7 @@ data class AppRootState(
     val isBootstrapping: Boolean = true,
     val startDestination: String? = null,
     val currentRoute: String? = null,
+    val showBottomBar: Boolean = false,
     val appearance: AppearanceMode = AppearanceMode.Default,
     val uiLanguage: UiLanguage = UiLanguage.English,
 ) : Reducer.State {

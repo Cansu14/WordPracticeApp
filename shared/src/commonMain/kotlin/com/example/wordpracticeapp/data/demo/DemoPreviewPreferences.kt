@@ -16,7 +16,8 @@ internal class DemoPreviewPreferences(
     private fun key(userId: String): String = "$KEY_PREFIX$userId"
 
     private companion object {
-        const val KEY_PREFIX = "demo_preview_seeded_v2:"
+        /** Bump when starter seed RPC changes so existing installs re-run once. */
+        const val KEY_PREFIX = "demo_preview_seeded_v3:"
         const val VALUE_SEEDED = "1"
     }
 }

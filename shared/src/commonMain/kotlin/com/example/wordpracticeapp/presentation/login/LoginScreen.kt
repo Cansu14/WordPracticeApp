@@ -40,9 +40,13 @@ fun LoginScreen(
     }
 
     when (val status = state.status) {
-        LoginStatus.Loading -> LoginLoading(modifier = modifier)
+        LoginStatus.Loading -> LoginLoading(
+            uiLanguage = state.uiLanguage,
+            modifier = modifier,
+        )
 
         is LoginStatus.Ready -> LoginContent(
+            uiLanguage = state.uiLanguage,
             email = state.email,
             password = state.password,
             showPassword = state.showPassword,

@@ -9,6 +9,10 @@
 | 3 | `20260322100000_demo_library.sql` | **13 pool kelime** (eksikleri ekler) + `ensure_demo_user_words` — kütüphane **10’dan azsa** pool’dan tamamlar |
 | 4 | `20260328120000_add_word_auto_translation.sql` | Boş çeviriyle `user_words`, `find_pool_word_by_term`, pool `term` unique |
 | 5 | `20260329120000_drop_legacy_word_decks.sql` | Kullanılmayan eski `words` + `word_decks` tablolarını kaldırır (`profiles` kalır) |
+| 6 | `20260401120000_practice_session_stats.sql` | Practice skor kolonları (`challenge_mode`, correct/wrong/…) + eski `complete_practice_session` RPC drop |
+| 7 | `20260402100000_practice_check_vs_daily.sql` | `counts_for_daily` + `get_home_summary` yalnızca daily satırları sayar (Check ≠ Finish) |
+| 8 | `20260403120000_starter_categories_pool.sql` | Havuz: Bağlaçlar / Travel / Sanat (20’şer B1–B2) + yeni kullanıcıya 3 kategori seed |
+| 9 | `20260404120000_pool_b1_b2_common_500.sql` | Havuz: ~500 yaygın B1–B2 EN→TR (API’siz; mevcut term’leri atlar) |
 
 ## Edge Function: `resolve-word-translation`
 
@@ -36,11 +40,12 @@ Aşağıdakileri SQL Editor’da **tekrar çalıştırma** (repo’dan kaldırı
 
 Run sonrası birkaç saniye bekle (PostgREST şema yeniler).
 
-## Uygulamada demo kelimeleri görmek
+## Uygulamada starter kelimeleri görmek
 
-1. **3. dosyayı** SQL Editor’da tekrar **Run** et (güncel `ensure_demo_user_words` yüklensin).
-2. Uygulamayı **yeniden yükle** (demo flag `v2` — bir kez daha RPC çalışır).
-3. Home veya Words aç; kelime sayısı **10’a kadar** tamamlanır (`user_words` zaten 10+ ise dokunmaz).
+1. **8. dosyayı** SQL Editor’da **Run** et (havuz + `seed_starter_library_for_user` / `ensure_demo_user_words`).
+2. Uygulamayı **yeniden yükle** (demo flag `v3` — bir kez RPC çalışır).
+3. Home veya Words aç → **Bağlaçlar / Travel / Sanat** + 60 kelime gelir.
 
-Hâlâ az kelime varsa: Dashboard → **Authentication** ile aynı kullanıcıyla giriş yapıp SQL’de  
-`select public.ensure_demo_user_words();` çalıştır (JWT’li oturum gerekir; alternatif: uygulamayı açıp Home’a gir).
+Yeni kayıt: `handle_new_user` trigger’ı signup’ta aynı seed’i çalıştırır.
+
+Elle: JWT’li oturumda `select public.ensure_demo_user_words();`

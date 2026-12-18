@@ -52,16 +52,6 @@ class HomeReducerTest {
     }
 
     @Test
-    fun practiceSummary_emitsNavigateEffect() {
-        val (next, effect) = reducer.reduce(
-            HomeState(status = HomeStatus.Ready(previewReady())),
-            HomeIntent.PracticeSummaryClicked,
-        )
-        assertIs<HomeStatus.Ready>(next.status)
-        assertIs<HomeEffect.NavigateToPractice>(effect)
-    }
-
-    @Test
     fun loadSucceeded_clearsDeletingWordIds() {
         val summary = HomeSummary(
             practiceDate = "2026-03-20",

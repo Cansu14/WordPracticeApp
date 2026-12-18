@@ -9,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class AppRootReducerTest {
     private val reducer = AppRootReducer()
@@ -21,7 +22,7 @@ class AppRootReducerTest {
     }
 
     @Test
-    fun bootstrapResolved_withoutSession_opensLogin() {
+    fun bootstrapResolved_withoutSession_opensLogin_hidesBottomBar() {
         val (next, effect) = reducer.reduce(
             AppRootState(isBootstrapping = true),
             AppRootIntent.BootstrapResolved(
@@ -33,13 +34,14 @@ class AppRootReducerTest {
         assertFalse(next.isBootstrapping)
         assertEquals(AppRoute.Login, next.startDestination)
         assertEquals(AppRoute.Login, next.currentRoute)
+        assertFalse(next.showBottomBar)
         assertEquals(AppearanceMode.Dark, next.appearance)
         assertEquals(UiLanguage.Turkish, next.uiLanguage)
         assertNull(effect)
     }
 
     @Test
-    fun bootstrapResolved_withSession_opensHome() {
+    fun bootstrapResolved_withSession_opensHome_showsBottomBar() {
         val (next, effect) = reducer.reduce(
             AppRootState(isBootstrapping = true),
             AppRootIntent.BootstrapResolved(
@@ -51,6 +53,39 @@ class AppRootReducerTest {
         assertFalse(next.isBootstrapping)
         assertEquals(AppRoute.Home, next.startDestination)
         assertEquals(AppRoute.Home, next.currentRoute)
+        assertTrue(next.showBottomBar)
+        assertNull(effect)
+    }
+
+    @Test
+    fun routeChanged_toNestedFlow_hidesBottomBar() {
+        val (next, effect) = reducer.reduce(
+            AppRootState(
+                isBootstrapping = false,
+                startDestination = AppRoute.Home,
+                currentRoute = AppRoute.Home,
+                showBottomBar = true,
+            ),
+            AppRootIntent.RouteChanged(AppRoute.FilterCards),
+        )
+        assertEquals(AppRoute.FilterCards, next.currentRoute)
+        assertFalse(next.showBottomBar)
+        assertNull(effect)
+    }
+
+    @Test
+    fun routeChanged_toMainTab_showsBottomBar() {
+        val (next, effect) = reducer.reduce(
+            AppRootState(
+                isBootstrapping = false,
+                startDestination = AppRoute.Home,
+                currentRoute = AppRoute.FilterCards,
+                showBottomBar = false,
+            ),
+            AppRootIntent.RouteChanged(AppRoute.Practice),
+        )
+        assertEquals(AppRoute.Practice, next.currentRoute)
+        assertTrue(next.showBottomBar)
         assertNull(effect)
     }
 }
