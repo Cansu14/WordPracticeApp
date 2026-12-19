@@ -14,9 +14,17 @@ class HomeReducerTest {
     private val reducer = HomeReducer()
 
     @Test
-    fun opened_setsLoading() {
+    fun opened_setsLoadingWhenNotReady() {
         val (next, effect) = reducer.reduce(HomeState(), HomeIntent.Opened)
         assertEquals(HomeStatus.Loading, next.status)
+        assertEquals(null, effect)
+    }
+
+    @Test
+    fun opened_preservesReady() {
+        val ready = HomeState(status = HomeStatus.Ready(previewReady()))
+        val (next, effect) = reducer.reduce(ready, HomeIntent.Opened)
+        assertEquals(ready, next)
         assertEquals(null, effect)
     }
 

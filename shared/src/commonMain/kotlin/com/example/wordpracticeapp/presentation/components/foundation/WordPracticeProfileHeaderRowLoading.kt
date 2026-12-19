@@ -31,11 +31,20 @@ fun WordPracticeProfileHeaderRowLoading(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space1),
         ) {
-            WordPracticeShimmerBone(
-                modifier = Modifier
-                    .width(WordPracticeDimens.profileLoadingDisplayNameWidth)
-                    .height(WordPracticeDimens.homeLoadingBoneHeightLg),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+            ) {
+                WordPracticeShimmerBone(
+                    modifier = Modifier
+                        .width(WordPracticeDimens.profileLoadingDisplayNameWidth)
+                        .height(WordPracticeDimens.homeLoadingBoneHeightLg),
+                )
+                WordPracticeShimmerBone(
+                    modifier = Modifier.size(WordPracticeDimens.profileEditNameCircleSize),
+                    shape = CircleShape,
+                )
+            }
             WordPracticeShimmerBone(
                 modifier = Modifier
                     .width(WordPracticeDimens.profileLoadingEmailWidth)

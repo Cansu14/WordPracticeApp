@@ -1,10 +1,17 @@
 package com.example.wordpracticeapp.presentation.root
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -13,6 +20,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
@@ -54,6 +62,7 @@ import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootIntent
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootViewModel
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTab
+import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -129,6 +138,8 @@ internal fun AppRootContent(
         modifier = modifier.fillMaxSize(),
         containerColor = WordPracticeTheme.colors.bg,
         contentColor = WordPracticeTheme.colors.text1,
+        // Top safe area only. Bottom bar owns the navigation inset so it is not applied twice.
+        contentWindowInsets = WindowInsets.statusBars,
         bottomBar = {
             WordPracticeBottomNav(
                 selectedTab = currentRoute.toMainTab() ?: WordPracticeMainTab.Home,
@@ -144,11 +155,44 @@ internal fun AppRootContent(
             )
         },
     ) { padding ->
-        CompositionLocalProvider(LocalScaffoldPadding provides padding) {
+        val screenTopInset = (padding.calculateTopPadding() - WordPracticeDimens.screenTopInsetTrim)
+            .coerceAtLeast(0.dp)
+        CompositionLocalProvider(
+            LocalScaffoldPadding provides padding,
+            LocalScreenTopInset provides screenTopInset,
+        ) {
             NavHost(
                 navController = navController,
                 startDestination = state.startDestination!!,
                 modifier = Modifier.fillMaxSize(),
+                enterTransition = {
+                    if (initialState.isMainTab() && targetState.isMainTab()) {
+                        fadeIn(tween(TAB_SWITCH_FADE_MS))
+                    } else {
+                        slideInHorizontally(tween(STACK_SLIDE_MS)) { fullWidth -> fullWidth }
+                    }
+                },
+                exitTransition = {
+                    if (initialState.isMainTab() && targetState.isMainTab()) {
+                        fadeOut(tween(TAB_SWITCH_FADE_MS))
+                    } else {
+                        slideOutHorizontally(tween(STACK_SLIDE_MS)) { fullWidth -> -fullWidth / 4 }
+                    }
+                },
+                popEnterTransition = {
+                    if (initialState.isMainTab() && targetState.isMainTab()) {
+                        fadeIn(tween(TAB_SWITCH_FADE_MS))
+                    } else {
+                        slideInHorizontally(tween(STACK_SLIDE_MS)) { fullWidth -> -fullWidth / 4 }
+                    }
+                },
+                popExitTransition = {
+                    if (initialState.isMainTab() && targetState.isMainTab()) {
+                        fadeOut(tween(TAB_SWITCH_FADE_MS))
+                    } else {
+                        slideOutHorizontally(tween(STACK_SLIDE_MS)) { fullWidth -> fullWidth }
+                    }
+                },
             ) {
                 destination(AppRoute.Login) {
                     LoginScreen(
@@ -329,6 +373,7 @@ internal fun AppRootContent(
 /**
  * Scaffold padding, read by each destination for its own route. Padding picked from the
  * current route instead would re-pad the outgoing screen mid-transition and make it jump.
+ * Top inset is applied on every route; bottom inset is skipped on auth screens.
  */
 private val LocalScaffoldPadding = compositionLocalOf { PaddingValues() }
 
@@ -343,9 +388,11 @@ private fun DestinationFrame(
     content: @Composable () -> Unit,
 ) {
     val padding = LocalScaffoldPadding.current
-    val frame = when {
-        route in ownInsetsRoutes -> Modifier
-        else -> Modifier.padding(bottom = padding.calculateBottomPadding())
+    val frame = if (route in ownInsetsRoutes) {
+        Modifier
+    } else {
+        // Full-bleed top so scrolling content can travel under the status bar.
+        Modifier.padding(bottom = padding.calculateBottomPadding())
     }
     Box(Modifier.fillMaxSize().then(frame)) {
         content()
@@ -361,6 +408,12 @@ private fun NavGraphBuilder.destination(
         DestinationFrame(route) { content(entry) }
     }
 }
+
+private const val TAB_SWITCH_FADE_MS = 180
+private const val STACK_SLIDE_MS = 280
+
+private fun NavBackStackEntry.isMainTab(): Boolean =
+    AppRoute.showsBottomBar(destination.route)
 
 private fun PracticeChallengeMode.toGameplayRoute(): String = when (this) {
     PracticeChallengeMode.MultipleChoice -> AppRoute.PracticeMultipleChoice

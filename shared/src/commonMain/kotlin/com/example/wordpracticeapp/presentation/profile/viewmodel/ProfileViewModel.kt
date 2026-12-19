@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.auth.SignOutUseCaseImpl
 import com.example.wordpracticeapp.domain.home.DailyPracticeGoal
+import com.example.wordpracticeapp.domain.cache.CachedFetchParams
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
@@ -13,6 +14,7 @@ import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotification
 import com.example.wordpracticeapp.domain.notifications.SyncPracticeNotificationsUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.ObservePracticeStatsChangesUseCaseImpl
 import com.example.wordpracticeapp.domain.profile.GetProfileSummaryUseCaseImpl
+import com.example.wordpracticeapp.domain.profile.UpdateDisplayNameUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import com.example.wordpracticeapp.presentation.i18n.practiceNotificationCopy
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
@@ -29,6 +31,7 @@ class ProfileViewModel(
     private val syncPracticeNotifications: SyncPracticeNotificationsUseCaseImpl,
     private val getHomeSummary: GetHomeSummaryUseCaseImpl,
     private val getUiLanguage: GetUiLanguageUseCaseImpl,
+    private val updateDisplayName: UpdateDisplayNameUseCaseImpl,
     reducer: ProfileReducer,
     initialState: ProfileState = ProfileState(),
 ) : BaseViewModel<ProfileIntent, ProfileState, ProfileEffect>(
@@ -45,6 +48,9 @@ class ProfileViewModel(
             observePracticeStatsChanges(Unit).collect {
                 refreshIfStale()
             }
+        }
+        viewModelScope.launch {
+            hydrateFromLocalCache()
         }
     }
 
@@ -63,6 +69,21 @@ class ProfileViewModel(
                 performSignOut()
             }
 
+            ProfileIntent.EditNameSaveClicked -> {
+                val ready = state.value.status as? ProfileStatus.Ready ?: return
+                if (!ready.content.editNameVisible || ready.content.editNameSaving) return
+                super.sendIntent(event)
+                val draft = ready.content.editNameDraft.trim()
+                if (draft.isEmpty()) return
+                saveDisplayName(draft)
+            }
+
+            ProfileIntent.EditNameDismissed -> {
+                val ready = state.value.status as? ProfileStatus.Ready ?: return
+                if (ready.content.editNameSaving) return
+                super.sendIntent(event)
+            }
+
             is ProfileIntent.NotificationsToggled -> {
                 super.sendIntent(event)
                 persistAndSyncNotifications(event.enabled)
@@ -71,8 +92,8 @@ class ProfileViewModel(
             else -> {
                 super.sendIntent(event)
                 when (event) {
-                    ProfileIntent.Opened -> loadProfile()
-                    ProfileIntent.RetryClicked -> loadProfile()
+                    ProfileIntent.Opened -> loadProfile(forceRefresh = false)
+                    ProfileIntent.RetryClicked -> loadProfile(forceRefresh = true)
                     ProfileIntent.ScreenResumed -> refreshIfStale()
                     else -> Unit
                 }
@@ -80,10 +101,29 @@ class ProfileViewModel(
         }
     }
 
-    private fun loadProfile() {
+    private suspend fun hydrateFromLocalCache() {
+        if (state.value.status is ProfileStatus.Ready) return
+        val notificationsEnabled = runCatching { getNotificationPreferences(Unit).first() }.getOrNull()
+            ?: return
+        runCatching {
+            getProfileSummary(CachedFetchParams(forceRefresh = false)).first()
+        }.onSuccess { summary ->
+            if (state.value.status !is ProfileStatus.Ready) {
+                sendIntent(
+                    ProfileIntent.LoadSucceeded(
+                        summary = summary,
+                        notificationsEnabled = notificationsEnabled,
+                    ),
+                )
+            }
+        }
+    }
+
+    private fun loadProfile(forceRefresh: Boolean) {
         viewModelScope.launch {
+            if (!forceRefresh && state.value.status is ProfileStatus.Ready) return@launch
             runCatching {
-                val summary = getProfileSummary(Unit).first()
+                val summary = getProfileSummary(CachedFetchParams(forceRefresh = forceRefresh)).first()
                 val notificationsEnabled = getNotificationPreferences(Unit).first()
                 summary to notificationsEnabled
             }
@@ -118,7 +158,9 @@ class ProfileViewModel(
                     ).first()
                     return@runCatching
                 }
-                val home = runCatching { getHomeSummary(Unit).first() }.getOrNull()
+                val home = runCatching {
+                    getHomeSummary(CachedFetchParams(forceRefresh = false)).first()
+                }.getOrNull()
                 syncPracticeNotifications(
                     SyncPracticeNotificationsParams(
                         enabled = true,
@@ -136,7 +178,7 @@ class ProfileViewModel(
         when (state.value.status) {
             is ProfileStatus.Ready,
             is ProfileStatus.Error,
-            -> loadProfile()
+            -> loadProfile(forceRefresh = true)
 
             else -> Unit
         }
@@ -147,6 +189,14 @@ class ProfileViewModel(
             runCatching { signOut(Unit).first() }
                 .onSuccess { sendIntent(ProfileIntent.LogOutSucceeded) }
                 .onFailure { sendIntent(ProfileIntent.LogOutFailed) }
+        }
+    }
+
+    private fun saveDisplayName(displayName: String) {
+        viewModelScope.launch {
+            runCatching { updateDisplayName(displayName).first() }
+                .onSuccess { sendIntent(ProfileIntent.EditNameSaveSucceeded(displayName)) }
+                .onFailure { sendIntent(ProfileIntent.EditNameSaveFailed) }
         }
     }
 }

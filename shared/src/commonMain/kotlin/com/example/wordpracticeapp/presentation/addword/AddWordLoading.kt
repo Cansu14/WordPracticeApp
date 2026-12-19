@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,9 +19,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.language.UiLanguage
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButtonLoading
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticePrimaryButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionStyle
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeLabeledFieldLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerChipLoading
@@ -30,6 +29,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -44,7 +44,7 @@ fun AddWordLoading(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.addWordHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.addWordHeaderTop)
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
     WordPracticeShimmerHost {
@@ -97,13 +97,9 @@ fun AddWordLoading(
                     .padding(horizontal = horizontal)
                     .padding(top = headerTop),
             )
-            WordPracticeButterButtonLoading(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = horizontal)
-                    .padding(bottom = WordPracticeDimens.addWordFooterBottom)
+            WordPracticeScreenBottomActionLoading(
+                style = WordPracticeScreenBottomActionStyle.Primary,
+                modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
     }

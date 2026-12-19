@@ -8,9 +8,14 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
         state: ProfileState,
         intent: ProfileIntent,
     ): Pair<ProfileState, ProfileEffect?> = when (intent) {
-        ProfileIntent.Opened,
-        ProfileIntent.RetryClicked,
-        -> state.copy(status = ProfileStatus.Loading) to null
+        ProfileIntent.RetryClicked -> state.copy(status = ProfileStatus.Loading) to null
+
+        ProfileIntent.Opened -> when (state.status) {
+            is ProfileStatus.Ready,
+            is ProfileStatus.Error,
+            -> state to null
+            else -> state.copy(status = ProfileStatus.Loading) to null
+        }
 
         ProfileIntent.ScreenResumed -> state to null
 
@@ -47,6 +52,65 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
 
         ProfileIntent.LogOutFailed -> updateReady(state) { content ->
             content.copy(logOutInFlight = false)
+        } to null
+
+        ProfileIntent.EditNameClicked -> updateReady(state) { content ->
+            if (content.editNameSaving || content.logOutInFlight) {
+                content
+            } else {
+                content.copy(
+                    editNameVisible = true,
+                    editNameDraft = content.displayName,
+                    editNameError = null,
+                )
+            }
+        } to null
+
+        ProfileIntent.EditNameDismissed -> updateReady(state) { content ->
+            if (content.editNameSaving) {
+                content
+            } else {
+                content.copy(
+                    editNameVisible = false,
+                    editNameDraft = "",
+                    editNameError = null,
+                )
+            }
+        } to null
+
+        is ProfileIntent.EditNameChanged -> updateReady(state) { content ->
+            if (!content.editNameVisible || content.editNameSaving) {
+                content
+            } else {
+                content.copy(editNameDraft = intent.value, editNameError = null)
+            }
+        } to null
+
+        ProfileIntent.EditNameSaveClicked -> updateReady(state) { content ->
+            when {
+                !content.editNameVisible || content.editNameSaving -> content
+                content.editNameDraft.trim().isEmpty() -> content.copy(
+                    editNameError = ProfileEditNameError.Empty,
+                )
+                else -> content.copy(editNameSaving = true, editNameError = null)
+            }
+        } to null
+
+        is ProfileIntent.EditNameSaveSucceeded -> updateReady(state) { content ->
+            content.copy(
+                displayName = intent.displayName,
+                editNameVisible = false,
+                editNameDraft = "",
+                editNameSaving = false,
+                editNameError = null,
+            )
+        } to null
+
+        ProfileIntent.EditNameSaveFailed -> updateReady(state) { content ->
+            content.copy(
+                editNameSaving = false,
+                editNameError = ProfileEditNameError.SaveFailed,
+            )
         } to null
 
     }

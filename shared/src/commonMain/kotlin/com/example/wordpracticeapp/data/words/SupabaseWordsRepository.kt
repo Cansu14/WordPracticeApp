@@ -26,7 +26,7 @@ class SupabaseWordsRepository(
         isLenient = true
     }
 
-    override suspend fun listLibraryCategories(): List<LibraryCategory> =
+    override suspend fun listLibraryCategories(forceRefresh: Boolean): List<LibraryCategory> =
         client.postgrest
             .from(USER_CATEGORIES_TABLE)
             .select {
@@ -36,7 +36,7 @@ class SupabaseWordsRepository(
             .decodeList<LibraryCategoryDto>()
             .map { LibraryCategory(id = it.id, name = it.name) }
 
-    override suspend fun getWordsLibrary(): WordsLibrary {
+    override suspend fun getWordsLibrary(forceRefresh: Boolean): WordsLibrary {
         val categories = listLibraryCategories()
         val categoryNameById = categories.associate { it.id to it.name }
         val words = client.postgrest

@@ -16,6 +16,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.profileLoadErrorMessage
 import com.example.wordpracticeapp.presentation.profile.composable.ProfilePreviewTheme
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticePreview
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -33,7 +34,7 @@ fun ProfileError(
             .fillMaxSize()
             .background(colors.bg)
             .padding(
-                top = WordPracticeDimens.profileHeaderTop,
+                top = screenHeaderTop(WordPracticeDimens.profileHeaderTop),
                 start = WordPracticeDimens.screenHorizontal,
                 end = WordPracticeDimens.screenHorizontal,
             ),

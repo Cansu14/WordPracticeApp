@@ -19,6 +19,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.editCategoriesLoadErrorMessage
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -33,7 +34,7 @@ fun AddWordError(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.addWordHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.addWordHeaderTop)
     val titleTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
     Box(

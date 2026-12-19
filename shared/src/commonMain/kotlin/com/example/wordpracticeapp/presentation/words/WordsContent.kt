@@ -34,6 +34,7 @@ import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.wordTranslationDisplay
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.i18n.wordsVisibleCountLabel
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
@@ -169,7 +170,7 @@ private fun WordsHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    top = WordPracticeDimens.wordsHeaderTop,
+                    top = screenHeaderTop(WordPracticeDimens.wordsHeaderTop),
                     start = screenHorizontal,
                     end = screenHorizontal,
                 ),

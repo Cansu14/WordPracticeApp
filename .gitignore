@@ -5,6 +5,8 @@
 xcuserdata
 !src/**/build/
 local.properties
+# Generated from local.properties; contains the publishable key.
+**/SupabaseLocalConfig.kt
 supabase/.temp/
 .idea
 .DS_Store

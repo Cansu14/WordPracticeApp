@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,12 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeActionErrorBanner
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomAction
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScrollContentFade
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesReadyContent
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoryRow
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -41,11 +41,10 @@ fun EditCategoriesContent(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.editCategoriesHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
     val listFadeHeight = WordPracticeDimens.editCategoriesListFadeHeight
-    val footerBottom = WordPracticeDimens.editCategoriesFooterBottom
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -110,22 +109,13 @@ fun EditCategoriesContent(
                         .padding(bottom = WordPracticeSpacing.space3),
                 )
             }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(colors.bg)
-                    .navigationBarsPadding()
-                    .padding(horizontal = horizontal)
-                    .padding(bottom = footerBottom),
-            ) {
-                WordPracticeButterButton(
-                    text = strings.editCategoriesAddLabel,
-                    onClick = onAddCategoryClick,
-                    showLeadingPlus = true,
-                    labelStyle = WordPracticeTypography.editCategoriesAddCategoryLabel,
-                    prominentShadow = true,
-                )
-            }
+            WordPracticeScreenBottomAction(
+                text = strings.editCategoriesAddLabel,
+                onClick = onAddCategoryClick,
+                showLeadingPlus = true,
+                labelStyle = WordPracticeTypography.editCategoriesAddCategoryLabel,
+                prominentShadow = true,
+            )
         }
         WordPracticeScreenBackButton(
             contentDescription = strings.navigateBackContentDescription,

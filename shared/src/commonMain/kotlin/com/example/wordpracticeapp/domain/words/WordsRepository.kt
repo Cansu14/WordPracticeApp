@@ -4,9 +4,9 @@ import com.example.wordpracticeapp.domain.addword.CreatedUserWord
 import com.example.wordpracticeapp.domain.addword.WordTranslationResolveResult
 
 interface WordsRepository {
-    suspend fun listLibraryCategories(): List<LibraryCategory>
+    suspend fun listLibraryCategories(forceRefresh: Boolean = false): List<LibraryCategory>
 
-    suspend fun getWordsLibrary(): WordsLibrary
+    suspend fun getWordsLibrary(forceRefresh: Boolean = false): WordsLibrary
 
     suspend fun resolveWordTranslation(term: String, persist: Boolean): WordTranslationResolveResult
 

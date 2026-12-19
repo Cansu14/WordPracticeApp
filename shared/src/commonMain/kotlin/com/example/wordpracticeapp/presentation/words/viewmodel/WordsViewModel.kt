@@ -5,6 +5,7 @@ import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.home.DeleteUserWordParams
 import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
+import com.example.wordpracticeapp.domain.cache.CachedFetchParams
 import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
@@ -33,6 +34,9 @@ class WordsViewModel(
             observeUserWordsChanges(Unit).collect {
                 refreshIfStale()
             }
+        }
+        viewModelScope.launch {
+            hydrateFromLocalCache()
         }
     }
     override fun sendIntent(event: WordsIntent) {
@@ -70,11 +74,23 @@ class WordsViewModel(
         actionErrorDismissJob = null
     }
 
+    private suspend fun hydrateFromLocalCache() {
+        if (state.value.status is WordsStatus.Ready) return
+        runCatching {
+            getWordsLibrary(CachedFetchParams(forceRefresh = false)).first()
+        }.onSuccess { library ->
+            if (state.value.status !is WordsStatus.Ready) {
+                sendIntent(WordsIntent.LoadSucceeded(library))
+            }
+        }
+    }
+
     private fun loadInitialLibrary() {
         viewModelScope.launch {
+            if (state.value.status is WordsStatus.Ready) return@launch
             runCatching {
                 ensureDemoPreview(Unit).first()
-                getWordsLibrary(Unit).first()
+                getWordsLibrary(CachedFetchParams(forceRefresh = false)).first()
             }
                 .onSuccess { library -> sendIntent(WordsIntent.LoadSucceeded(library)) }
                 .onFailure { throwable -> sendIntent(WordsIntent.LoadFailed(throwable.toWordsLoadError())) }
@@ -83,7 +99,7 @@ class WordsViewModel(
 
     private fun loadLibrary() {
         viewModelScope.launch {
-            runCatching { getWordsLibrary(Unit).first() }
+            runCatching { getWordsLibrary(CachedFetchParams(forceRefresh = true)).first() }
                 .onSuccess { library -> sendIntent(WordsIntent.LoadSucceeded(library)) }
                 .onFailure { throwable -> sendIntent(WordsIntent.LoadFailed(throwable.toWordsLoadError())) }
         }

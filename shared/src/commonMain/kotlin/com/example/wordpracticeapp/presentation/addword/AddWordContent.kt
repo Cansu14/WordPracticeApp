@@ -10,11 +10,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -30,13 +28,15 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChip
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCategoryChipLabelTone
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeFieldLabel
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticePrimaryButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomAction
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionStyle
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeTextField
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.addWordSaveErrorMessage
 import com.example.wordpracticeapp.presentation.i18n.addWordTranslationFieldPlaceholder
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -56,7 +56,7 @@ fun AddWordContent(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.addWordHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.addWordHeaderTop)
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
     val termFieldError = content.saveError.takeIf {
@@ -145,31 +145,14 @@ fun AddWordContent(
                 .padding(horizontal = horizontal)
                 .padding(top = headerTop),
         )
-        if (content.saving) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = horizontal)
-                    .padding(bottom = WordPracticeDimens.addWordFooterBottom),
-                contentAlignment = Alignment.Center,
-            ) {
-                CircularProgressIndicator(color = colors.primary)
-            }
-        } else {
-            WordPracticePrimaryButton(
-                text = strings.addWordSaveLabel,
-                onClick = onSaveClick,
-                enabled = content.saveEnabled,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = horizontal)
-                    .padding(bottom = WordPracticeDimens.addWordFooterBottom),
-            )
-        }
+        WordPracticeScreenBottomAction(
+            text = strings.addWordSaveLabel,
+            onClick = onSaveClick,
+            enabled = content.saveEnabled,
+            loading = content.saving,
+            style = WordPracticeScreenBottomActionStyle.Primary,
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
 }
 

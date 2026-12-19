@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +31,7 @@ import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_HEIGHT_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_WIDTH_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PracticePreviewTheme
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticePreview
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
@@ -51,13 +53,14 @@ fun PracticeContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .verticalScroll(rememberScrollState()),
     ) {
         Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        top = WordPracticeDimens.homeHeaderTop,
+                        top = screenHeaderTop(WordPracticeDimens.homeHeaderTop),
                         start = screenHorizontal,
                         end = screenHorizontal,
                     ),

@@ -45,6 +45,7 @@ private fun profileContentPreview(dark: Boolean) {
             onUiLanguageSelected = {},
             onNotificationsToggled = {},
             onLogOutClick = {},
+            onEditNameClick = {},
         )
     }
 }

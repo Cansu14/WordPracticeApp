@@ -64,7 +64,10 @@ fun LoginContent(
     val passwordFieldError = fieldErrors.passwordErrorText(strings) ?: authDisplay?.passwordError
 
     LoginScaffold(modifier) {
-        WordPracticeAuthFormColumn(modifier = Modifier.weight(1f)) {
+        WordPracticeAuthFormColumn(
+            scrollable = true,
+            modifier = Modifier.weight(1f),
+        ) {
             WordPracticeBrandMark()
             Text(
                 text = strings.loginTitle,

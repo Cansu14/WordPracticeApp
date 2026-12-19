@@ -96,4 +96,76 @@ class ProfileReducerTest {
         assertNull(effect)
     }
 
+    @Test
+    fun editNameClicked_opensDialogWithCurrentName() {
+        val ready = ProfileState(
+            status = ProfileStatus.Ready(
+                content = ProfileReadyContent(
+                    displayName = "Elif",
+                    email = "elif@example.com",
+                    totalWordCount = 0,
+                    practiceCorrectCount = 0,
+                    practiceWrongCount = 0,
+                    notificationsEnabled = true,
+                ),
+            ),
+        )
+        val (next, effect) = reducer.reduce(ready, ProfileIntent.EditNameClicked)
+        val content = assertIs<ProfileStatus.Ready>(next.status).content
+        assertEquals(true, content.editNameVisible)
+        assertEquals("Elif", content.editNameDraft)
+        assertNull(effect)
+    }
+
+    @Test
+    fun editNameSaveClicked_rejectsBlankName() {
+        val ready = ProfileState(
+            status = ProfileStatus.Ready(
+                content = ProfileReadyContent(
+                    displayName = "Elif",
+                    email = "elif@example.com",
+                    totalWordCount = 0,
+                    practiceCorrectCount = 0,
+                    practiceWrongCount = 0,
+                    notificationsEnabled = true,
+                    editNameVisible = true,
+                    editNameDraft = "   ",
+                ),
+            ),
+        )
+        val (next, effect) = reducer.reduce(ready, ProfileIntent.EditNameSaveClicked)
+        val content = assertIs<ProfileStatus.Ready>(next.status).content
+        assertEquals(false, content.editNameSaving)
+        assertEquals(ProfileEditNameError.Empty, content.editNameError)
+        assertNull(effect)
+    }
+
+    @Test
+    fun editNameSaveSucceeded_updatesDisplayName() {
+        val ready = ProfileState(
+            status = ProfileStatus.Ready(
+                content = ProfileReadyContent(
+                    displayName = "Elif",
+                    email = "elif@example.com",
+                    totalWordCount = 0,
+                    practiceCorrectCount = 0,
+                    practiceWrongCount = 0,
+                    notificationsEnabled = true,
+                    editNameVisible = true,
+                    editNameDraft = "Elif Yılmaz",
+                    editNameSaving = true,
+                ),
+            ),
+        )
+        val (next, effect) = reducer.reduce(
+            ready,
+            ProfileIntent.EditNameSaveSucceeded("Elif Yılmaz"),
+        )
+        val content = assertIs<ProfileStatus.Ready>(next.status).content
+        assertEquals("Elif Yılmaz", content.displayName)
+        assertEquals(false, content.editNameVisible)
+        assertEquals(false, content.editNameSaving)
+        assertNull(effect)
+    }
+
 }

@@ -16,6 +16,7 @@ import com.example.wordpracticeapp.presentation.profile.composable.ProfilePrefer
 import com.example.wordpracticeapp.presentation.profile.composable.ProfilePracticeResultsSection
 import com.example.wordpracticeapp.presentation.profile.composable.ProfileTotalWordsCard
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileReadyContent
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -26,6 +27,7 @@ fun ProfileContent(
     onUiLanguageSelected: (UiLanguage) -> Unit,
     onNotificationsToggled: (Boolean) -> Unit,
     onLogOutClick: () -> Unit,
+    onEditNameClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = WordPracticeTheme.colors
@@ -36,7 +38,7 @@ fun ProfileContent(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = WordPracticeDimens.screenHorizontal)
             .padding(
-                top = WordPracticeDimens.profileHeaderTop,
+                top = screenHeaderTop(WordPracticeDimens.profileHeaderTop),
                 bottom = WordPracticeDimens.profileScrollBottom,
             ),
     ) {
@@ -47,6 +49,7 @@ fun ProfileContent(
                 ProfileHeaderRow(
                     displayName = content.displayName,
                     email = content.email,
+                    onEditNameClick = onEditNameClick,
                 )
                 ProfileTotalWordsCard(
                     modifier = Modifier.fillMaxWidth(),

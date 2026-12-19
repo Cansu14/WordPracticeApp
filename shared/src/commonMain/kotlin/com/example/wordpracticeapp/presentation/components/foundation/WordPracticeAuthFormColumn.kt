@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.wordpracticeapp.presentation.root.LocalScreenTopInset
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 
 /**
@@ -32,6 +33,7 @@ fun WordPracticeAuthFormColumn(
             .padding(
                 start = WordPracticeDimens.screenHorizontal,
                 end = WordPracticeDimens.screenHorizontal,
+                top = LocalScreenTopInset.current,
             )
             .offset(y = -WordPracticeDimens.loginContentCenterLift),
         verticalArrangement = Arrangement.Center,

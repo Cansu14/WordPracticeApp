@@ -8,6 +8,7 @@ import com.example.wordpracticeapp.domain.auth.SignInUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignOutUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignUpUseCaseImpl
 import com.example.wordpracticeapp.domain.profile.GetProfileSummaryUseCaseImpl
+import com.example.wordpracticeapp.domain.profile.UpdateDisplayNameUseCaseImpl
 import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
@@ -54,9 +55,10 @@ val domainModule = module {
     factory { HasActiveSessionUseCaseImpl(get()) }
     factory { ObserveAuthSessionRestoredUseCaseImpl(get()) }
     factory { SignInUseCaseImpl(get()) }
-    factory { SignOutUseCaseImpl(get()) }
+    factory { SignOutUseCaseImpl(get(), get()) }
     factory { SignUpUseCaseImpl(get(), get()) }
     factory { GetProfileSummaryUseCaseImpl(get()) }
+    factory { UpdateDisplayNameUseCaseImpl(get()) }
     factory { EnsureDemoPreviewUseCaseImpl(get()) }
     factory { GetHomeSummaryUseCaseImpl(get()) }
     factory { ToggleTodayWotdUseCaseImpl(get()) }

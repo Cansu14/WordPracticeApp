@@ -8,16 +8,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButtonLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeGameplayCardOnlyCardLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeGameplayQuestionCardLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeGameplayWritingCardLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
@@ -28,6 +29,7 @@ import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_HEIGHT_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_WIDTH_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PracticePreviewTheme
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
@@ -48,47 +50,51 @@ fun PracticeGameplayLoading(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.editCategoriesHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)
     WordPracticeShimmerHost {
         Box(
             modifier = modifier
                 .fillMaxSize()
                 .background(colors.bg),
         ) {
+            val pinAction = layout == PracticeGameplayLoadingLayout.Writing
             Column(modifier = Modifier.fillMaxSize()) {
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(horizontal = horizontal)
-                        .padding(top = headerTop),
-                    verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
+                        .verticalScroll(rememberScrollState()),
                 ) {
-                    PracticeGameplayHeaderLoading()
-                    when (layout) {
-                        PracticeGameplayLoadingLayout.MultipleChoice -> {
-                            WordPracticeGameplayQuestionCardLoading()
-                            WordPracticeGameplayQuestionCardLoading()
-                        }
-                        PracticeGameplayLoadingLayout.Writing -> {
-                            WordPracticeGameplayWritingCardLoading()
-                        }
-                        PracticeGameplayLoadingLayout.CardOnly -> {
-                            WordPracticeGameplayCardOnlyCardLoading()
-                            WordPracticeGameplayCardOnlyCardLoading()
-                            WordPracticeGameplayCardOnlyCardLoading()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = horizontal)
+                            .padding(top = headerTop),
+                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
+                    ) {
+                        PracticeGameplayHeaderLoading()
+                        when (layout) {
+                            PracticeGameplayLoadingLayout.MultipleChoice -> {
+                                repeat(WordPracticeDimens.PRACTICE_MC_PAGE_SIZE) {
+                                    WordPracticeGameplayQuestionCardLoading()
+                                }
+                            }
+                            PracticeGameplayLoadingLayout.Writing -> {
+                                WordPracticeGameplayWritingCardLoading()
+                            }
+                            PracticeGameplayLoadingLayout.CardOnly -> {
+                                repeat(WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE) {
+                                    WordPracticeGameplayCardOnlyCardLoading()
+                                }
+                            }
                         }
                     }
+                    if (!pinAction) {
+                        WordPracticeScreenBottomActionLoading()
+                    }
                 }
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(colors.bg)
-                        .navigationBarsPadding()
-                        .padding(horizontal = horizontal)
-                        .padding(bottom = WordPracticeDimens.practiceGameplayFooterBottom),
-                ) {
-                    WordPracticeButterButtonLoading()
+                if (pinAction) {
+                    WordPracticeScreenBottomActionLoading()
                 }
             }
             WordPracticeScreenBackButton(

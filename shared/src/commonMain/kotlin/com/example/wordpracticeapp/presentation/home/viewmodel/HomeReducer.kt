@@ -10,7 +10,12 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         state: HomeState,
         intent: HomeIntent,
     ): Pair<HomeState, HomeEffect?> = when (intent) {
-        HomeIntent.Opened -> state.copy(status = HomeStatus.Loading) to null
+        HomeIntent.Opened -> when (state.status) {
+            is HomeStatus.Ready,
+            is HomeStatus.Error,
+            -> state to null
+            else -> state.copy(status = HomeStatus.Loading) to null
+        }
 
         HomeIntent.ScreenResumed -> state to null
 

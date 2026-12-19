@@ -1,6 +1,7 @@
 package com.example.wordpracticeapp.domain.practice
 
 import com.example.wordpracticeapp.common.base.BaseUseCase
+import com.example.wordpracticeapp.domain.cache.CachedFetchParams
 import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.LibraryWord
@@ -16,7 +17,7 @@ class BuildPracticeDeckUseCaseImpl(
     coroutineContext: CoroutineContext = Dispatchers.Default,
 ) : BaseUseCase<PracticeSessionLaunch, PracticeDeck>(coroutineContext) {
     override fun execute(params: PracticeSessionLaunch): Flow<PracticeDeck> = flow {
-        val library = getWordsLibrary(Unit).first()
+        val library = getWordsLibrary(CachedFetchParams(forceRefresh = true)).first()
         val filtered = library.words.filterByCategory(params.categoryFilter)
         if (filtered.isEmpty()) {
             emit(

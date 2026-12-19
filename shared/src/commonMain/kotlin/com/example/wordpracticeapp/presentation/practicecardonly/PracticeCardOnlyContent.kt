@@ -42,6 +42,7 @@ import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.Pract
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.isLastPage
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.pageCards
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.progressCurrent
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.wordCard
@@ -66,7 +67,8 @@ fun PracticeCardOnlyContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .verticalScroll(rememberScrollState()),
     ) {
         WordPracticeGameplayHeader(
             title = strings.practiceChallengeModeLabel(PracticeChallengeMode.CardOnly),
@@ -74,13 +76,11 @@ fun PracticeCardOnlyContent(
             onBackClick = onBackClick,
             modifier = Modifier
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
-                .padding(top = WordPracticeDimens.editCategoriesHeaderTop),
+                .padding(top = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)),
         )
         Column(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
                 .padding(vertical = WordPracticeSpacing.space4),
             verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),

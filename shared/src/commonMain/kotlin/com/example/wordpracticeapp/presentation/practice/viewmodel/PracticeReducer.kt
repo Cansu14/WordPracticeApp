@@ -12,7 +12,12 @@ class PracticeReducer : Reducer<PracticeIntent, PracticeState, PracticeEffect> {
         state: PracticeState,
         intent: PracticeIntent,
     ): Pair<PracticeState, PracticeEffect?> = when (intent) {
-        PracticeIntent.Opened -> state.copy(status = PracticeStatus.Loading) to null
+        PracticeIntent.Opened -> when (state.status) {
+            is PracticeStatus.Ready,
+            is PracticeStatus.Error,
+            -> state to null
+            else -> state.copy(status = PracticeStatus.Loading) to null
+        }
 
         PracticeIntent.ScreenResumed -> state to null
 

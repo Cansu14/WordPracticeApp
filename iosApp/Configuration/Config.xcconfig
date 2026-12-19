@@ -1,5 +1,8 @@
 TEAM_ID=
 
+// Optional override. Default: compile-kotlin-framework.sh uses ~/.word-practice/jdk-17 (see bootstrap-jdk.sh).
+// JAVA_HOME = /Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+
 PRODUCT_NAME=WordPracticeApp
 PRODUCT_BUNDLE_IDENTIFIER=com.example.wordpracticeapp.WordPracticeApp$(TEAM_ID)
 

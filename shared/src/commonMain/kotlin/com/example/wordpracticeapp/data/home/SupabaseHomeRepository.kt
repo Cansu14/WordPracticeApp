@@ -20,7 +20,7 @@ internal class SupabaseHomeRepository(
 ) : HomeRepository {
     private val demoPreviewMutex = Mutex()
     private var demoPreviewSeededInProcess = false
-    override suspend fun getHomeSummary(): HomeSummary {
+    override suspend fun getHomeSummary(forceRefresh: Boolean): HomeSummary {
         val dto = client.postgrest.rpc("get_home_summary").decodeAs<HomeSummaryDto>()
         return dto.toDomain()
     }

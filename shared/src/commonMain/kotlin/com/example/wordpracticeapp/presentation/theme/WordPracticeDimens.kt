@@ -60,7 +60,9 @@ object WordPracticeDimens {
     val registerFieldHintStart = 18.dp
     val loginFooterPromptLinkGap = 6.dp
     val loginEyeIconEndInset = 6.dp
-    val homeHeaderTop = 40.dp
+    val homeHeaderTop = 24.dp
+    /** Trims the status-bar inset applied to every screen. */
+    val screenTopInsetTrim = 16.dp
     val homeSectionGap = 20.dp
     val homeWotdHeroPadding = 20.dp
     val homePracticeRingSize = 92.dp
@@ -93,15 +95,20 @@ object WordPracticeDimens {
     val homeErrorTitleToMessageGap = WordPracticeSpacing.space2
     val homeErrorMessageMaxWidth = 280.dp
     val homeBottomNavOuterPaddingTop = 8.dp
-    val homeBottomNavOuterPaddingBottom = 18.dp
+    val homeBottomNavOuterPaddingBottom = 0.dp
+    /** Pulls the tab bar closer to the home indicator than the full system inset. */
+    val homeBottomNavNavInsetTrim = 18.dp
     val homeBottomNavInnerHeight = 52.dp
     val editCategoriesListFadeHeight = 40.dp
+    val screenBottomActionBottom = 8.dp
     val bottomNavItemIconLabelGap = 2.dp
     val loginIconSize = 22.dp
     val loginIconGap = 10.dp
     val loginFieldTrailingPaddingEnd = 6.dp
-    /** Set category bottom sheet — fixed height (chips area scrolls inside). */
-    val setCategorySheetHeight = 360.dp
+    /** Set category bottom sheet — max height; shorter lists wrap to content. */
+    val setCategorySheetHeight = 320.dp
+    val setCategorySheetBottomPadding = WordPracticeSpacing.space2
+    val setCategoryChipsMaxHeight = 112.dp
     val setCategoryChipsFadeHeight = 28.dp
     val setCategoryLoadingChipWidthShort = 64.dp
     val setCategoryLoadingChipWidthMedium = 96.dp
@@ -122,7 +129,7 @@ object WordPracticeDimens {
     val actionErrorBannerIconCircle = 36.dp
     val actionErrorBannerBottomGap = WordPracticeSpacing.space3
     val actionErrorBannerHorizontalInset = WordPracticeSpacing.space4
-    val wordsHeaderTop = 56.dp
+    val wordsHeaderTop = homeHeaderTop
     val wordsListBottomPadding = 72.dp
     val wordsNoResultsTopPadding = 40.dp
     val wordsFabBottomInset = 20.dp
@@ -149,18 +156,18 @@ object WordPracticeDimens {
     val screenBackButtonTouchSize = 52.dp
     val screenBackButtonSize = 44.dp
     val screenBackIconSize = 24.dp
-    val editCategoriesHeaderTop = 40.dp
+    val editCategoriesHeaderTop = homeHeaderTop
     val editCategoriesCardMinHeight = 68.dp
     val editCategoriesRowDeleteButtonSize = 38.dp
     val editCategoriesRowDeleteIconSize = 20.dp
-    val editCategoriesFooterBottom = 34.dp
+    val editCategoriesFooterBottom = screenBottomActionBottom
     val editCategoriesLoadingCardCount = 5
     val editCategoriesLoadingNameWidth = 112.dp
     val editCategoriesLoadingNameHeight = 16.dp
     val editCategoriesLoadingCountWidth = 72.dp
     val editCategoriesLoadingCountHeight = 12.dp
     val addWordHeaderTop = editCategoriesHeaderTop
-    val addWordFooterBottom = editCategoriesFooterBottom
+    val addWordFooterBottom = screenBottomActionBottom
     val addWordScrollBottomInset =
         primaryButtonHeight + addWordFooterBottom + 12.dp
     val addWordFieldGap = WordPracticeSpacing.space4
@@ -173,6 +180,9 @@ object WordPracticeDimens {
     val profileHeaderTop = homeHeaderTop
     val profileAvatarSize = 72.dp
     val profileAvatarIconSize = 34.dp
+    val profileEditNameTouchSize = 48.dp
+    val profileEditNameCircleSize = 28.dp
+    val profileEditNameIconSize = 15.dp
     val profileStatIconContainer = 44.dp
     val profileTotalWordsIconSize = 24.dp
     /** Matches home practice goal card inset (`homePracticeCardPadding`). */
@@ -192,7 +202,7 @@ object WordPracticeDimens {
     val profileNotificationsCardPaddingHorizontal = WordPracticeSpacing.space4
     val profileNotificationsCardPaddingVertical = WordPracticeSpacing.space3
     val profilePreferencesSectionTop = WordPracticeSpacing.space3
-    val profilePreferencesBeforeLogOutGap = WordPracticeSpacing.space1
+    val profilePreferencesBeforeLogOutGap = WordPracticeSpacing.space2
     val profilePracticeBarHeight = 14.dp
     val profilePracticeBarSegmentGap = 2.dp
     val profilePracticeStatIconSize = 16.dp
@@ -256,7 +266,7 @@ object WordPracticeDimens {
     val filterCardsModeIconGraphicSize = 22.dp
     val filterCardsRadioSize = 24.dp
     val filterCardsRadioCheckSize = 14.dp
-    val filterCardsFooterBottom = editCategoriesFooterBottom
+    val filterCardsFooterBottom = screenBottomActionBottom
     val practiceLoadingSubtitleWidth = 248.dp
     val practiceLoadingChooseCategoryWidth = 144.dp
     val practiceLoadingHeroEyebrowWidth = 112.dp
@@ -271,7 +281,7 @@ object WordPracticeDimens {
     val practiceGameplayHintButtonSize = 36.dp
     val practiceGameplayHintIconSize = 20.dp
     val practiceGameplayPromptCardMinHeight = 148.dp
-    val practiceGameplayCardRevealMinHeight = 72.dp
+    val practiceGameplayCardRevealMinHeight = 48.dp
     val practiceWritingAnswerFieldHeight = 64.dp
     val practiceGameplayResultRingSize = 124.dp
     val practiceGameplayResultRingStroke = 12.dp
@@ -280,7 +290,7 @@ object WordPracticeDimens {
      * Space under the butter CTA for the purple glow, kept tight above the home indicator
      * (navigationBarsPadding handles the system inset).
      */
-    val practiceGameplayFooterBottom = 8.dp
+    val practiceGameplayFooterBottom = screenBottomActionBottom
     /** Card Only flashcard min height (content + loading). */
     val practiceGameplayLoadingCardHeight = 176.dp
     /** Writing / Card Only prompt term shimmer (matches large display type). */
@@ -291,6 +301,6 @@ object WordPracticeDimens {
     /** Centered finish dialog card side inset. */
     val practiceResultDialogHorizontalMargin = WordPracticeSpacing.space5
     val practiceResultDialogRingSize = 80.dp
-    const val PRACTICE_MC_PAGE_SIZE = 2
-    const val PRACTICE_CARD_ONLY_PAGE_SIZE = 3
+    const val PRACTICE_MC_PAGE_SIZE = 5
+    const val PRACTICE_CARD_ONLY_PAGE_SIZE = 5
 }

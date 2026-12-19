@@ -11,6 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.root.LocalScreenTopInset
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 
@@ -26,7 +27,11 @@ fun LoginLoading(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = WordPracticeDimens.screenHorizontal),
+                .padding(
+                    top = LocalScreenTopInset.current,
+                    start = WordPracticeDimens.screenHorizontal,
+                    end = WordPracticeDimens.screenHorizontal,
+                ),
             contentAlignment = Alignment.Center,
         ) {
             CircularProgressIndicator(color = colors.primary)

@@ -18,6 +18,7 @@ import com.example.wordpracticeapp.presentation.i18n.practiceLoadErrorMessage
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_HEIGHT_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_WIDTH_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PracticePreviewTheme
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticePreview
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -35,7 +36,7 @@ fun PracticeError(
             .fillMaxSize()
             .background(colors.bg)
             .padding(
-                top = WordPracticeDimens.homeHeaderTop,
+                top = screenHeaderTop(WordPracticeDimens.homeHeaderTop),
                 start = WordPracticeDimens.screenHorizontal,
                 end = WordPracticeDimens.screenHorizontal,
             ),

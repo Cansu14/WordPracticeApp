@@ -6,6 +6,7 @@ import com.example.wordpracticeapp.domain.home.DailyPracticeGoal
 import com.example.wordpracticeapp.domain.home.DeleteUserWordParams
 import com.example.wordpracticeapp.domain.home.DeleteUserWordUseCaseImpl
 import com.example.wordpracticeapp.domain.home.EnsureDemoPreviewUseCaseImpl
+import com.example.wordpracticeapp.domain.cache.CachedFetchParams
 import com.example.wordpracticeapp.domain.home.GetHomeSummaryUseCaseImpl
 import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.domain.home.ToggleTodayWotdParams
@@ -58,6 +59,9 @@ class HomeViewModel(
                 refreshIfStale()
             }
         }
+        viewModelScope.launch {
+            hydrateFromLocalCache()
+        }
     }
     override fun sendIntent(event: HomeIntent) {
         when (event) {
@@ -104,11 +108,23 @@ class HomeViewModel(
         actionErrorDismissJob = null
     }
 
+    private suspend fun hydrateFromLocalCache() {
+        if (state.value.status is HomeStatus.Ready) return
+        runCatching {
+            getHomeSummary(CachedFetchParams(forceRefresh = false)).first()
+        }.onSuccess { summary ->
+            if (state.value.status !is HomeStatus.Ready) {
+                sendIntent(HomeIntent.LoadSucceeded(summary))
+            }
+        }
+    }
+
     private fun loadInitialSummary() {
         viewModelScope.launch {
+            if (state.value.status is HomeStatus.Ready) return@launch
             runCatching {
                 ensureDemoPreview(Unit).first()
-                getHomeSummary(Unit).first()
+                getHomeSummary(CachedFetchParams(forceRefresh = false)).first()
             }
                 .onSuccess { summary ->
                     sendIntent(HomeIntent.LoadSucceeded(summary))
@@ -120,7 +136,7 @@ class HomeViewModel(
 
     private fun loadSummary() {
         viewModelScope.launch {
-            runCatching { getHomeSummary(Unit).first() }
+            runCatching { getHomeSummary(CachedFetchParams(forceRefresh = true)).first() }
                 .onSuccess { summary ->
                     sendIntent(HomeIntent.LoadSucceeded(summary))
                     syncNotifications(summary)
@@ -164,12 +180,14 @@ class HomeViewModel(
             try {
                 val summary = withTimeout(25.seconds) {
                     toggleTodayWotd(ToggleTodayWotdParams(addToMyWords = addToMyWords)).first()
-                    getHomeSummary(Unit).first()
+                    getHomeSummary(CachedFetchParams(forceRefresh = true)).first()
                 }
                 sendIntent(HomeIntent.LoadSucceeded(summary))
                 libraryChanged = true
             } catch (_: Throwable) {
-                val reloaded = runCatching { getHomeSummary(Unit).first() }.getOrNull()
+                val reloaded = runCatching {
+                    getHomeSummary(CachedFetchParams(forceRefresh = true)).first()
+                }.getOrNull()
                 if (reloaded != null) {
                     sendIntent(HomeIntent.LoadSucceeded(reloaded))
                     libraryChanged = true

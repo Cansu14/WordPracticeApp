@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +35,7 @@ import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.isLastPage
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.pageQuestions
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.progressCurrent
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.wordCard
@@ -65,7 +68,8 @@ fun PracticeMultipleChoiceContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg),
+            .background(colors.bg)
+            .verticalScroll(rememberScrollState()),
     ) {
         WordPracticeGameplayHeader(
             title = strings.practiceChallengeModeLabel(PracticeChallengeMode.MultipleChoice),
@@ -73,11 +77,10 @@ fun PracticeMultipleChoiceContent(
             onBackClick = onBackClick,
             modifier = Modifier
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
-                .padding(top = WordPracticeDimens.editCategoriesHeaderTop),
+                .padding(top = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)),
         )
         Column(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth()
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
                 .padding(vertical = WordPracticeSpacing.space4),

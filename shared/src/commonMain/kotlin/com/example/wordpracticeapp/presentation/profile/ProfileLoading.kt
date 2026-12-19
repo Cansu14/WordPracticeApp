@@ -3,7 +3,6 @@ package com.example.wordpracticeapp.presentation.profile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,6 +21,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerLineLoading
 import com.example.wordpracticeapp.presentation.profile.composable.ProfilePreviewTheme
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticePreview
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
@@ -38,7 +38,7 @@ fun ProfileLoading(modifier: Modifier = Modifier) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
                 .padding(
-                    top = WordPracticeDimens.profileHeaderTop,
+                    top = screenHeaderTop(WordPracticeDimens.profileHeaderTop),
                     bottom = WordPracticeDimens.profileScrollBottom,
                 ),
         ) {
@@ -52,19 +52,22 @@ fun ProfileLoading(modifier: Modifier = Modifier) {
                 }
                 Column(
                     modifier = Modifier.padding(top = WordPracticeDimens.profilePreferencesSectionTop),
-                    verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
                 ) {
-                    WordPracticeShimmerLineLoading(
-                        width = WordPracticeDimens.profileLoadingPreferencesTitleWidth,
-                        height = WordPracticeDimens.homeLoadingBoneHeightMd,
-                    )
-                    WordPracticeSegmentedPreferenceLoading()
-                    WordPracticeSegmentedPreferenceLoading()
-                    WordPracticeProfileNotificationsRowLoading()
-                    Spacer(modifier = Modifier.height(WordPracticeDimens.profilePreferencesBeforeLogOutGap))
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
+                    ) {
+                        WordPracticeShimmerLineLoading(
+                            width = WordPracticeDimens.profileLoadingPreferencesTitleWidth,
+                            height = WordPracticeDimens.homeLoadingBoneHeightMd,
+                        )
+                        WordPracticeSegmentedPreferenceLoading()
+                        WordPracticeSegmentedPreferenceLoading()
+                        WordPracticeProfileNotificationsRowLoading()
+                    }
                     WordPracticeCenteredShimmerLineLoading(
                         width = WordPracticeDimens.profileLoadingLogOutLabelWidth,
                         height = WordPracticeDimens.homeLoadingBoneHeightMd,
+                        modifier = Modifier.padding(top = WordPracticeDimens.profilePreferencesBeforeLogOutGap),
                     )
                 }
         }

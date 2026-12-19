@@ -7,6 +7,7 @@ import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCase
 import com.example.wordpracticeapp.domain.practice.GetPracticeSessionConfigUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.PracticeSessionLaunch
 import com.example.wordpracticeapp.domain.practice.SavePendingPracticeSessionLaunchUseCaseImpl
+import com.example.wordpracticeapp.domain.cache.CachedFetchParams
 import com.example.wordpracticeapp.domain.words.GetLibraryCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import kotlinx.coroutines.flow.first
@@ -29,6 +30,9 @@ class PracticeViewModel(
                 refreshIfStale()
             }
         }
+        viewModelScope.launch {
+            hydrateFromLocalCache()
+        }
     }
 
     override fun sendIntent(event: PracticeIntent) {
@@ -49,11 +53,24 @@ class PracticeViewModel(
         }
     }
 
+    private suspend fun hydrateFromLocalCache() {
+        if (state.value.status is PracticeStatus.Ready) return
+        runCatching {
+            getLibraryCategories(CachedFetchParams(forceRefresh = false)).first()
+        }.onSuccess { categories ->
+            if (state.value.status !is PracticeStatus.Ready) {
+                sendIntent(PracticeIntent.LoadSucceeded(categories))
+                refreshSessionConfig()
+            }
+        }
+    }
+
     private fun loadCategories() {
         viewModelScope.launch {
+            if (state.value.status is PracticeStatus.Ready) return@launch
             runCatching {
                 ensureDemoPreview(Unit).first()
-                getLibraryCategories(Unit).first()
+                getLibraryCategories(CachedFetchParams(forceRefresh = false)).first()
             }.onSuccess { categories ->
                 sendIntent(PracticeIntent.LoadSucceeded(categories))
                 refreshSessionConfig()
@@ -67,7 +84,7 @@ class PracticeViewModel(
         val status = state.value.status
         if (status !is PracticeStatus.Ready && status !is PracticeStatus.Error) return
         viewModelScope.launch {
-            runCatching { getLibraryCategories(Unit).first() }
+            runCatching { getLibraryCategories(CachedFetchParams(forceRefresh = true)).first() }
                 .onSuccess { categories ->
                     sendIntent(PracticeIntent.LoadSucceeded(categories))
                     refreshSessionConfig()

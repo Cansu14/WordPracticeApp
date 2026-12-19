@@ -18,13 +18,13 @@ class PracticeCardOnlyReducerTest {
     fun deckLoadSucceeded_buildsCardsOnFirstPage() {
         val (state, effect) = reducer.reduce(
             PracticeCardOnlyState(),
-            PracticeCardOnlyIntent.DeckLoadSucceeded(sampleDeck(cardCount = 4)),
+            PracticeCardOnlyIntent.DeckLoadSucceeded(sampleDeck(cardCount = 6)),
         )
         assertNull(effect)
         val content = (state.status as PracticeCardOnlyStatus.Ready).content
-        assertEquals(4, content.cards.size)
+        assertEquals(6, content.cards.size)
         assertEquals(0, content.pageIndex)
-        assertEquals(3, content.pageCards().size)
+        assertEquals(5, content.pageCards().size)
         assertFalse(content.cards.any { it.revealed })
     }
 
@@ -57,12 +57,12 @@ class PracticeCardOnlyReducerTest {
 
     @Test
     fun nextPageClicked_advancesWhenMoreCardsRemain() {
-        val ready = loadedReady(cardCount = 4)
+        val ready = loadedReady(cardCount = 6)
         val (next, effect) = reducer.reduce(ready, PracticeCardOnlyIntent.NextPageClicked)
         assertNull(effect)
         val content = (next.status as PracticeCardOnlyStatus.Ready).content
         assertEquals(1, content.pageIndex)
-        assertEquals(listOf("4"), content.pageCards().map { it.wordId })
+        assertEquals(listOf("6"), content.pageCards().map { it.wordId })
     }
 
     @Test
@@ -81,14 +81,14 @@ class PracticeCardOnlyReducerTest {
 
     @Test
     fun backClicked_onFirstPage_navigatesBack() {
-        val ready = loadedReady(cardCount = 4)
+        val ready = loadedReady(cardCount = 6)
         val (_, effect) = reducer.reduce(ready, PracticeCardOnlyIntent.BackClicked)
         assertEquals(PracticeCardOnlyEffect.NavigateBack, effect)
     }
 
     @Test
     fun backClicked_onLaterPage_returnsToPreviousPage() {
-        val ready = loadedReady(cardCount = 4)
+        val ready = loadedReady(cardCount = 6)
         val advanced = reducer.reduce(ready, PracticeCardOnlyIntent.NextPageClicked).first
         val (back, effect) = reducer.reduce(advanced, PracticeCardOnlyIntent.BackClicked)
         assertNull(effect)

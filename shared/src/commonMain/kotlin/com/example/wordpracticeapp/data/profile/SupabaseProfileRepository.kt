@@ -17,7 +17,7 @@ class SupabaseProfileRepository(
     private val client: SupabaseClient,
     private val practiceHistoryRepository: PracticeHistoryRepository,
 ) : ProfileRepository {
-    override suspend fun getProfileSummary(): ProfileSummary {
+    override suspend fun getProfileSummary(forceRefresh: Boolean): ProfileSummary {
         val sessionUser = client.auth.currentUserOrNull()
             ?: error("No active session")
         val email = sessionUser.email.orEmpty()
@@ -48,5 +48,24 @@ class SupabaseProfileRepository(
             practiceCorrectCount = practiceTotals.correctCount,
             practiceWrongCount = practiceTotals.wrongCount,
         )
+    }
+
+    override suspend fun updateDisplayName(displayName: String) {
+        val sessionUser = client.auth.currentUserOrNull()
+            ?: error("No active session")
+        val updated = client.postgrest.from(PROFILES_TABLE).update(
+            update = {
+                set("display_name", displayName)
+            },
+            request = {
+                filter {
+                    eq("id", sessionUser.id)
+                }
+                select(Columns.list("id"))
+            },
+        ).decodeList<UserWordIdRowDto>()
+        if (updated.isEmpty()) {
+            error("profiles update matched 0 rows for id=${sessionUser.id}")
+        }
     }
 }

@@ -47,6 +47,19 @@ fun WordPracticeProfileBellIcon(
 }
 
 @Composable
+fun WordPracticeProfileEditNameIcon(
+    tint: Color,
+    modifier: Modifier = Modifier,
+) {
+    Icon(
+        imageVector = profileEditNameIcon,
+        contentDescription = null,
+        tint = tint,
+        modifier = modifier.size(WordPracticeDimens.profileEditNameIconSize),
+    )
+}
+
+@Composable
 fun WordPracticeProfileLogOutIcon(
     tint: Color,
     modifier: Modifier = Modifier,
@@ -309,6 +322,29 @@ private val profileCrossIcon: ImageVector by lazy {
             lineTo(13.4f, 13.4f)
             lineTo(19.7f, 7.1f)
             close()
+        }
+    }.build()
+}
+
+private val profileEditNameIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "ProfileEditName",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        profileThemeStrokePath {
+            moveTo(4f, 20f)
+            lineTo(8.5f, 18.8f)
+            lineTo(18.2f, 9.1f)
+            arcTo(1.6f, 1.6f, 0f, false, false, 18.2f, 6.8f)
+            lineTo(17.2f, 5.8f)
+            arcTo(1.6f, 1.6f, 0f, false, false, 14.9f, 5.8f)
+            lineTo(5.2f, 15.5f)
+            close()
+            moveTo(13.6f, 7.1f)
+            lineTo(16.9f, 10.4f)
         }
     }.build()
 }

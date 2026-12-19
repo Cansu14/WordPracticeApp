@@ -6,8 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,8 +17,8 @@ import com.example.wordpracticeapp.domain.practice.PracticeCardCount
 import com.example.wordpracticeapp.domain.practice.PracticeChallengeMode
 import com.example.wordpracticeapp.domain.practice.PracticeLanguageDirection
 import com.example.wordpracticeapp.domain.practice.PracticeSessionConfig
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeButterButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomAction
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeSimpleErrorBanner
 import com.example.wordpracticeapp.presentation.i18n.filterCardsErrorMessage
 import com.example.wordpracticeapp.presentation.filtercards.composable.FilterCardsCardCountSection
@@ -25,6 +26,7 @@ import com.example.wordpracticeapp.presentation.filtercards.composable.FilterCar
 import com.example.wordpracticeapp.presentation.filtercards.composable.FilterCardsLanguageDirectionSection
 import com.example.wordpracticeapp.presentation.filtercards.viewmodel.FilterCardsReadyContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -43,10 +45,9 @@ fun FilterCardsContent(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.editCategoriesHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)
     val bodyTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
-    val footerBottom = WordPracticeDimens.filterCardsFooterBottom
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -57,6 +58,7 @@ fun FilterCardsContent(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = horizontal)
                     .padding(top = bodyTopInset),
                 verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space5),
@@ -88,24 +90,16 @@ fun FilterCardsContent(
                     onCountSelected = onCardCountSelected,
                 )
             }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(colors.bg)
-                    .navigationBarsPadding()
-                    .padding(horizontal = horizontal)
-                    .padding(bottom = footerBottom),
-                verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
-            ) {
-                content.actionError?.let { error ->
-                    WordPracticeSimpleErrorBanner(message = strings.filterCardsErrorMessage(error))
-                }
-                WordPracticeButterButton(
-                    text = strings.practiceFilterCardsApplyLabel,
-                    onClick = onApplyFiltersClick,
-                    prominentShadow = true,
-                )
-            }
+            WordPracticeScreenBottomAction(
+                text = strings.practiceFilterCardsApplyLabel,
+                onClick = onApplyFiltersClick,
+                prominentShadow = true,
+                above = {
+                    content.actionError?.let { error ->
+                        WordPracticeSimpleErrorBanner(message = strings.filterCardsErrorMessage(error))
+                    }
+                },
+            )
         }
         WordPracticeScreenBackButton(
             contentDescription = strings.navigateBackContentDescription,

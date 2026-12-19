@@ -42,6 +42,7 @@ import com.example.wordpracticeapp.presentation.i18n.homePracticeRemainingLabel
 import com.example.wordpracticeapp.presentation.i18n.homePracticeRingSubLabel
 import com.example.wordpracticeapp.presentation.i18n.homeWotdCtaLabel
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeOpacities
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
@@ -75,7 +76,7 @@ fun HomeContent(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(
-                        top = WordPracticeDimens.homeHeaderTop,
+                        top = screenHeaderTop(WordPracticeDimens.homeHeaderTop),
                         start = WordPracticeDimens.screenHorizontal,
                         end = WordPracticeDimens.screenHorizontal,
                         bottom = WordPracticeSpacing.space4,

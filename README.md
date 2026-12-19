@@ -14,6 +14,14 @@ This is a Kotlin Multiplatform project targeting Android, iOS.
 
 ### Running the apps
 
+**Prerequisite:** a **JDK 17+** for the Xcode **Compile Kotlin Framework** step. Easiest on macOS:
+
+```bash
+./iosApp/bootstrap-jdk.sh
+```
+
+That installs Temurin into `~/.word-practice/jdk-17`. Alternatively install [Adoptium](https://adoptium.net/temurin/releases/?version=17) or Android Studio and set `JAVA_HOME` in `iosApp/Configuration/Config.xcconfig`.
+
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
 
 - Android app: `./gradlew :androidApp:assembleDebug`

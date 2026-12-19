@@ -14,7 +14,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -23,6 +24,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -69,11 +71,17 @@ private fun WordPracticeBottomNavContent(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val barShape = RoundedCornerShape(WordPracticeRadii.tabBar)
+    val density = LocalDensity.current
+    val navBottom = with(density) {
+        val inset = WindowInsets.navigationBars.getBottom(this)
+        val trim = WordPracticeDimens.homeBottomNavNavInsetTrim.roundToPx()
+        (inset - trim).coerceAtLeast(0).toDp()
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
             .background(colors.bg)
-            .navigationBarsPadding()
+            .padding(bottom = navBottom)
             .padding(
                 start = WordPracticeSpacing.space4,
                 end = WordPracticeSpacing.space4,

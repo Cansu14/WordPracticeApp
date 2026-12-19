@@ -16,6 +16,7 @@ import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.editCategoriesLoadErrorMessage
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -30,7 +31,7 @@ fun EditCategoriesError(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val horizontal = WordPracticeDimens.screenHorizontal
-    val headerTop = WordPracticeDimens.editCategoriesHeaderTop
+    val headerTop = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)
     val titleTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
     Box(

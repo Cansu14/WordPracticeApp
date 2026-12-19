@@ -36,7 +36,7 @@ fun SetCategoryLoading(
         onCancelClick = onCancelClick,
         modifier = modifier
             .fillMaxWidth()
-            .background(colors.surface),
+            .background(colors.bg),
     )
 }
 

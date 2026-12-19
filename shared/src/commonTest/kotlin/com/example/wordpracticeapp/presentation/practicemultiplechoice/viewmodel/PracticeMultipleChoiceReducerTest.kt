@@ -32,7 +32,8 @@ class PracticeMultipleChoiceReducerTest {
         assertTrue(content.pageApplied)
         assertEquals(PracticeAnswerOutcome.Wrong, content.questions[0].outcome)
         assertEquals(PracticeAnswerOutcome.Correct, content.questions[1].outcome)
-        assertNull(content.questions[2].outcome)
+        assertEquals(PracticeAnswerOutcome.NotAnswered, content.questions[2].outcome)
+        assertNull(content.questions[5].outcome)
     }
 
     @Test
@@ -43,7 +44,7 @@ class PracticeMultipleChoiceReducerTest {
         val content = (next.status as PracticeMultipleChoiceStatus.Ready).content
         assertEquals(1, content.pageIndex)
         assertFalse(content.pageApplied)
-        assertEquals("3", content.pageQuestions().single().wordId)
+        assertEquals("6", content.pageQuestions().single().wordId)
     }
 
     @Test
@@ -106,6 +107,9 @@ class PracticeMultipleChoiceReducerTest {
             prompt("1", "Eloquent", "belagatli"),
             prompt("2", "Ephemeral", "geçici"),
             prompt("3", "Resilient", "dirençli"),
+            prompt("4", "Candid", "açık sözlü"),
+            prompt("5", "Novel", "yeni"),
+            prompt("6", "Lucid", "berrak"),
         )
         return PracticeDeck(
             challengeMode = PracticeChallengeMode.MultipleChoice,

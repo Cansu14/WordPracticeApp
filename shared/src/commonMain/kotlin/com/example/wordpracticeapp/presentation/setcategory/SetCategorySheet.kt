@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -111,13 +111,12 @@ fun SetCategorySheet(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .clip(sheetShape)
-                .background(colors.surface)
+                .background(colors.bg)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = {},
-                )
-                .navigationBarsPadding(),
+                ),
         ) {
             SetCategorySheetLayout(
                 categoriesState = sheetStatus.categoriesState,
@@ -148,13 +147,13 @@ internal fun SetCategorySheetLayout(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .height(WordPracticeDimens.setCategorySheetHeight)
-            .background(colors.surface)
+            .heightIn(max = WordPracticeDimens.setCategorySheetHeight)
+            .background(colors.bg)
             .padding(
                 start = WordPracticeDimens.screenHorizontal,
                 end = WordPracticeDimens.screenHorizontal,
                 top = 10.dp,
-                bottom = WordPracticeSpacing.space4,
+                bottom = WordPracticeDimens.setCategorySheetBottomPadding,
             ),
     ) {
         Box(
@@ -168,9 +167,7 @@ internal fun SetCategorySheetLayout(
         if (categoriesState is SetCategoryCategoriesState.Loading) {
             WordPracticeShimmerHost {
                 Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     WordPracticeScreenTitleLoading(
                         width = WordPracticeDimens.setCategoryLoadingTitleWidth,
@@ -178,7 +175,6 @@ internal fun SetCategorySheetLayout(
                     )
                     SetCategoryChipsLoading(
                         modifier = Modifier
-                            .weight(1f)
                             .fillMaxWidth()
                             .padding(top = WordPracticeSpacing.space3),
                     )
@@ -193,18 +189,18 @@ internal fun SetCategorySheetLayout(
             )
             Box(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .heightIn(max = WordPracticeDimens.setCategoryChipsMaxHeight),
             ) {
                 SetCategoryChipsSection(
                     categoriesState = categoriesState,
                     selectedCategoryId = selectedCategoryId,
                     onCategoryToggle = onCategoryToggle,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 if (categoriesState is SetCategoryCategoriesState.Ready) {
                     WordPracticeScrollContentFade(
-                        fadeColor = colors.surface,
+                        fadeColor = colors.bg,
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )
                 }
@@ -283,7 +279,7 @@ private fun SetCategoryChipsSection(
     modifier: Modifier = Modifier,
 ) {
     val chipsScroll = rememberScrollState()
-    Box(modifier = modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxWidth()) {
         when (categoriesState) {
             SetCategoryCategoriesState.Loading -> Unit
 
@@ -300,7 +296,8 @@ private fun SetCategoryChipsSection(
             is SetCategoryCategoriesState.Ready -> {
                 FlowRow(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
+                        .heightIn(max = WordPracticeDimens.setCategoryChipsMaxHeight)
                         .padding(top = WordPracticeSpacing.space3)
                         .verticalScroll(chipsScroll)
                         .padding(bottom = WordPracticeDimens.setCategoryChipsFadeHeight),

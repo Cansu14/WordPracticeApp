@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -14,6 +16,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerLineLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeWordCardLoading
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
@@ -26,8 +29,9 @@ fun HomeLoading(modifier: Modifier = Modifier) {
             modifier = modifier
                 .fillMaxSize()
                 .background(colors.bg)
+                .verticalScroll(rememberScrollState())
                 .padding(
-                    top = WordPracticeDimens.homeHeaderTop,
+                    top = screenHeaderTop(WordPracticeDimens.homeHeaderTop),
                     start = WordPracticeDimens.screenHorizontal,
                     end = WordPracticeDimens.screenHorizontal,
                     bottom = WordPracticeSpacing.space4,

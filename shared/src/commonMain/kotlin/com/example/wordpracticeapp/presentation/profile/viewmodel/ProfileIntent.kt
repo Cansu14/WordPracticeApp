@@ -32,4 +32,16 @@ sealed interface ProfileIntent : Reducer.Intent {
 
     data object LogOutFailed : ProfileIntent
 
+    data object EditNameClicked : ProfileIntent
+
+    data object EditNameDismissed : ProfileIntent
+
+    data class EditNameChanged(val value: String) : ProfileIntent
+
+    data object EditNameSaveClicked : ProfileIntent
+
+    data class EditNameSaveSucceeded(val displayName: String) : ProfileIntent
+
+    data object EditNameSaveFailed : ProfileIntent
+
 }

@@ -12,7 +12,12 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         state: WordsState,
         intent: WordsIntent,
     ): Pair<WordsState, WordsEffect?> = when (intent) {
-        WordsIntent.Opened -> state.copy(status = WordsStatus.Loading) to null
+        WordsIntent.Opened -> when (state.status) {
+            is WordsStatus.Ready,
+            is WordsStatus.Error,
+            -> state to null
+            else -> state.copy(status = WordsStatus.Loading) to null
+        }
 
         WordsIntent.ScreenResumed -> state to null
 

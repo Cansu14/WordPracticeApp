@@ -57,6 +57,7 @@ import com.example.wordpracticeapp.presentation.practice.gameplay.WordPracticeGa
 import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingQuestion
 import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingReadyContent
 import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.latestOutcome
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.searchField
@@ -92,6 +93,12 @@ fun PracticeWritingContent(
             .fillMaxSize()
             .background(colors.bg),
     ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+        ) {
         WordPracticeGameplayHeader(
             title = strings.practiceChallengeModeLabel(PracticeChallengeMode.Writing),
             progress = if (total == 0) 0f else currentNumber.toFloat() / total.toFloat(),
@@ -99,13 +106,11 @@ fun PracticeWritingContent(
             onBackClick = onBackClick,
             modifier = Modifier
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
-                .padding(top = WordPracticeDimens.editCategoriesHeaderTop),
+                .padding(top = screenHeaderTop(WordPracticeDimens.editCategoriesHeaderTop)),
         )
         Column(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
                 .padding(horizontal = WordPracticeDimens.screenHorizontal)
                 .padding(vertical = WordPracticeSpacing.space4),
             verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
@@ -160,6 +165,7 @@ fun PracticeWritingContent(
                     )
                 }
             }
+        }
         }
         WordPracticeGameplayFooter(
             buttonLabel = buttonLabel,

@@ -15,6 +15,7 @@ import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.wordsLoadErrorMessage
+import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
@@ -31,7 +32,7 @@ fun WordsError(
             .fillMaxSize()
             .background(colors.bg)
             .padding(
-                top = WordPracticeDimens.wordsHeaderTop,
+                top = screenHeaderTop(WordPracticeDimens.wordsHeaderTop),
                 start = WordPracticeDimens.screenHorizontal,
                 end = WordPracticeDimens.screenHorizontal,
             ),

@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -61,36 +59,38 @@ internal fun ProfilePreferencesSection(
     val themeIndex = appearanceSelection.mode.toSegmentIndex()
     val languageIndex = uiLanguage.toSegmentIndex()
 
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
-    ) {
-        CompositionLocalProvider(LocalTextStyle provides TextStyle()) {
-            Text(
-                text = strings.profilePreferencesTitle,
-                style = WordPracticeTypography.profilePreferencesTitle,
+    Column(modifier = modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
+        ) {
+            CompositionLocalProvider(LocalTextStyle provides TextStyle()) {
+                Text(
+                    text = strings.profilePreferencesTitle,
+                    style = WordPracticeTypography.profilePreferencesTitle,
+                )
+            }
+            ProfileThemePicker(
+                themeIndex = themeIndex,
+                onThemeIndexSelected = { index ->
+                    appearanceSelection.onSelect(appearanceModeForSegmentIndex(index))
+                },
+            )
+            ProfileLanguagePicker(
+                languageIndex = languageIndex,
+                onLanguageIndexSelected = { index ->
+                    onUiLanguageSelected(uiLanguageForSegmentIndex(index))
+                },
+            )
+            ProfileNotificationsRow(
+                notificationsEnabled = notificationsEnabled,
+                onNotificationsToggled = onNotificationsToggled,
             )
         }
-        ProfileThemePicker(
-            themeIndex = themeIndex,
-            onThemeIndexSelected = { index ->
-                appearanceSelection.onSelect(appearanceModeForSegmentIndex(index))
-            },
-        )
-        ProfileLanguagePicker(
-            languageIndex = languageIndex,
-            onLanguageIndexSelected = { index ->
-                onUiLanguageSelected(uiLanguageForSegmentIndex(index))
-            },
-        )
-        ProfileNotificationsRow(
-            notificationsEnabled = notificationsEnabled,
-            onNotificationsToggled = onNotificationsToggled,
-        )
-        Spacer(modifier = Modifier.height(WordPracticeDimens.profilePreferencesBeforeLogOutGap))
         ProfileLogOutRow(
             logOutInFlight = logOutInFlight,
             onLogOutClick = onLogOutClick,
+            modifier = Modifier.padding(top = WordPracticeDimens.profilePreferencesBeforeLogOutGap),
         )
     }
 }

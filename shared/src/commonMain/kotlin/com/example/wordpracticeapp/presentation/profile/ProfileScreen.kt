@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.profile.composable.ProfileEditNameDialog
 import com.example.wordpracticeapp.presentation.profile.composable.ProfileLogOutConfirmDialog
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileEffect
 import com.example.wordpracticeapp.presentation.profile.viewmodel.ProfileIntent
@@ -48,7 +49,18 @@ fun ProfileScreen(
                     onUiLanguageSelected = { viewModel.sendIntent(ProfileIntent.UiLanguageOptionSelected(it)) },
                     onNotificationsToggled = { viewModel.sendIntent(ProfileIntent.NotificationsToggled(it)) },
                     onLogOutClick = { viewModel.sendIntent(ProfileIntent.LogOutClicked) },
+                    onEditNameClick = { viewModel.sendIntent(ProfileIntent.EditNameClicked) },
                 )
+                if (status.content.editNameVisible) {
+                    ProfileEditNameDialog(
+                        draft = status.content.editNameDraft,
+                        saving = status.content.editNameSaving,
+                        error = status.content.editNameError,
+                        onDraftChange = { viewModel.sendIntent(ProfileIntent.EditNameChanged(it)) },
+                        onSave = { viewModel.sendIntent(ProfileIntent.EditNameSaveClicked) },
+                        onDismiss = { viewModel.sendIntent(ProfileIntent.EditNameDismissed) },
+                    )
+                }
                 if (status.content.logOutConfirmVisible) {
                     ProfileLogOutConfirmDialog(
                         onConfirm = { viewModel.sendIntent(ProfileIntent.LogOutConfirmed) },

@@ -63,6 +63,7 @@ val presentationModule = module {
             syncPracticeNotifications = get(),
             getHomeSummary = get(),
             getUiLanguage = get(),
+            updateDisplayName = get(),
             reducer = get(),
         )
     }
