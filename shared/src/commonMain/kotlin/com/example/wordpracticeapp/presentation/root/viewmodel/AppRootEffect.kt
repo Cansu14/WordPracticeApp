@@ -4,4 +4,6 @@ import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.common.base.Reducer
 
 @Immutable
-sealed class AppRootEffect : Reducer.Effect
+sealed class AppRootEffect : Reducer.Effect {
+    data object NavigateToHome : AppRootEffect()
+}

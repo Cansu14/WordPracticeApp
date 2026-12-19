@@ -45,6 +45,7 @@ val presentationModule = module {
             getAppearance = get(),
             saveAppearance = get(),
             hasActiveSession = get(),
+            observeAuthSessionRestored = get(),
             getUiLanguage = get(),
             saveUiLanguage = get(),
             reducer = get(),

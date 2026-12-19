@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.root
 
 import com.example.wordpracticeapp.domain.appearance.AppearanceMode
 import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootEffect
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootIntent
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootReducer
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootState
@@ -86,6 +87,47 @@ class AppRootReducerTest {
         )
         assertEquals(AppRoute.Practice, next.currentRoute)
         assertTrue(next.showBottomBar)
+        assertNull(effect)
+    }
+
+    @Test
+    fun authSessionRestored_beforeReady_marksPendingHome() {
+        val (next, effect) = reducer.reduce(
+            AppRootState(isBootstrapping = true),
+            AppRootIntent.AuthSessionRestored,
+        )
+        assertTrue(next.pendingHomeAfterAuth)
+        assertNull(effect)
+    }
+
+    @Test
+    fun authSessionRestored_whenReady_navigatesHome() {
+        val (next, effect) = reducer.reduce(
+            AppRootState(
+                isBootstrapping = false,
+                startDestination = AppRoute.Login,
+                currentRoute = AppRoute.Login,
+                showBottomBar = false,
+            ),
+            AppRootIntent.AuthSessionRestored,
+        )
+        assertEquals(AppRoute.Home, next.currentRoute)
+        assertTrue(next.showBottomBar)
+        assertEquals(AppRootEffect.NavigateToHome, effect)
+    }
+
+    @Test
+    fun bootstrapResolved_respectsPendingHomeAfterAuth() {
+        val (next, effect) = reducer.reduce(
+            AppRootState(isBootstrapping = true, pendingHomeAfterAuth = true),
+            AppRootIntent.BootstrapResolved(
+                appearance = AppearanceMode.Light,
+                hasActiveSession = false,
+                uiLanguage = UiLanguage.English,
+            ),
+        )
+        assertEquals(AppRoute.Home, next.startDestination)
+        assertFalse(next.pendingHomeAfterAuth)
         assertNull(effect)
     }
 }

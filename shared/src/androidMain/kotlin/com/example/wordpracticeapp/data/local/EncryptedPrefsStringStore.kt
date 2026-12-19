@@ -8,32 +8,48 @@ import androidx.security.crypto.MasterKey
 internal class EncryptedPrefsStringStore(
     context: Context,
 ) : SecureStringStore {
-    private val prefs: SharedPreferences = createEncryptedPrefs(context.applicationContext)
+    private val appContext = context.applicationContext
+    private val prefs: SharedPreferences = createPrefs(appContext)
 
-    override fun get(key: String): String? = prefs.getString(key, null)
+    override fun get(key: String): String? =
+        runCatching { prefs.getString(key, null) }.getOrNull()
+            ?: runCatching { fallbackPrefs(appContext).getString(key, null) }.getOrNull()
 
     override fun put(key: String, value: String) {
-        prefs.edit().putString(key, value).apply()
+        val wrote = runCatching {
+            prefs.edit().putString(key, value).apply()
+        }.isSuccess
+        if (!wrote) {
+            fallbackPrefs(appContext).edit().putString(key, value).apply()
+        }
     }
 
     override fun remove(key: String) {
-        prefs.edit().remove(key).apply()
+        runCatching { prefs.edit().remove(key).apply() }
+        runCatching { fallbackPrefs(appContext).edit().remove(key).apply() }
     }
 
-    private fun createEncryptedPrefs(context: Context): SharedPreferences {
-        val masterKey = MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-        return EncryptedSharedPreferences.create(
-            context,
-            PREFS_NAME,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
-    }
+    private fun createPrefs(context: Context): SharedPreferences =
+        runCatching {
+            val masterKey = MasterKey.Builder(context)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
+            EncryptedSharedPreferences.create(
+                context,
+                PREFS_NAME,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+            )
+        }.getOrElse {
+            fallbackPrefs(context)
+        }
+
+    private fun fallbackPrefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(FALLBACK_PREFS_NAME, Context.MODE_PRIVATE)
 
     private companion object {
         const val PREFS_NAME = "wordpractice_secure_prefs"
+        const val FALLBACK_PREFS_NAME = "wordpractice_secure_prefs_fallback"
     }
 }

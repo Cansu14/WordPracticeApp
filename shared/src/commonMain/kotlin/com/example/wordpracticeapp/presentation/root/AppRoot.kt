@@ -49,6 +49,7 @@ import com.example.wordpracticeapp.presentation.register.RegisterScreen
 import com.example.wordpracticeapp.presentation.i18n.LocalUiLanguage
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
+import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootEffect
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootIntent
 import com.example.wordpracticeapp.presentation.root.viewmodel.AppRootViewModel
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeBottomNav
@@ -110,6 +111,18 @@ internal fun AppRootContent(
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     LaunchedEffect(currentRoute) {
         viewModel.sendIntent(AppRootIntent.RouteChanged(currentRoute))
+    }
+    LaunchedEffect(viewModel) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                AppRootEffect.NavigateToHome -> {
+                    navController.navigate(AppRoute.Home) {
+                        popUpTo(AppRoute.Login) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
+            }
+        }
     }
 
     Scaffold(
@@ -292,7 +305,6 @@ internal fun AppRootContent(
                     route = AppRoute.PracticeResult,
                     dialogProperties = DialogProperties(
                         usePlatformDefaultWidth = false,
-                        decorFitsSystemWindows = false,
                     ),
                 ) {
                     PracticeResultScreen(

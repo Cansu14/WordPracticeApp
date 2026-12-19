@@ -1,6 +1,7 @@
 package com.example.wordpracticeapp
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -12,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import com.example.wordpracticeapp.data.auth.handleWordPracticeAuthIntent
 import com.example.wordpracticeapp.data.bootstrap.initializeWordPractice
 
 class MainActivity : ComponentActivity() {
@@ -26,6 +28,7 @@ class MainActivity : ComponentActivity() {
         window.setBackgroundDrawable(null)
 
         initializeWordPractice(this)
+        handleWordPracticeAuthIntent(intent)
         requestNotificationPermissionIfNeeded()
 
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
@@ -38,6 +41,12 @@ class MainActivity : ComponentActivity() {
                 },
             )
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleWordPracticeAuthIntent(intent)
     }
 
     private fun requestNotificationPermissionIfNeeded() {

@@ -5,8 +5,10 @@ import com.example.wordpracticeapp.domain.appearance.AppearanceRepository
 import com.example.wordpracticeapp.domain.appearance.GetAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.AuthRepository
+import com.example.wordpracticeapp.domain.auth.AuthSessionRestoredNotifier
 import com.example.wordpracticeapp.domain.auth.AuthUser
 import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
+import com.example.wordpracticeapp.domain.auth.ObserveAuthSessionRestoredUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignUpResult
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
@@ -15,6 +17,9 @@ import com.example.wordpracticeapp.domain.language.UiLanguageRepository
 import com.example.wordpracticeapp.presentation.root.AppRoute
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -150,10 +155,24 @@ class AppRootViewModelTest {
             getAppearance = GetAppearanceUseCaseImpl(appearanceRepository, testDispatcher),
             saveAppearance = SaveAppearanceUseCaseImpl(appearanceRepository, testDispatcher),
             hasActiveSession = HasActiveSessionUseCaseImpl(authRepository, testDispatcher),
+            observeAuthSessionRestored = ObserveAuthSessionRestoredUseCaseImpl(
+                FakeAuthSessionRestoredNotifier(),
+                testDispatcher,
+            ),
             getUiLanguage = GetUiLanguageUseCaseImpl(uiLanguageRepository, testDispatcher),
             saveUiLanguage = SaveUiLanguageUseCaseImpl(uiLanguageRepository, testDispatcher),
             reducer = AppRootReducer(),
         )
+    }
+
+    private class FakeAuthSessionRestoredNotifier : AuthSessionRestoredNotifier {
+        private val events = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+        override fun notifySessionRestored() {
+            events.tryEmit(Unit)
+        }
+
+        override fun observe(): Flow<Unit> = events.asSharedFlow()
     }
 
     private class InMemoryAppearanceRepository(

@@ -17,6 +17,14 @@ fun AuthError.toLoginDisplay(strings: UiStrings): AuthErrorDisplay = when (this)
         formError = strings.loginErrorNetwork,
     )
 
+    is AuthError.RateLimited -> AuthErrorDisplay(
+        formError = strings.loginErrorRateLimited,
+    )
+
+    is AuthError.EmailNotConfirmed -> AuthErrorDisplay(
+        formError = strings.loginErrorEmailNotConfirmed,
+    )
+
     is AuthError.Unknown -> AuthErrorDisplay(
         formError = strings.loginErrorUnknown,
     )
@@ -41,6 +49,14 @@ fun AuthError.toRegisterDisplay(strings: UiStrings): AuthErrorDisplay = when (th
 
     is AuthError.Network -> AuthErrorDisplay(
         formError = strings.registerErrorNetwork,
+    )
+
+    is AuthError.RateLimited -> AuthErrorDisplay(
+        formError = strings.registerErrorRateLimited,
+    )
+
+    is AuthError.EmailNotConfirmed -> AuthErrorDisplay(
+        formError = strings.loginErrorEmailNotConfirmed,
     )
 
     is AuthError.InvalidCredentials,

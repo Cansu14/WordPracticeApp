@@ -22,4 +22,7 @@ sealed class AppRootIntent : Reducer.Intent {
     data class RouteChanged(val route: String?) : AppRootIntent()
 
     data class UiLanguageSelected(val language: UiLanguage) : AppRootIntent()
+
+    /** Email confirm / OAuth deep link imported a session. */
+    data object AuthSessionRestored : AppRootIntent()
 }

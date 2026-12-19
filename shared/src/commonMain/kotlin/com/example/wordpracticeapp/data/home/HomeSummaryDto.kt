@@ -41,14 +41,18 @@ internal fun HomeSummaryDto.toDomain() = com.example.wordpracticeapp.domain.home
         translation = wordOfTheDay.translation,
     ),
     wotdInMyWords = wotdInMyWords,
-    recentlyAddedWords = recentlyAddedWords.map { word ->
-        com.example.wordpracticeapp.domain.home.UserWordCard(
-            id = word.id,
-            term = word.term,
-            translation = word.translation,
-            categoryId = word.categoryId,
-            categoryName = word.categoryName,
-            sourcePoolWordId = word.sourcePoolWordId,
-        )
-    },
+    recentlyAddedWords = recentlyAddedWords
+        .take(RECENTLY_ADDED_WORDS_LIMIT)
+        .map { word ->
+            com.example.wordpracticeapp.domain.home.UserWordCard(
+                id = word.id,
+                term = word.term,
+                translation = word.translation,
+                categoryId = word.categoryId,
+                categoryName = word.categoryName,
+                sourcePoolWordId = word.sourcePoolWordId,
+            )
+        },
 )
+
+internal const val RECENTLY_ADDED_WORDS_LIMIT = 5

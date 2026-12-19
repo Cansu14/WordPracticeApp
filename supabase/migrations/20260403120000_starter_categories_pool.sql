@@ -1,4 +1,4 @@
--- Starter library for new users: Bağlaçlar / Travel / Sanat (20 B1–B2 words each).
+-- Starter library for new users: Conjunctions / Travel / Art (20 B1–B2 words each).
 -- Pool inserts are manual EN→TR so Add Word does not hit Translate API for these terms.
 -- Idempotent: safe to re-run.
 
@@ -108,9 +108,9 @@ begin
   select p_uid, v.name
   from (
     values
-      ('Bağlaçlar'),
+      ('Conjunctions'),
       ('Travel'),
-      ('Sanat')
+      ('Art')
   ) as v(name)
   on conflict (user_id, name) do nothing;
 
@@ -129,27 +129,27 @@ begin
     uc.id
   from (
     values
-      -- Bağlaçlar
-      ('although', 'Bağlaçlar'),
-      ('however', 'Bağlaçlar'),
-      ('therefore', 'Bağlaçlar'),
-      ('moreover', 'Bağlaçlar'),
-      ('nevertheless', 'Bağlaçlar'),
-      ('meanwhile', 'Bağlaçlar'),
-      ('otherwise', 'Bağlaçlar'),
-      ('whereas', 'Bağlaçlar'),
-      ('furthermore', 'Bağlaçlar'),
-      ('consequently', 'Bağlaçlar'),
-      ('unless', 'Bağlaçlar'),
-      ('whether', 'Bağlaçlar'),
-      ('despite', 'Bağlaçlar'),
-      ('besides', 'Bağlaçlar'),
-      ('thus', 'Bağlaçlar'),
-      ('hence', 'Bağlaçlar'),
-      ('instead', 'Bağlaçlar'),
-      ('even though', 'Bağlaçlar'),
-      ('as long as', 'Bağlaçlar'),
-      ('in addition', 'Bağlaçlar'),
+      -- Conjunctions
+      ('although', 'Conjunctions'),
+      ('however', 'Conjunctions'),
+      ('therefore', 'Conjunctions'),
+      ('moreover', 'Conjunctions'),
+      ('nevertheless', 'Conjunctions'),
+      ('meanwhile', 'Conjunctions'),
+      ('otherwise', 'Conjunctions'),
+      ('whereas', 'Conjunctions'),
+      ('furthermore', 'Conjunctions'),
+      ('consequently', 'Conjunctions'),
+      ('unless', 'Conjunctions'),
+      ('whether', 'Conjunctions'),
+      ('despite', 'Conjunctions'),
+      ('besides', 'Conjunctions'),
+      ('thus', 'Conjunctions'),
+      ('hence', 'Conjunctions'),
+      ('instead', 'Conjunctions'),
+      ('even though', 'Conjunctions'),
+      ('as long as', 'Conjunctions'),
+      ('in addition', 'Conjunctions'),
       -- Travel
       ('airport', 'Travel'),
       ('passport', 'Travel'),
@@ -171,27 +171,27 @@ begin
       ('check-in', 'Travel'),
       ('jet lag', 'Travel'),
       ('scenery', 'Travel'),
-      -- Sanat
-      ('exhibition', 'Sanat'),
-      ('sculpture', 'Sanat'),
-      ('gallery', 'Sanat'),
-      ('canvas', 'Sanat'),
-      ('masterpiece', 'Sanat'),
-      ('portrait', 'Sanat'),
-      ('sketch', 'Sanat'),
-      ('landscape', 'Sanat'),
-      ('abstract', 'Sanat'),
-      ('curator', 'Sanat'),
-      ('palette', 'Sanat'),
-      ('watercolor', 'Sanat'),
-      ('composition', 'Sanat'),
-      ('perspective', 'Sanat'),
-      ('mural', 'Sanat'),
-      ('pottery', 'Sanat'),
-      ('ceramics', 'Sanat'),
-      ('artwork', 'Sanat'),
-      ('studio', 'Sanat'),
-      ('craft', 'Sanat')
+      -- Art
+      ('exhibition', 'Art'),
+      ('sculpture', 'Art'),
+      ('gallery', 'Art'),
+      ('canvas', 'Art'),
+      ('masterpiece', 'Art'),
+      ('portrait', 'Art'),
+      ('sketch', 'Art'),
+      ('landscape', 'Art'),
+      ('abstract', 'Art'),
+      ('curator', 'Art'),
+      ('palette', 'Art'),
+      ('watercolor', 'Art'),
+      ('composition', 'Art'),
+      ('perspective', 'Art'),
+      ('mural', 'Art'),
+      ('pottery', 'Art'),
+      ('ceramics', 'Art'),
+      ('artwork', 'Art'),
+      ('studio', 'Art'),
+      ('craft', 'Art')
   ) as m(term, cat_name)
   inner join public.pool_words pw
     on lower(trim(pw.term)) = lower(trim(m.term))

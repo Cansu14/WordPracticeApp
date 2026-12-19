@@ -11,8 +11,10 @@ import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException
 
 internal fun Throwable.toAuthError(): AuthError {
+    if (this is AuthError) return this
     generateSequence(this) { it.cause }.forEach { throwable ->
         when (throwable) {
+            is AuthError -> return throwable
             is AuthWeakPasswordException -> return AuthError.WeakPassword(cause = this)
             is AuthRestException -> return throwable.toAuthError(cause = this)
             is RestException -> return throwable.toAuthError(cause = this)
@@ -22,6 +24,19 @@ internal fun Throwable.toAuthError(): AuthError {
             is HttpRequestException,
             -> return AuthError.Network(cause = this)
         }
+    }
+    val blob = generateSequence(this) { it.cause }
+        .mapNotNull { it.message }
+        .joinToString(" ")
+        .lowercase()
+    if (blob.contains("rate_limit") || blob.contains("rate limit")) {
+        return AuthError.RateLimited(cause = this)
+    }
+    if (blob.contains("email_not_confirmed") || blob.contains("email not confirmed")) {
+        return AuthError.EmailNotConfirmed(cause = this)
+    }
+    if (blob.contains("invalid_credentials") || blob.contains("invalid login")) {
+        return AuthError.InvalidCredentials(cause = this)
     }
     return AuthError.Unknown(cause = this)
 }
@@ -43,15 +58,23 @@ internal fun AuthErrorCode?.toDomainAuthError(cause: Throwable): AuthError = whe
 
     AuthErrorCode.WeakPassword -> AuthError.WeakPassword(cause = cause)
 
-    AuthErrorCode.InvalidCredentials -> AuthError.InvalidCredentials(cause = cause)
+    AuthErrorCode.InvalidCredentials,
+    AuthErrorCode.UserNotFound,
+    -> AuthError.InvalidCredentials(cause = cause)
+
+    AuthErrorCode.EmailNotConfirmed,
+    AuthErrorCode.PhoneNotConfirmed,
+    -> AuthError.EmailNotConfirmed(cause = cause)
 
     AuthErrorCode.OverEmailSendRateLimit,
     AuthErrorCode.OverRequestRateLimit,
     AuthErrorCode.OverSmsSendRateLimit,
+    -> AuthError.RateLimited(cause = cause)
+
     AuthErrorCode.RequestTimeout,
     AuthErrorCode.HookTimeout,
     AuthErrorCode.HookTimeoutAfterRetry,
-    -> AuthError.Network(cause = cause)
+    -> AuthError.Unknown(cause = cause)
 
     null -> AuthError.Unknown(cause = cause)
 

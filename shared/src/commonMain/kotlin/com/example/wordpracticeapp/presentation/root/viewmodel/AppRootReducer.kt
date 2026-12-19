@@ -11,7 +11,8 @@ class AppRootReducer : Reducer<AppRootIntent, AppRootState, AppRootEffect> {
         AppRootIntent.Started -> state.copy(isBootstrapping = true) to null
 
         is AppRootIntent.BootstrapResolved -> {
-            val destination = if (intent.hasActiveSession) AppRoute.Home else AppRoute.Login
+            val goHome = intent.hasActiveSession || state.pendingHomeAfterAuth
+            val destination = if (goHome) AppRoute.Home else AppRoute.Login
             state.copy(
                 isBootstrapping = false,
                 startDestination = destination,
@@ -19,6 +20,7 @@ class AppRootReducer : Reducer<AppRootIntent, AppRootState, AppRootEffect> {
                 showBottomBar = AppRoute.showsBottomBar(destination),
                 appearance = intent.appearance,
                 uiLanguage = intent.uiLanguage,
+                pendingHomeAfterAuth = false,
             ) to null
         }
 
@@ -32,5 +34,17 @@ class AppRootReducer : Reducer<AppRootIntent, AppRootState, AppRootEffect> {
         ) to null
 
         is AppRootIntent.UiLanguageSelected -> state.copy(uiLanguage = intent.language) to null
+
+        AppRootIntent.AuthSessionRestored -> {
+            if (!state.isReady) {
+                state.copy(pendingHomeAfterAuth = true) to null
+            } else {
+                state.copy(
+                    currentRoute = AppRoute.Home,
+                    showBottomBar = true,
+                    pendingHomeAfterAuth = false,
+                ) to AppRootEffect.NavigateToHome
+            }
+        }
     }
 }

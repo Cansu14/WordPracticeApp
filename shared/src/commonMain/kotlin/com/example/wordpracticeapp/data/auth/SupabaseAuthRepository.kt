@@ -25,7 +25,10 @@ class SupabaseAuthRepository(
         uiLanguageCode: String,
     ): SignUpResult {
         try {
-            client.auth.signUpWith(Email) {
+            client.auth.signUpWith(
+                provider = Email,
+                redirectUrl = AuthDeepLink.REDIRECT_URL,
+            ) {
                 this.email = email
                 this.password = password
                 data = buildJsonObject {
@@ -46,7 +49,13 @@ class SupabaseAuthRepository(
                 this.email = email
                 this.password = password
             }
-            return currentUser() ?: error("Sign-in succeeded but no user session was present")
+            client.auth.awaitInitialization()
+            currentUser()?.let { return it }
+            val session = client.auth.currentSessionOrNull()
+                ?: error("Sign-in succeeded but no user session was present")
+            val user = session.user
+                ?: client.auth.retrieveUserForCurrentSession(updateSession = true)
+            return AuthUser(id = user.id, email = user.email)
         } catch (throwable: Throwable) {
             throw throwable.toAuthError()
         }

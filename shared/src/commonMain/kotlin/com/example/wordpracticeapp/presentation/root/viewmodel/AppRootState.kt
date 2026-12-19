@@ -14,6 +14,7 @@ data class AppRootState(
     val showBottomBar: Boolean = false,
     val appearance: AppearanceMode = AppearanceMode.Default,
     val uiLanguage: UiLanguage = UiLanguage.English,
+    val pendingHomeAfterAuth: Boolean = false,
 ) : Reducer.State {
 
     val isReady: Boolean get() = !isBootstrapping && startDestination != null

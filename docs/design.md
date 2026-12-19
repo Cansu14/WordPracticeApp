@@ -1,7 +1,5 @@
 # Word Practice — design tokens (v1.0)
 
-Source references (local): `design-import/foundations/Tokens.dc.html`, `design-import/components/Components.dc.html`.
-
 ## Colour tokens
 
 Read in UI via `WordPracticeTheme.colors.<token>`. Hex values live only in `presentation/theme/WordPracticeColors.kt`.

@@ -5,6 +5,7 @@ import com.example.wordpracticeapp.common.base.BaseViewModel
 import com.example.wordpracticeapp.domain.appearance.GetAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
+import com.example.wordpracticeapp.domain.auth.ObserveAuthSessionRestoredUseCaseImpl
 import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.language.SaveUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.language.UiLanguage
@@ -15,6 +16,7 @@ class AppRootViewModel(
     private val getAppearance: GetAppearanceUseCaseImpl,
     private val saveAppearance: SaveAppearanceUseCaseImpl,
     private val hasActiveSession: HasActiveSessionUseCaseImpl,
+    private val observeAuthSessionRestored: ObserveAuthSessionRestoredUseCaseImpl,
     private val getUiLanguage: GetUiLanguageUseCaseImpl,
     private val saveUiLanguage: SaveUiLanguageUseCaseImpl,
     reducer: AppRootReducer,
@@ -33,6 +35,7 @@ class AppRootViewModel(
         if (event == AppRootIntent.Started) {
             bootstrapStarted = true
             bootstrap()
+            observeExternalAuthSession()
         }
     }
 
@@ -63,6 +66,14 @@ class AppRootViewModel(
                     uiLanguage = uiLanguage,
                 ),
             )
+        }
+    }
+
+    private fun observeExternalAuthSession() {
+        viewModelScope.launch {
+            observeAuthSessionRestored(Unit).collect {
+                sendIntent(AppRootIntent.AuthSessionRestored)
+            }
         }
     }
 }

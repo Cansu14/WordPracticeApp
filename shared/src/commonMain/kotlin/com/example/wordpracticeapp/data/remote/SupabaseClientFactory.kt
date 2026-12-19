@@ -1,5 +1,6 @@
 package com.example.wordpracticeapp.data.remote
 
+import com.example.wordpracticeapp.data.auth.AuthDeepLink
 import com.example.wordpracticeapp.data.local.MemoryStringStore
 import com.example.wordpracticeapp.data.local.StringSettings
 import io.github.jan.supabase.SupabaseClient
@@ -36,6 +37,8 @@ internal fun createWordPracticeSupabaseClient(
         install(Auth) {
             this.sessionManager = sessionManager
             this.codeVerifierCache = SettingsCodeVerifierCache(StringSettings(MemoryStringStore()))
+            scheme = AuthDeepLink.SCHEME
+            host = AuthDeepLink.HOST
             autoLoadFromStorage = true
             autoSaveToStorage = true
             alwaysAutoRefresh = true

@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.di
 import com.example.wordpracticeapp.domain.appearance.GetAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.appearance.SaveAppearanceUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.HasActiveSessionUseCaseImpl
+import com.example.wordpracticeapp.domain.auth.ObserveAuthSessionRestoredUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignInUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignOutUseCaseImpl
 import com.example.wordpracticeapp.domain.auth.SignUpUseCaseImpl
@@ -51,6 +52,7 @@ val domainModule = module {
     factory { SetNotificationPreferencesUseCaseImpl(get()) }
     factory { SyncPracticeNotificationsUseCaseImpl(get()) }
     factory { HasActiveSessionUseCaseImpl(get()) }
+    factory { ObserveAuthSessionRestoredUseCaseImpl(get()) }
     factory { SignInUseCaseImpl(get()) }
     factory { SignOutUseCaseImpl(get()) }
     factory { SignUpUseCaseImpl(get(), get()) }

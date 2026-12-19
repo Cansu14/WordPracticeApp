@@ -1,7 +1,9 @@
 package com.example.wordpracticeapp.di
 
 import com.example.wordpracticeapp.data.appearance.LocalAppearanceRepository
+import com.example.wordpracticeapp.data.auth.AuthSessionRestoredNotifierImpl
 import com.example.wordpracticeapp.data.auth.SupabaseAuthRepository
+import com.example.wordpracticeapp.domain.auth.AuthSessionRestoredNotifier
 import com.example.wordpracticeapp.data.demo.DemoPreviewPreferences
 import com.example.wordpracticeapp.data.home.SupabaseHomeRepository
 import com.example.wordpracticeapp.data.editcategories.SupabaseEditCategoriesRepository
@@ -42,6 +44,7 @@ val dataModule = module {
     single<UiLanguageRepository> { LocalUiLanguageRepository(get()) }
     single<NotificationPreferencesRepository> { LocalNotificationPreferencesRepository(get()) }
     single<AuthRepository> { SupabaseAuthRepository(get()) }
+    single<AuthSessionRestoredNotifier> { AuthSessionRestoredNotifierImpl() }
     single<HomeRepository> {
         SupabaseHomeRepository(
             client = get(),

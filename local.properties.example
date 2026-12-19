@@ -8,3 +8,8 @@
 supabase.url=https://vulxnijytooqcprlxoju.supabase.co
 # anon JWT (eyJ...) or publishable key (sb_publishable_...)
 supabase.anonKey=YOUR_PUBLISHABLE_OR_ANON_KEY
+#
+# Email confirm (Authentication → URL Configuration):
+#   Site URL:        vocabee://auth-callback
+#   Redirect URLs:   vocabee://auth-callback
+# (Keep "Confirm email" enabled. Do not use .supabase.com or the bare API root.)

@@ -16,7 +16,17 @@ sealed class AuthError : Exception() {
         override val cause: Throwable? = null,
     ) : AuthError()
 
+    /** Auth / email send rate limit (often misread as offline). */
+    data class RateLimited(
+        override val cause: Throwable? = null,
+    ) : AuthError()
+
     data class InvalidCredentials(
+        override val cause: Throwable? = null,
+    ) : AuthError()
+
+    /** Password sign-in while email confirm is still pending. */
+    data class EmailNotConfirmed(
         override val cause: Throwable? = null,
     ) : AuthError()
 
