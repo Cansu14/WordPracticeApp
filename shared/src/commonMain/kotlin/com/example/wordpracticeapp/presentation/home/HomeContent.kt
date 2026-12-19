@@ -77,8 +77,8 @@ fun HomeContent(
                     .verticalScroll(rememberScrollState())
                     .padding(
                         top = screenHeaderTop(WordPracticeDimens.homeHeaderTop),
-                        start = WordPracticeDimens.screenHorizontal,
-                        end = WordPracticeDimens.screenHorizontal,
+                        start = WordPracticeDimens.wordCardHorizontalInset,
+                        end = WordPracticeDimens.wordCardHorizontalInset,
                         bottom = WordPracticeSpacing.space4,
                     ),
                 verticalArrangement = Arrangement.spacedBy(WordPracticeDimens.homeSectionGap),

@@ -44,8 +44,8 @@ fun WordsLoading(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(
-                            start = WordPracticeDimens.screenHorizontal,
-                            end = WordPracticeDimens.screenHorizontal,
+                            start = WordPracticeDimens.wordCardHorizontalInset,
+                            end = WordPracticeDimens.wordCardHorizontalInset,
                             top = WordPracticeSpacing.space3,
                             bottom = WordPracticeDimens.wordsListBottomPadding,
                         ),

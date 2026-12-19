@@ -19,7 +19,10 @@ internal fun filterLibraryWords(
             is LibraryCategoryFilter.Categories -> word.categoryId != null && word.categoryId in categoryFilter.ids
         }
         matchesSearch && matchesCategory
-    }
+    }.sortedWith(
+        compareBy<WordsListWord, String>(String.CASE_INSENSITIVE_ORDER) { it.term.trim() }
+            .thenBy { it.id },
+    )
 }
 
 @Immutable

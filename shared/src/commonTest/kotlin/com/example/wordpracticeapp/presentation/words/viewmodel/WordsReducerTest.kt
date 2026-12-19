@@ -32,6 +32,7 @@ class WordsReducerTest {
         val ready = next.status as WordsStatus.Ready
         assertTrue(ready.content.categoryFilter is LibraryCategoryFilter.All)
         assertEquals(2, ready.content.visibleWords.size)
+        assertEquals(listOf("practice", "world"), ready.content.visibleWords.map { it.term })
     }
 
     @Test
@@ -58,6 +59,7 @@ class WordsReducerTest {
         val multi = afterSecond.status as WordsStatus.Ready
         assertEquals(LibraryCategoryFilter.Categories(setOf("c1", "c2")), multi.content.categoryFilter)
         assertEquals(2, multi.content.visibleWords.size)
+        assertEquals(listOf("practice", "world"), multi.content.visibleWords.map { it.term })
     }
 
     @Test

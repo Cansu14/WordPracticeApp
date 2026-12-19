@@ -33,7 +33,7 @@ fun WordPracticeWordCardLoading(
     val colors = WordPracticeTheme.colors
     val shape = RoundedCornerShape(WordPracticeRadii.wordCard)
     val cardContentMinHeight =
-        WordPracticeDimens.homeWordCardMinHeight - WordPracticeSpacing.space4 * 2
+        WordPracticeDimens.homeWordCardMinHeight - WordPracticeDimens.wordCardVerticalPadding * 2
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -48,8 +48,8 @@ fun WordPracticeWordCardLoading(
                 .padding(
                     start = WordPracticeSpacing.space5,
                     end = WordPracticeSpacing.space4,
-                    top = WordPracticeSpacing.space4,
-                    bottom = WordPracticeSpacing.space4,
+                    top = WordPracticeDimens.wordCardVerticalPadding,
+                    bottom = WordPracticeDimens.wordCardVerticalPadding,
                 ),
             horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
             verticalAlignment = Alignment.Top,

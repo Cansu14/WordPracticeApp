@@ -27,6 +27,7 @@ object WordPracticeRadii {
 
 object WordPracticeDimens {
     val screenHorizontal = WordPracticeSpacing.space5
+    val wordCardHorizontalInset = screenHorizontal
     val touchMin = 44.dp
     val fieldHeight = 52.dp
     val fieldTextAreaHeight = 88.dp
@@ -68,7 +69,8 @@ object WordPracticeDimens {
     val homePracticeRingSize = 92.dp
     val homePracticeRingStroke = 14.dp
     val homePracticeCardPadding = 18.dp
-    val homeWordCardMinHeight = 112.dp
+    val homeWordCardMinHeight = 96.dp
+    val wordCardVerticalPadding = WordPracticeSpacing.space3
     val homeLoadingWotdMinHeight = 196.dp
     val homeLoadingBoneHeightSm = 12.dp
     val homeLoadingBoneHeightMd = 18.dp

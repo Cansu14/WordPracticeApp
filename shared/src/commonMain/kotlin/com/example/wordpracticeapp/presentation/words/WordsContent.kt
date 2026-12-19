@@ -59,6 +59,7 @@ fun WordsContent(
 ) {
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
+    val cardInset = WordPracticeDimens.wordCardHorizontalInset
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -70,58 +71,58 @@ fun WordsContent(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState()),
             ) {
-                    WordsHeader(
-                        visibleCount = content.visibleWords.size,
+                WordsHeader(
+                    visibleCount = content.visibleWords.size,
+                    searchQuery = content.searchQuery,
+                    onSearchQueryChange = onSearchQueryChange,
+                    categories = content.categories,
+                    categoryFilter = content.categoryFilter,
+                    onCategoryChipClick = onCategoryChipClick,
+                    onEditCategoriesClick = onEditCategoriesClick,
+                )
+                val showNoResults = content.searchQuery.isNotBlank() && content.visibleWords.isEmpty()
+                if (showNoResults) {
+                    WordsNoResultsContent(
                         searchQuery = content.searchQuery,
-                        onSearchQueryChange = onSearchQueryChange,
-                        categories = content.categories,
-                        categoryFilter = content.categoryFilter,
-                        onCategoryChipClick = onCategoryChipClick,
-                        onEditCategoriesClick = onEditCategoriesClick,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = cardInset,
+                                end = cardInset,
+                                top = WordPracticeDimens.wordsNoResultsTopPadding,
+                                bottom = WordPracticeDimens.wordsListBottomPadding,
+                            ),
                     )
-                    val showNoResults = content.searchQuery.isNotBlank() && content.visibleWords.isEmpty()
-                    if (showNoResults) {
-                        WordsNoResultsContent(
-                            searchQuery = content.searchQuery,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = WordPracticeDimens.screenHorizontal,
-                                    end = WordPracticeDimens.screenHorizontal,
-                                    top = WordPracticeDimens.wordsNoResultsTopPadding,
-                                    bottom = WordPracticeDimens.wordsListBottomPadding,
-                                ),
-                        )
-                    } else {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = WordPracticeDimens.screenHorizontal,
-                                    end = WordPracticeDimens.screenHorizontal,
-                                    top = WordPracticeSpacing.space3,
-                                    bottom = WordPracticeDimens.wordsListBottomPadding,
-                                ),
-                            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
-                        ) {
-                            content.visibleWords.forEach { word ->
-                                val deleting = content.deletingWordIds.contains(word.id)
-                                val cardEnabled = !deleting && !content.overlayBlocksWordActions
-                                WordPracticeWordCard(
-                                    term = word.term,
-                                    translation = strings.wordTranslationDisplay(word.translation),
-                                    categoryName = word.categoryName,
-                                    deleteContentDescription = strings.homeDeleteWordLabel,
-                                    deleteEnabled = cardEnabled,
-                                    deleteInFlight = deleting,
-                                    cardClickEnabled = cardEnabled,
-                                    onCardClick = { onWordCardClick(word.id) },
-                                    onDeleteClick = { onDeleteWordClick(word.id) },
-                                )
-                            }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = cardInset,
+                                end = cardInset,
+                                top = WordPracticeSpacing.space3,
+                                bottom = WordPracticeDimens.wordsListBottomPadding,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
+                    ) {
+                        content.visibleWords.forEach { word ->
+                            val deleting = content.deletingWordIds.contains(word.id)
+                            val cardEnabled = !deleting && !content.overlayBlocksWordActions
+                            WordPracticeWordCard(
+                                term = word.term,
+                                translation = strings.wordTranslationDisplay(word.translation),
+                                categoryName = word.categoryName,
+                                deleteContentDescription = strings.homeDeleteWordLabel,
+                                deleteEnabled = cardEnabled,
+                                deleteInFlight = deleting,
+                                cardClickEnabled = cardEnabled,
+                                onCardClick = { onWordCardClick(word.id) },
+                                onDeleteClick = { onDeleteWordClick(word.id) },
+                            )
                         }
                     }
                 }
+            }
             content.actionError?.let { error ->
                 WordPracticeActionErrorBanner(
                     error = error,
@@ -164,7 +165,7 @@ private fun WordsHeader(
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val chipScroll = rememberScrollState()
-    val screenHorizontal = WordPracticeDimens.screenHorizontal
+    val screenHorizontal = WordPracticeDimens.wordCardHorizontalInset
     Column(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
@@ -296,9 +297,9 @@ private fun WordsContentPreviewLight() {
 
 private fun previewWordsReadyContent(): WordsReadyContent {
     val words = listOf(
-        WordsListWord("1", "world", "dünya", "c1", "Time"),
         WordsListWord("2", "memory", "hafıza", "c1", "Time"),
         WordsListWord("3", "practice", "pratik", "c2", "Work"),
+        WordsListWord("1", "world", "dünya", "c1", "Time"),
     )
     return WordsReadyContent(
         allWords = words,

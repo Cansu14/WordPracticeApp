@@ -52,7 +52,7 @@ fun WordPracticeWordCard(
     val shape = RoundedCornerShape(WordPracticeRadii.wordCard)
     val cardInteractionSource = remember { MutableInteractionSource() }
     val cardContentMinHeight =
-        WordPracticeDimens.homeWordCardMinHeight - WordPracticeSpacing.space4 * 2
+        WordPracticeDimens.homeWordCardMinHeight - WordPracticeDimens.wordCardVerticalPadding * 2
     val interactiveCard = onCardClick != null && cardClickEnabled
     Box(
         modifier = modifier
@@ -82,8 +82,8 @@ fun WordPracticeWordCard(
                 .padding(
                     start = WordPracticeSpacing.space5,
                     end = WordPracticeSpacing.space4,
-                    top = WordPracticeSpacing.space4,
-                    bottom = WordPracticeSpacing.space4,
+                    top = WordPracticeDimens.wordCardVerticalPadding,
+                    bottom = WordPracticeDimens.wordCardVerticalPadding,
                 ),
             horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
             verticalAlignment = Alignment.Top,
