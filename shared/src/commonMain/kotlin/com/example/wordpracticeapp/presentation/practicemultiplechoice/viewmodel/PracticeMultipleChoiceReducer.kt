@@ -5,8 +5,8 @@ import com.example.wordpracticeapp.domain.practice.PracticeChallengeMode
 import com.example.wordpracticeapp.domain.practice.PracticeDeck
 import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeAnswerOutcome
 import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayError
+import com.example.wordpracticeapp.domain.practice.PRACTICE_MC_PAGE_SIZE
 import com.example.wordpracticeapp.presentation.practice.gameplay.answersMatch
-import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 
 class PracticeMultipleChoiceReducer :
     Reducer<PracticeMultipleChoiceIntent, PracticeMultipleChoiceState, PracticeMultipleChoiceEffect> {
@@ -128,20 +128,20 @@ class PracticeMultipleChoiceReducer :
 internal fun PracticeMultipleChoiceReadyContent.pageQuestions(
     index: Int = pageIndex,
 ): List<PracticeMultipleChoiceQuestion> {
-    val start = index * WordPracticeDimens.PRACTICE_MC_PAGE_SIZE
-    return questions.drop(start).take(WordPracticeDimens.PRACTICE_MC_PAGE_SIZE)
+    val start = index * PRACTICE_MC_PAGE_SIZE
+    return questions.drop(start).take(PRACTICE_MC_PAGE_SIZE)
 }
 
 internal fun PracticeMultipleChoiceReadyContent.pageHasOutcomes(index: Int): Boolean =
     pageQuestions(index).isNotEmpty() && pageQuestions(index).all { it.outcome != null }
 
 internal fun PracticeMultipleChoiceReadyContent.isLastPage(): Boolean {
-    val start = pageIndex * WordPracticeDimens.PRACTICE_MC_PAGE_SIZE
+    val start = pageIndex * PRACTICE_MC_PAGE_SIZE
     return start + pageQuestions().size >= questions.size
 }
 
 internal fun PracticeMultipleChoiceReadyContent.progressCurrent(): Int {
-    val shown = ((pageIndex + 1) * WordPracticeDimens.PRACTICE_MC_PAGE_SIZE)
+    val shown = ((pageIndex + 1) * PRACTICE_MC_PAGE_SIZE)
         .coerceAtMost(questions.size)
     return shown
 }

@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.data.home
 import com.example.wordpracticeapp.data.cache.ScreenDataCacheStore
 import com.example.wordpracticeapp.domain.home.HomeRepository
 import com.example.wordpracticeapp.domain.home.HomeSummary
+import com.example.wordpracticeapp.domain.home.WordOfTheDay
 
 internal class CachingHomeRepository(
     private val delegate: SupabaseHomeRepository,
@@ -20,6 +21,9 @@ internal class CachingHomeRepository(
     override suspend fun ensureDemoPreviewData() {
         delegate.ensureDemoPreviewData()
     }
+
+    override suspend fun getWordOfTheDay(practiceDate: String): WordOfTheDay =
+        delegate.getWordOfTheDay(practiceDate)
 
     override suspend fun addTodayWotdToMyWords() {
         delegate.addTodayWotdToMyWords()

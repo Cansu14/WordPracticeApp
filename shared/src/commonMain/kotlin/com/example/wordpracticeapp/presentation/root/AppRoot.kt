@@ -148,7 +148,12 @@ internal fun AppRootContent(
                     val route = tab.toRoute()
                     if (route != currentRoute) {
                         navController.navigate(route) {
+                            // Pop to Home (not Login startDestination) so tab VMs can save/restore.
+                            popUpTo(AppRoute.Home) {
+                                saveState = true
+                            }
                             launchSingleTop = true
+                            restoreState = true
                         }
                     }
                 },

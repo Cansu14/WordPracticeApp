@@ -10,4 +10,5 @@ internal data class UserWordInsertDto(
     val translation: String,
     @SerialName("category_id") val categoryId: String? = null,
     @SerialName("source_pool_word_id") val sourcePoolWordId: String? = null,
+    val note: String? = null,
 )

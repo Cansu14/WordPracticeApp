@@ -35,8 +35,9 @@ import platform.Security.kSecValueData
 import platform.posix.memcpy
 
 /**
- * Keychain-backed store with UserDefaults fallback so Auth session writes never
- * hard-fail the sign-in path on flaky SecItem status codes.
+ * Keychain-backed store with a durable UserDefaults mirror.
+ * Dual-write keeps cold-start session restore working when Keychain is briefly
+ * unavailable (before first unlock) or returns flaky SecItem statuses.
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 internal class KeychainStringStore : SecureStringStore {
@@ -48,11 +49,9 @@ internal class KeychainStringStore : SecureStringStore {
     }
 
     override fun put(key: String, value: String) {
-        if (writeKeychain(key, value)) {
-            defaults.removeObjectForKey(fallbackKey(key))
-            return
-        }
+        // Always mirror so a later Keychain read miss still restores Auth.
         defaults.setObject(value, fallbackKey(key))
+        writeKeychain(key, value)
     }
 
     override fun remove(key: String) {

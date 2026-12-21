@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import com.example.wordpracticeapp.domain.notifications.LocalNotificationClock
 import com.example.wordpracticeapp.domain.notifications.PracticeNotificationScheduler
 import java.util.Calendar
 
@@ -17,26 +18,63 @@ internal class AndroidPracticeNotificationScheduler(
 
     override fun cancelAll() {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        alarmManager.cancel(pendingIntent(ACTION_WOTD, REQUEST_WOTD))
+        alarmManager.cancel(pendingIntent(ACTION_WOTD, LEGACY_REQUEST_WOTD))
         alarmManager.cancel(pendingIntent(ACTION_PRACTICE, REQUEST_PRACTICE))
+        for (request in WOTD_REQUEST_BASE until WOTD_REQUEST_BASE + HORIZON_REQUEST_SPAN) {
+            alarmManager.cancel(pendingIntent(ACTION_WOTD, request))
+        }
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.cancel(NOTIFY_WOTD)
         manager.cancel(NOTIFY_PRACTICE)
+        // Clear any dated notification ids that may still be in the shade.
+        LocalNotificationClock.upcomingDailyFires(WOTD_HOUR, 0, HORIZON_DAYS).forEach { slot ->
+            manager.cancel(notificationIdForPracticeDate(slot.utcPracticeDate))
+        }
     }
 
-    override fun scheduleWordOfTheDay(term: String, title: String, body: String) {
+    override fun scheduleWordOfTheDayAt(
+        id: String,
+        term: String,
+        title: String,
+        body: String,
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+    ) {
         ensureChannel()
+        val practiceDate = id.removePrefix("wotd_")
+        val requestCode = requestCodeForPracticeDate(practiceDate)
         val extras = Intent(context, PracticeNotificationReceiver::class.java).apply {
             action = ACTION_WOTD
             putExtra(EXTRA_TITLE, title)
             putExtra(EXTRA_BODY, body)
             putExtra(EXTRA_TERM, term) // word only — never a translation
-            putExtra(EXTRA_NOTIFICATION_ID, NOTIFY_WOTD)
+            putExtra(EXTRA_NOTIFICATION_ID, notificationIdForPracticeDate(practiceDate))
+            putExtra(EXTRA_RESCHEDULE, false)
         }
-        scheduleDaily(hour = WOTD_HOUR, minute = 0, request = REQUEST_WOTD, intent = extras)
+        scheduleAt(
+            year = year,
+            month = month,
+            day = day,
+            hour = hour,
+            minute = minute,
+            request = requestCode,
+            intent = extras,
+        )
     }
 
-    override fun schedulePracticeReminder(title: String, body: String, progressLabel: String) {
+    override fun schedulePracticeReminderAt(
+        title: String,
+        body: String,
+        progressLabel: String,
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+    ) {
         ensureChannel()
         val extras = Intent(context, PracticeNotificationReceiver::class.java).apply {
             action = ACTION_PRACTICE
@@ -44,13 +82,38 @@ internal class AndroidPracticeNotificationScheduler(
             putExtra(EXTRA_BODY, body)
             putExtra(EXTRA_PROGRESS, progressLabel)
             putExtra(EXTRA_NOTIFICATION_ID, NOTIFY_PRACTICE)
+            putExtra(EXTRA_RESCHEDULE, false)
         }
-        scheduleDaily(hour = PRACTICE_HOUR, minute = 0, request = REQUEST_PRACTICE, intent = extras)
+        scheduleAt(
+            year = year,
+            month = month,
+            day = day,
+            hour = hour,
+            minute = minute,
+            request = REQUEST_PRACTICE,
+            intent = extras,
+        )
     }
 
-    private fun scheduleDaily(hour: Int, minute: Int, request: Int, intent: Intent) {
+    private fun scheduleAt(
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+        request: Int,
+        intent: Intent,
+    ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val triggerAt = nextTriggerMillis(hour, minute)
+        val triggerAt = Calendar.getInstance().apply {
+            set(Calendar.YEAR, year)
+            set(Calendar.MONTH, month - 1)
+            set(Calendar.DAY_OF_MONTH, day)
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
         val pending = PendingIntent.getBroadcast(
             context,
             request,
@@ -93,24 +156,23 @@ internal class AndroidPracticeNotificationScheduler(
         const val EXTRA_TERM = "term"
         const val EXTRA_PROGRESS = "progress"
         const val EXTRA_NOTIFICATION_ID = "notification_id"
+        const val EXTRA_RESCHEDULE = "reschedule"
         const val NOTIFY_WOTD = 1001
         const val NOTIFY_PRACTICE = 1002
-        private const val REQUEST_WOTD = 2001
+        private const val LEGACY_REQUEST_WOTD = 2001
         private const val REQUEST_PRACTICE = 2002
+        private const val WOTD_REQUEST_BASE = 2100
+        private const val HORIZON_REQUEST_SPAN = 32
+        private const val HORIZON_DAYS = 14
         private const val WOTD_HOUR = 9
-        private const val PRACTICE_HOUR = 18
 
-        fun nextTriggerMillis(hour: Int, minute: Int, now: Calendar = Calendar.getInstance()): Long {
-            val target = now.clone() as Calendar
-            target.set(Calendar.HOUR_OF_DAY, hour)
-            target.set(Calendar.MINUTE, minute)
-            target.set(Calendar.SECOND, 0)
-            target.set(Calendar.MILLISECOND, 0)
-            if (!target.after(now)) {
-                target.add(Calendar.DAY_OF_YEAR, 1)
-            }
-            return target.timeInMillis
-        }
+        fun notificationIdForPracticeDate(practiceDate: String): Int =
+            NOTIFY_WOTD_DATED_BASE + (practiceDate.hashCode() and 0x0FFF)
+
+        fun requestCodeForPracticeDate(practiceDate: String): Int =
+            WOTD_REQUEST_BASE + (practiceDate.hashCode().absoluteMod(HORIZON_REQUEST_SPAN))
+
+        private const val NOTIFY_WOTD_DATED_BASE = 1100
 
         fun buildNotification(
             context: Context,
@@ -154,6 +216,11 @@ internal class AndroidPracticeNotificationScheduler(
             manager.createNotificationChannel(
                 NotificationChannel(CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_DEFAULT),
             )
+        }
+
+        private fun Int.absoluteMod(modulus: Int): Int {
+            val mod = this % modulus
+            return if (mod < 0) mod + modulus else mod
         }
     }
 }

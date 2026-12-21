@@ -41,6 +41,7 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_ALL_ID
+import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_UNCATEGORIZED_ID
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsCategoryOption
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsListWord
@@ -112,6 +113,8 @@ fun WordsContent(
                                 term = word.term,
                                 translation = strings.wordTranslationDisplay(word.translation),
                                 categoryName = word.categoryName,
+                                note = word.note,
+                                masteryScore = word.masteryScore,
                                 deleteContentDescription = strings.homeDeleteWordLabel,
                                 deleteEnabled = cardEnabled,
                                 deleteInFlight = deleting,
@@ -231,6 +234,12 @@ private fun WordsHeader(
                 label = strings.wordsFilterAllLabel,
                 selected = categoryFilter is LibraryCategoryFilter.All,
                 onClick = { onCategoryChipClick(LIBRARY_CATEGORY_FILTER_ALL_ID) },
+            )
+            WordPracticeCategoryChip(
+                label = strings.wordsFilterUncategorizedLabel,
+                selected = categoryFilter is LibraryCategoryFilter.Categories &&
+                    LIBRARY_CATEGORY_FILTER_UNCATEGORIZED_ID in categoryFilter.ids,
+                onClick = { onCategoryChipClick(LIBRARY_CATEGORY_FILTER_UNCATEGORIZED_ID) },
             )
             categories.forEach { category ->
                 val selected = categoryFilter is LibraryCategoryFilter.Categories &&

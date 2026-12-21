@@ -5,5 +5,7 @@ interface EditCategoriesRepository {
 
     suspend fun createCategory(name: String): UserCategoryWithWordCount
 
+    suspend fun updateCategoryName(categoryId: String, name: String): UserCategoryWithWordCount
+
     suspend fun deleteCategory(categoryId: String)
 }

@@ -11,6 +11,8 @@ data class LibraryWord(
     val translation: String,
     val categoryId: String?,
     val categoryName: String?,
+    val note: String? = null,
+    val masteryScore: Double = 0.0,
 )
 
 data class LibraryCategory(

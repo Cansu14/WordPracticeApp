@@ -3,7 +3,7 @@ package com.example.wordpracticeapp.presentation.home.viewmodel
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
+import com.example.wordpracticeapp.presentation.editword.viewmodel.EditWordLaunch
 
 class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
     override fun reduce(
@@ -24,7 +24,7 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
             val content = intent.summary.toReadyContent().copy(
                 wotdToggleInFlight = false,
                 deletingWordIds = emptySet(),
-                setCategoryLaunch = null,
+                editWordLaunch = null,
                 actionError = previous?.content?.actionError,
             )
             state.copy(status = HomeStatus.Ready(content)) to null
@@ -35,7 +35,8 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         ) to null
 
         HomeIntent.WotdActionClicked -> updateReady(state) { content ->
-            content.copy(wotdToggleInFlight = true, actionError = null)
+            if (content.wotdToggleInFlight) content
+            else content.copy(wotdToggleInFlight = true, actionError = null)
         } to null
 
         HomeIntent.WotdActionFinished -> updateReady(state) { content ->
@@ -53,7 +54,8 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         } to null
 
         is HomeIntent.DeleteWordClicked -> updateReady(state) { content ->
-            content.copy(
+            if (intent.wordId in content.deletingWordIds) content
+            else content.copy(
                 deletingWordIds = content.deletingWordIds + intent.wordId,
                 actionError = null,
             )
@@ -73,20 +75,20 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
         is HomeIntent.WordCardClicked -> updateReady(state) { content ->
             val word = content.recentWords.find { it.id == intent.wordId } ?: return@updateReady content
             content.copy(
-                setCategoryLaunch = SetCategoryLaunch(
+                editWordLaunch = EditWordLaunch(
                     wordId = word.id,
                     term = word.term,
                     translation = word.translation,
                     categoryId = word.categoryId,
                     categoryName = word.categoryName,
+                    note = word.note,
                 ),
             )
         } to null
 
-        HomeIntent.SetCategoryDismissed -> updateReady(state) { content ->
-            content.copy(setCategoryLaunch = null)
+        HomeIntent.EditWordDismissed -> updateReady(state) { content ->
+            content.copy(editWordLaunch = null)
         } to null
-
     }
 
     private fun updateReady(
@@ -110,9 +112,10 @@ class HomeReducer : Reducer<HomeIntent, HomeState, HomeEffect> {
                 translation = word.translation,
                 categoryName = word.categoryName,
                 categoryId = word.categoryId,
+                note = word.note,
+                masteryScore = word.masteryScore,
                 sourcePoolWordId = word.sourcePoolWordId,
             )
         },
     )
-
 }

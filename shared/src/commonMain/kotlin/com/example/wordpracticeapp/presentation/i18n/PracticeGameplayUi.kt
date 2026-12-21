@@ -47,6 +47,9 @@ fun UiStrings.practiceResultQuestionsCountLabel(count: Int): String =
 fun UiStrings.practiceResultCardsCountLabel(count: Int): String =
     practiceResultCardsCountFormat.replace("%d", count.toString())
 
+fun UiStrings.practiceResultScoreTotalSuffixLabel(total: Int): String =
+    practiceResultScoreTotalSuffixFormat.formatIntArgs(total)
+
 fun UiStrings.practiceResultScoreSummaryLabel(correct: Int, total: Int): String =
     practiceResultScoreSummaryFormat
         .replaceFirst("%d", correct.toString())

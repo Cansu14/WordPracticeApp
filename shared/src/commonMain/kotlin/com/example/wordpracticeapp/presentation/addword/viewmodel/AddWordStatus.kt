@@ -57,6 +57,7 @@ data class TranslationFieldModel(
 @Immutable
 data class AddWordReadyContent(
     val term: String = "",
+    val note: String = "",
     val categories: List<AddWordCategoryOption> = emptyList(),
     val selectedCategoryId: String? = null,
     val translationPreview: TranslationPreviewState = TranslationPreviewState.Idle,

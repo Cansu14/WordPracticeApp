@@ -1,5 +1,6 @@
 package com.example.wordpracticeapp.data.cache
 
+import com.example.wordpracticeapp.data.home.RECENTLY_ADDED_WORDS_LIMIT
 import com.example.wordpracticeapp.domain.home.HomeSummary
 import com.example.wordpracticeapp.domain.home.UserWordCard
 import com.example.wordpracticeapp.domain.home.WordOfTheDay
@@ -32,6 +33,8 @@ internal data class CachedUserWordCard(
     val translation: String,
     val categoryId: String? = null,
     val categoryName: String? = null,
+    val note: String? = null,
+    val masteryScore: Double = 0.0,
     val sourcePoolWordId: String? = null,
 )
 
@@ -48,6 +51,8 @@ internal data class CachedLibraryWord(
     val translation: String,
     val categoryId: String? = null,
     val categoryName: String? = null,
+    val note: String? = null,
+    val masteryScore: Double = 0.0,
 )
 
 @Serializable
@@ -81,6 +86,8 @@ internal fun HomeSummary.toCachePayload() = CachedHomeSummary(
             translation = word.translation,
             categoryId = word.categoryId,
             categoryName = word.categoryName,
+            note = word.note,
+            masteryScore = word.masteryScore,
             sourcePoolWordId = word.sourcePoolWordId,
         )
     },
@@ -95,16 +102,20 @@ internal fun CachedHomeSummary.toDomain() = HomeSummary(
         translation = wordOfTheDay.translation,
     ),
     wotdInMyWords = wotdInMyWords,
-    recentlyAddedWords = recentlyAddedWords.map { word ->
-        UserWordCard(
-            id = word.id,
-            term = word.term,
-            translation = word.translation,
-            categoryId = word.categoryId,
-            categoryName = word.categoryName,
-            sourcePoolWordId = word.sourcePoolWordId,
-        )
-    },
+    recentlyAddedWords = recentlyAddedWords
+        .take(RECENTLY_ADDED_WORDS_LIMIT)
+        .map { word ->
+            UserWordCard(
+                id = word.id,
+                term = word.term,
+                translation = word.translation,
+                categoryId = word.categoryId,
+                categoryName = word.categoryName,
+                note = word.note,
+                masteryScore = word.masteryScore,
+                sourcePoolWordId = word.sourcePoolWordId,
+            )
+        },
 )
 
 internal fun WordsLibrary.toCachePayload() = CachedWordsLibrary(
@@ -115,6 +126,8 @@ internal fun WordsLibrary.toCachePayload() = CachedWordsLibrary(
             translation = word.translation,
             categoryId = word.categoryId,
             categoryName = word.categoryName,
+            note = word.note,
+            masteryScore = word.masteryScore,
         )
     },
     categories = categories.map { category ->
@@ -130,6 +143,8 @@ internal fun CachedWordsLibrary.toDomain() = WordsLibrary(
             translation = word.translation,
             categoryId = word.categoryId,
             categoryName = word.categoryName,
+            note = word.note,
+            masteryScore = word.masteryScore,
         )
     },
     categories = categories.map { category ->

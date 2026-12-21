@@ -27,9 +27,9 @@ class PracticeSessionViewModel(
             }
 
             PracticeSessionIntent.BackClicked -> {
+                super.sendIntent(event)
                 viewModelScope.launch {
                     clearPendingPracticeSessionLaunch(Unit).first()
-                    super.sendIntent(event)
                 }
             }
 

@@ -45,7 +45,8 @@ class ProfileReducer : Reducer<ProfileIntent, ProfileState, ProfileEffect> {
         } to null
 
         ProfileIntent.LogOutConfirmed -> updateReady(state) { content ->
-            content.copy(logOutConfirmVisible = false, logOutInFlight = true)
+            if (content.logOutInFlight) content
+            else content.copy(logOutConfirmVisible = false, logOutInFlight = true)
         } to null
 
         ProfileIntent.LogOutSucceeded -> state to ProfileEffect.SignedOut

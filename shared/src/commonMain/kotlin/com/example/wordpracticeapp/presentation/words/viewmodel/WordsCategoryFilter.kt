@@ -3,6 +3,7 @@ package com.example.wordpracticeapp.presentation.words.viewmodel
 import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.LibraryWord
+import com.example.wordpracticeapp.domain.words.matchesWordCategory
 
 internal fun filterLibraryWords(
     words: List<WordsListWord>,
@@ -14,10 +15,7 @@ internal fun filterLibraryWords(
         val matchesSearch = query.isEmpty() ||
             word.term.contains(query, ignoreCase = true) ||
             word.translation.contains(query, ignoreCase = true)
-        val matchesCategory = when (categoryFilter) {
-            LibraryCategoryFilter.All -> true
-            is LibraryCategoryFilter.Categories -> word.categoryId != null && word.categoryId in categoryFilter.ids
-        }
+        val matchesCategory = categoryFilter.matchesWordCategory(word.categoryId)
         matchesSearch && matchesCategory
     }.sortedWith(
         compareBy<WordsListWord, String>(String.CASE_INSENSITIVE_ORDER) { it.term.trim() }
@@ -32,6 +30,8 @@ data class WordsListWord(
     val translation: String,
     val categoryId: String?,
     val categoryName: String?,
+    val note: String? = null,
+    val masteryScore: Double = 0.0,
 )
 
 internal fun LibraryWord.toListWord() = WordsListWord(
@@ -40,4 +40,6 @@ internal fun LibraryWord.toListWord() = WordsListWord(
     translation = translation,
     categoryId = categoryId,
     categoryName = categoryName,
+    note = note,
+    masteryScore = masteryScore,
 )

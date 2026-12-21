@@ -14,6 +14,8 @@ import com.example.wordpracticeapp.data.words.CachingWordsRepository
 import com.example.wordpracticeapp.domain.cache.UserScreenCacheRepository
 import com.example.wordpracticeapp.data.editcategories.SupabaseEditCategoriesRepository
 import com.example.wordpracticeapp.data.setcategory.SupabaseSetCategoryRepository
+import com.example.wordpracticeapp.data.setnote.SupabaseSetNoteRepository
+import com.example.wordpracticeapp.data.mastery.SupabaseWordMasteryRepository
 import com.example.wordpracticeapp.data.library.UserWordsChangeNotifierImpl
 import com.example.wordpracticeapp.data.notifications.LocalNotificationPreferencesRepository
 import com.example.wordpracticeapp.data.profile.SupabaseProfileRepository
@@ -38,6 +40,8 @@ import com.example.wordpracticeapp.domain.language.UiLanguageRepository
 import com.example.wordpracticeapp.domain.editcategories.EditCategoriesRepository
 import com.example.wordpracticeapp.domain.notifications.NotificationPreferencesRepository
 import com.example.wordpracticeapp.domain.setcategory.SetCategoryRepository
+import com.example.wordpracticeapp.domain.setnote.SetNoteRepository
+import com.example.wordpracticeapp.domain.mastery.WordMasteryRepository
 import com.example.wordpracticeapp.domain.words.WordsRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.SessionManager
@@ -63,6 +67,8 @@ val dataModule = module {
         )
     }
     single<SetCategoryRepository> { SupabaseSetCategoryRepository(get()) }
+    single<SetNoteRepository> { SupabaseSetNoteRepository(get()) }
+    single<WordMasteryRepository> { SupabaseWordMasteryRepository(get()) }
     single<EditCategoriesRepository> { SupabaseEditCategoriesRepository(get()) }
     single<WordsRepository> {
         CachingWordsRepository(

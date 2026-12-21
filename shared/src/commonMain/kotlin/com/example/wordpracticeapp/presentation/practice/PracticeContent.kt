@@ -24,6 +24,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticePlayIcon
 import com.example.wordpracticeapp.presentation.practice.composable.PracticeSessionHeroCard
 import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_ALL_ID
+import com.example.wordpracticeapp.domain.words.LIBRARY_CATEGORY_FILTER_UNCATEGORIZED_ID
 import com.example.wordpracticeapp.domain.words.LibraryCategory
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.presentation.practice.viewmodel.PracticeReadyContent
@@ -93,6 +94,13 @@ fun PracticeContent(
                     label = strings.wordsFilterAllLabel,
                     selected = content.categoryFilter is LibraryCategoryFilter.All,
                     onClick = { onCategoryChipClick(LIBRARY_CATEGORY_FILTER_ALL_ID) },
+                    unselectedLabelTone = WordPracticeCategoryChipLabelTone.Prominent,
+                )
+                WordPracticeCategoryChip(
+                    label = strings.wordsFilterUncategorizedLabel,
+                    selected = content.categoryFilter is LibraryCategoryFilter.Categories &&
+                        LIBRARY_CATEGORY_FILTER_UNCATEGORIZED_ID in content.categoryFilter.ids,
+                    onClick = { onCategoryChipClick(LIBRARY_CATEGORY_FILTER_UNCATEGORIZED_ID) },
                     unselectedLabelTone = WordPracticeCategoryChipLabelTone.Prominent,
                 )
                 content.categories.forEach { category ->

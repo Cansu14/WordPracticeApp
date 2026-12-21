@@ -52,10 +52,10 @@ fun WordPracticeBrandMark(
         Text(
             text = buildAnnotatedString {
                 withStyle(SpanStyle(color = vocaColor)) {
-                    append("Voca")
+                    append(strings.appBrandNameLead)
                 }
                 withStyle(SpanStyle(color = beeColor)) {
-                    append("bee")
+                    append(strings.appBrandNameTail)
                 }
             },
             style = TextStyle(

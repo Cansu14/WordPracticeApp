@@ -3,8 +3,8 @@ package com.example.wordpracticeapp.presentation.practicecardonly.viewmodel
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.practice.PracticeChallengeMode
 import com.example.wordpracticeapp.domain.practice.PracticeDeck
+import com.example.wordpracticeapp.domain.practice.PRACTICE_CARD_ONLY_PAGE_SIZE
 import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayError
-import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 
 class PracticeCardOnlyReducer :
     Reducer<PracticeCardOnlyIntent, PracticeCardOnlyState, PracticeCardOnlyEffect> {
@@ -96,14 +96,14 @@ class PracticeCardOnlyReducer :
 }
 
 internal fun PracticeCardOnlyReadyContent.pageCards(): List<PracticeCardOnlyCard> {
-    val start = pageIndex * WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE
-    return cards.drop(start).take(WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE)
+    val start = pageIndex * PRACTICE_CARD_ONLY_PAGE_SIZE
+    return cards.drop(start).take(PRACTICE_CARD_ONLY_PAGE_SIZE)
 }
 
 internal fun PracticeCardOnlyReadyContent.isLastPage(): Boolean {
-    val start = pageIndex * WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE
+    val start = pageIndex * PRACTICE_CARD_ONLY_PAGE_SIZE
     return start + pageCards().size >= cards.size
 }
 
 internal fun PracticeCardOnlyReadyContent.progressCurrent(): Int =
-    ((pageIndex + 1) * WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE).coerceAtMost(cards.size)
+    ((pageIndex + 1) * PRACTICE_CARD_ONLY_PAGE_SIZE).coerceAtMost(cards.size)

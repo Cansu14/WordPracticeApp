@@ -12,6 +12,7 @@ import com.example.wordpracticeapp.domain.addword.WordTranslationResolveResult
 import com.example.wordpracticeapp.domain.addword.toCreateWordError
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseImpl
+import com.example.wordpracticeapp.domain.setnote.normalizedWordNoteOrNull
 import com.example.wordpracticeapp.domain.words.toWordsLoadError
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -208,6 +209,10 @@ class AddWordViewModel(
         sourcePoolWordId: String?,
         categoryId: String?,
     ) {
+        val note = (state.value.status as? AddWordStatus.Ready)
+            ?.content
+            ?.note
+            ?.normalizedWordNoteOrNull()
         viewModelScope.launch {
             runCatching {
                 createUserWord(
@@ -216,6 +221,7 @@ class AddWordViewModel(
                         translation = translation,
                         categoryId = categoryId,
                         sourcePoolWordId = sourcePoolWordId,
+                        note = note,
                     ),
                 ).first()
             }.onSuccess {

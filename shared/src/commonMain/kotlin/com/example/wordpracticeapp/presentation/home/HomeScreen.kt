@@ -8,10 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.editword.EditWordSheet
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeIntent
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeStatus
 import com.example.wordpracticeapp.presentation.home.viewmodel.HomeViewModel
-import com.example.wordpracticeapp.presentation.setcategory.SetCategorySheet
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -36,14 +36,12 @@ fun HomeScreen(
                     onWordCardClick = { viewModel.sendIntent(HomeIntent.WordCardClicked(it)) },
                     onDeleteWordClick = { viewModel.sendIntent(HomeIntent.DeleteWordClicked(it)) },
                 )
-                status.content.setCategoryLaunch?.let { launch ->
+                status.content.editWordLaunch?.let { launch ->
                     key(launch.wordId) {
-                        SetCategorySheet(
+                        EditWordSheet(
                             launch = launch,
-                            onDismiss = { viewModel.sendIntent(HomeIntent.SetCategoryDismissed) },
-                            onSaved = { _, _, _ ->
-                                viewModel.sendIntent(HomeIntent.SetCategoryDismissed)
-                            },
+                            onDismiss = { viewModel.sendIntent(HomeIntent.EditWordDismissed) },
+                            onSaved = { viewModel.sendIntent(HomeIntent.EditWordDismissed) },
                         )
                     }
                 }

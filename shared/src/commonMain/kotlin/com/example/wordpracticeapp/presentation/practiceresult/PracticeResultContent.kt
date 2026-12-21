@@ -36,6 +36,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.wordPracti
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.practiceResultModeSubtitle
 import com.example.wordpracticeapp.presentation.i18n.practiceResultPercentLabel
+import com.example.wordpracticeapp.presentation.i18n.practiceResultScoreTotalSuffixLabel
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_HEIGHT_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_WIDTH_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PracticePreviewTheme
@@ -184,7 +185,7 @@ private fun PracticeResultScoreHero(
                     style = WordPracticeTypography.practiceResultScoreCorrect,
                 )
                 Text(
-                    text = "/$totalCount",
+                    text = strings.practiceResultScoreTotalSuffixLabel(totalCount),
                     style = WordPracticeTypography.practiceResultScoreTotal,
                     modifier = Modifier.padding(bottom = WordPracticeSpacing.space1),
                 )

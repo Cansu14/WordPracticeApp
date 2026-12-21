@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,12 +32,10 @@ fun WordPracticeWordCardLoading(
 ) {
     val colors = WordPracticeTheme.colors
     val shape = RoundedCornerShape(WordPracticeRadii.wordCard)
-    val cardContentMinHeight =
-        WordPracticeDimens.homeWordCardMinHeight - WordPracticeDimens.wordCardVerticalPadding * 2
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = WordPracticeDimens.homeWordCardMinHeight)
+            .height(WordPracticeDimens.homeWordCardMinHeight)
             .wordCard()
             .clip(shape)
             .background(colors.invBg),
@@ -45,11 +43,12 @@ fun WordPracticeWordCardLoading(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .fillMaxHeight()
                 .padding(
                     start = WordPracticeSpacing.space5,
                     end = WordPracticeSpacing.space4,
                     top = WordPracticeDimens.wordCardVerticalPadding,
-                    bottom = WordPracticeDimens.wordCardVerticalPadding,
+                    bottom = WordPracticeDimens.wordCardBottomPadding,
                 ),
             horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space3),
             verticalAlignment = Alignment.Top,
@@ -73,7 +72,7 @@ fun WordPracticeWordCardLoading(
             }
             Column(
                 horizontalAlignment = Alignment.End,
-                modifier = Modifier.height(cardContentMinHeight),
+                modifier = Modifier.fillMaxHeight(),
             ) {
                 WordPracticeShimmerBone(
                     modifier = Modifier
@@ -82,10 +81,19 @@ fun WordPracticeWordCardLoading(
                     shape = RoundedCornerShape(WordPracticeRadii.chip),
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                WordPracticeShimmerBone(
-                    modifier = Modifier.size(WordPracticeDimens.wordCardDeleteCircleSize),
-                    shape = CircleShape,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                ) {
+                    WordPracticeShimmerBone(
+                        modifier = Modifier.size(WordPracticeDimens.wordCardMasteryRingSize),
+                        shape = CircleShape,
+                    )
+                    WordPracticeShimmerBone(
+                        modifier = Modifier.size(WordPracticeDimens.wordCardDeleteCircleSize),
+                        shape = CircleShape,
+                    )
+                }
             }
         }
     }

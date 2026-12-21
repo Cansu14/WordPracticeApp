@@ -112,11 +112,13 @@ fun HomeContent(
                             val deleting = content.deletingWordIds.contains(word.id)
                             val cardEnabled = !deleting &&
                                 !content.wotdToggleInFlight &&
-                                content.setCategoryLaunch == null
+                                !content.overlayBlocksWordActions
                             WordPracticeWordCard(
                                 term = word.term,
                                 translation = strings.wordTranslationDisplay(word.translation),
                                 categoryName = word.categoryName,
+                                note = word.note,
+                                masteryScore = word.masteryScore,
                                 deleteContentDescription = strings.homeDeleteWordLabel,
                                 deleteEnabled = cardEnabled,
                                 deleteInFlight = deleting,
@@ -417,9 +419,10 @@ internal fun previewHomeReadyContent(): HomeReadyContent = HomeReadyContent(
     wordOfTheDayTranslation = "şans eseri güzel keşif",
     wotdInMyWords = false,
     recentWords = listOf(
-        HomeRecentWord("1", "Ephemeral", "geçici", "Time"),
-        HomeRecentWord("2", "Resilient", "dirençli", "Personality"),
-        HomeRecentWord("3", "Meticulous", "titiz", "Personality"),
-        HomeRecentWord("4", "Eloquent", "belagatli", "Communication"),
+        HomeRecentWord("1", "Ephemeral", "geçici", "Time", note = "seen in article", masteryScore = 12.0),
+        HomeRecentWord("2", "Resilient", "dirençli", "Personality", masteryScore = 48.0),
+        HomeRecentWord("3", "Meticulous", "titiz", "Personality", masteryScore = 82.0),
+        HomeRecentWord("4", "Eloquent", "belagatli", "Communication", masteryScore = 0.0),
+        HomeRecentWord("5", "Candid", "açık sözlü", "Communication", masteryScore = 35.0),
     ),
 )

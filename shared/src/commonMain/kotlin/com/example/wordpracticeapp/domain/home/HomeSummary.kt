@@ -20,5 +20,7 @@ data class UserWordCard(
     val translation: String,
     val categoryId: String? = null,
     val categoryName: String?,
+    val note: String? = null,
+    val masteryScore: Double = 0.0,
     val sourcePoolWordId: String? = null,
 )

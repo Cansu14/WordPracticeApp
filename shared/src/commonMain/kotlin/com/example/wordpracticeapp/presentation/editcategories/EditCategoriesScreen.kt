@@ -63,9 +63,20 @@ fun EditCategoriesScreen(
                     content = status.content,
                     onBackClick = { viewModel.sendIntent(EditCategoriesIntent.BackClicked) },
                     onAddCategoryClick = { viewModel.sendIntent(EditCategoriesIntent.AddCategoryClicked) },
+                    onCategoryClick = { viewModel.sendIntent(EditCategoriesIntent.CategoryClicked(it)) },
                     onDeleteCategoryClick = { viewModel.sendIntent(EditCategoriesIntent.DeleteCategoryClicked(it)) },
                     modifier = Modifier.fillMaxSize(),
                 )
+                if (status.content.editCategoryVisible) {
+                    EditCategoryNameDialog(
+                        draft = status.content.editCategoryDraft,
+                        saving = status.content.editCategorySaving,
+                        error = status.content.editCategoryError,
+                        onDraftChange = { viewModel.sendIntent(EditCategoriesIntent.EditCategoryChanged(it)) },
+                        onSave = { viewModel.sendIntent(EditCategoriesIntent.EditCategorySaveClicked) },
+                        onDismiss = { viewModel.sendIntent(EditCategoriesIntent.EditCategoryDismissed) },
+                    )
+                }
                 if (addCategorySheetMounted) {
                     AddCategorySheet(
                         visible = status.content.addCategorySheetOpen,

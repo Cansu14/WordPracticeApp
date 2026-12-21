@@ -10,6 +10,7 @@ import com.example.wordpracticeapp.domain.language.UiLanguage
 import com.example.wordpracticeapp.domain.language.UiLanguageRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -139,6 +140,8 @@ class RegisterViewModelTest {
         }
 
         override suspend fun hasActiveSession(): Boolean = false
+
+        override fun observeBecameAuthenticated() = emptyFlow<Unit>()
 
         override suspend fun signOut() = Unit
     }

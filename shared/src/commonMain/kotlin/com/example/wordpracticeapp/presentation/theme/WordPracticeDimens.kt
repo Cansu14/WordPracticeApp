@@ -71,6 +71,10 @@ object WordPracticeDimens {
     val homePracticeCardPadding = 18.dp
     val homeWordCardMinHeight = 96.dp
     val wordCardVerticalPadding = WordPracticeSpacing.space3
+    /** Slightly tighter under the delete control than the top inset. */
+    val wordCardBottomPadding = WordPracticeSpacing.space2
+    val wordCardDeleteTouchSize = 40.dp
+    val wordCardMasteryRingStroke = 3.dp
     val homeLoadingWotdMinHeight = 196.dp
     val homeLoadingBoneHeightSm = 12.dp
     val homeLoadingBoneHeightMd = 18.dp
@@ -117,6 +121,13 @@ object WordPracticeDimens {
     val setCategoryLoadingChipWidthLong = 120.dp
     val setCategoryLoadingCancelLabelWidth = 56.dp
     val setCategoryLoadingTitleWidth = 128.dp
+    val editWordSheetMaxHeight = 440.dp
+    val editWordSheetBottomPadding = WordPracticeSpacing.space1
+    val editWordNotesBottomGap = WordPracticeSpacing.space5
+    val editWordSaveTopGap = WordPracticeSpacing.space2
+    val editWordCancelHeight = 32.dp
+    val editWordLoadingTitleWidth = 140.dp
+    val editWordLoadingSectionLabelWidth = 88.dp
     val wordsLoadingScreenTitleWidth = 72.dp
     val addWordLoadingScreenTitleWidth = 128.dp
     val editCategoriesLoadingTitleWidth = 168.dp
@@ -154,6 +165,7 @@ object WordPracticeDimens {
     /** Default diameter for [WordPracticeCircleIconButton] fill. */
     val circleIconButtonSize = 36.dp
     val wordCardDeleteCircleSize = 34.dp
+    val wordCardMasteryRingSize = wordCardDeleteCircleSize
     /** Stack header back — enlarged touch target and circle. */
     val screenBackButtonTouchSize = 52.dp
     val screenBackButtonSize = 44.dp
@@ -303,6 +315,4 @@ object WordPracticeDimens {
     /** Centered finish dialog card side inset. */
     val practiceResultDialogHorizontalMargin = WordPracticeSpacing.space5
     val practiceResultDialogRingSize = 80.dp
-    const val PRACTICE_MC_PAGE_SIZE = 5
-    const val PRACTICE_CARD_ONLY_PAGE_SIZE = 5
 }

@@ -53,6 +53,8 @@ class SupabaseWordsRepository(
                     translation = row.translation,
                     categoryId = row.categoryId,
                     categoryName = row.categoryId?.let { categoryNameById[it] },
+                    note = row.note?.takeIf { it.isNotBlank() },
+                    masteryScore = row.masteryScore.coerceIn(0.0, 100.0),
                 )
             }
         return WordsLibrary(words = words, categories = categories)
@@ -74,6 +76,7 @@ class SupabaseWordsRepository(
         translation: String?,
         categoryId: String?,
         sourcePoolWordId: String?,
+        note: String?,
     ): CreatedUserWord {
         val userId = client.auth.currentUserOrNull()?.id ?: error("Not authenticated")
         val inserted = client.postgrest.from(USER_WORDS_TABLE).insert(
@@ -83,6 +86,7 @@ class SupabaseWordsRepository(
                 translation = translation?.trim().orEmpty(),
                 categoryId = categoryId,
                 sourcePoolWordId = sourcePoolWordId,
+                note = note?.trim()?.takeIf { it.isNotEmpty() },
             ),
         ) {
             select(Columns.list("id", "term", "translation", "category_id"))

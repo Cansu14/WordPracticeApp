@@ -141,7 +141,7 @@ class HomeReducerTest {
     }
 
     @Test
-    fun wordCardClicked_opensSetCategorySheet() {
+    fun wordCardClicked_opensEditWordSheet() {
         val (next, _) = reducer.reduce(
             HomeState(
                 status = HomeStatus.Ready(
@@ -153,6 +153,7 @@ class HomeReducerTest {
                                 translation = "merhaba",
                                 categoryName = "Time",
                                 categoryId = "cat-time",
+                                note = "say often",
                                 sourcePoolWordId = null,
                             ),
                         ),
@@ -162,9 +163,10 @@ class HomeReducerTest {
             HomeIntent.WordCardClicked("w1"),
         )
         val ready = next.status as HomeStatus.Ready
-        val launch = ready.content.setCategoryLaunch
+        val launch = ready.content.editWordLaunch
         assertEquals("w1", launch?.wordId)
         assertEquals("cat-time", launch?.categoryId)
+        assertEquals("say often", launch?.note)
     }
 
     private fun previewReady() = HomeReadyContent(

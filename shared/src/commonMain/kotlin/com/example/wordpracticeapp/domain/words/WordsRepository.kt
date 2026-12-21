@@ -15,5 +15,6 @@ interface WordsRepository {
         translation: String?,
         categoryId: String?,
         sourcePoolWordId: String?,
+        note: String? = null,
     ): CreatedUserWord
 }

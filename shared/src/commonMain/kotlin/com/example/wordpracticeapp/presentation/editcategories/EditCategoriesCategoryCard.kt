@@ -2,6 +2,8 @@ package com.example.wordpracticeapp.presentation.editcategories
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,8 +15,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeCircleIconButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeTrashIcon
@@ -34,12 +38,14 @@ internal fun EditCategoriesCategoryCard(
     deleteContentDescription: String,
     deleteEnabled: Boolean,
     deleteInFlight: Boolean,
+    onCategoryClick: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
     val colors = WordPracticeTheme.colors
     val shape = RoundedCornerShape(WordPracticeRadii.editCategoriesCard)
+    val cardInteraction = remember { MutableInteractionSource() }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -51,6 +57,13 @@ internal fun EditCategoriesCategoryCard(
                 width = WordPracticeDimens.fieldBorderWidth,
                 color = colors.border,
                 shape = shape,
+            )
+            .clickable(
+                interactionSource = cardInteraction,
+                indication = null,
+                enabled = !deleteInFlight,
+                role = Role.Button,
+                onClick = onCategoryClick,
             )
             .padding(
                 start = WordPracticeSpacing.space5,

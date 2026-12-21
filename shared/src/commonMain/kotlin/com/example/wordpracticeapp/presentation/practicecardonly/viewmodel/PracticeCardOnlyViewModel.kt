@@ -24,7 +24,19 @@ class PracticeCardOnlyViewModel(
                 loadDeck()
             }
 
-            PracticeCardOnlyIntent.FinishClicked -> finishPractice()
+            PracticeCardOnlyIntent.FinishClicked -> {
+                super.sendIntent(event)
+                // Guard: only submit when the user has reached the last page.
+                val ready = state.value.status as? PracticeCardOnlyStatus.Ready ?: return
+                if (!ready.content.isLastPage()) return
+                viewModelScope.launch {
+                    val result = PracticeSessionResult.CardOnlySummary(
+                        cardsPracticed = ready.content.cards.size,
+                    )
+                    runCatching { finishPracticeSession(result).first() }
+                        .onSuccess { sendIntent(PracticeCardOnlyIntent.ResultSaveSucceeded) }
+                }
+            }
 
             else -> super.sendIntent(event)
         }
@@ -43,19 +55,6 @@ class PracticeCardOnlyViewModel(
                 .onFailure {
                     sendIntent(PracticeCardOnlyIntent.DeckLoadFailed(PracticeGameplayError.LoadFailed))
                 }
-        }
-    }
-
-    private fun finishPractice() {
-        val ready = state.value.status as? PracticeCardOnlyStatus.Ready ?: return
-        if (!ready.content.isLastPage()) return
-        super.sendIntent(PracticeCardOnlyIntent.FinishClicked)
-        viewModelScope.launch {
-            val result = PracticeSessionResult.CardOnlySummary(
-                cardsPracticed = ready.content.cards.size,
-            )
-            runCatching { finishPracticeSession(result).first() }
-                .onSuccess { sendIntent(PracticeCardOnlyIntent.ResultSaveSucceeded) }
         }
     }
 }

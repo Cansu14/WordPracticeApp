@@ -66,19 +66,25 @@ class HomeViewModel(
     override fun sendIntent(event: HomeIntent) {
         when (event) {
             HomeIntent.WotdActionClicked -> {
-                val ready = state.value.status as? HomeStatus.Ready ?: return
-                if (ready.content.wotdToggleInFlight) return
-                cancelActionErrorDismiss()
+                // Reducer no-ops if wotdToggleInFlight; use before/after to detect real transition.
+                val beforeInFlight = (state.value.status as? HomeStatus.Ready)?.content?.wotdToggleInFlight == true
                 super.sendIntent(event)
-                toggleWotd()
+                val afterInFlight = (state.value.status as? HomeStatus.Ready)?.content?.wotdToggleInFlight == true
+                if (!beforeInFlight && afterInFlight) {
+                    cancelActionErrorDismiss()
+                    toggleWotd()
+                }
             }
 
             is HomeIntent.DeleteWordClicked -> {
-                val ready = state.value.status as? HomeStatus.Ready ?: return
-                if (ready.content.deletingWordIds.contains(event.wordId)) return
-                cancelActionErrorDismiss()
+                // Reducer no-ops if wordId already deleting; use before/after to detect real enqueue.
+                val before = (state.value.status as? HomeStatus.Ready)?.content?.deletingWordIds.orEmpty()
                 super.sendIntent(event)
-                deleteWord(event.wordId)
+                val after = (state.value.status as? HomeStatus.Ready)?.content?.deletingWordIds.orEmpty()
+                if (event.wordId in after && event.wordId !in before) {
+                    cancelActionErrorDismiss()
+                    deleteWord(event.wordId)
+                }
             }
 
             else -> {
@@ -152,7 +158,6 @@ class HomeViewModel(
             syncPracticeNotifications(
                 SyncPracticeNotificationsParams(
                     enabled = enabled,
-                    wotdTerm = summary.wordOfTheDay.term,
                     dailyPracticeCount = summary.dailyPracticeCount,
                     dailyGoal = DailyPracticeGoal.TARGET_SESSIONS,
                     copy = uiStrings(language).practiceNotificationCopy(),

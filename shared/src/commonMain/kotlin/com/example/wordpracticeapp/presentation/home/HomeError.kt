@@ -1,23 +1,13 @@
 package com.example.wordpracticeapp.presentation.home
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.home.HomeLoadError
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeUnknownErrorContent
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeMainTabErrorScreen
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.homeLoadErrorMessage
-import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
-import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @Composable
@@ -26,32 +16,13 @@ fun HomeError(
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalUiStrings.current
-    val colors = WordPracticeTheme.colors
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(colors.bg)
-            .padding(
-                top = screenHeaderTop(WordPracticeDimens.homeHeaderTop),
-                start = WordPracticeDimens.screenHorizontal,
-                end = WordPracticeDimens.screenHorizontal,
-            ),
-    ) {
-        Text(
-            text = strings.homeHeadline,
-            style = WordPracticeTypography.loginTitle,
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            contentAlignment = Alignment.Center,
-        ) {
-            WordPracticeUnknownErrorContent(
-                message = strings.homeLoadErrorMessage(error),
-            )
-        }
-    }
+    WordPracticeMainTabErrorScreen(
+        title = strings.homeHeadline,
+        message = strings.homeLoadErrorMessage(error),
+        titleStyle = WordPracticeTypography.loginTitle,
+        headerTop = WordPracticeDimens.homeHeaderTop,
+        modifier = modifier,
+    )
 }
 
 @Preview(

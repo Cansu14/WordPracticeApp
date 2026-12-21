@@ -8,10 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.editword.EditWordSheet
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsEffect
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsIntent
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsStatus
-import com.example.wordpracticeapp.presentation.setcategory.SetCategorySheet
 import com.example.wordpracticeapp.presentation.words.viewmodel.WordsViewModel
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
@@ -53,14 +53,12 @@ fun WordsScreen(
                     onAddWordClick = { viewModel.sendIntent(WordsIntent.AddWordClicked) },
                     onEditCategoriesClick = { viewModel.sendIntent(WordsIntent.EditCategoriesClicked) },
                 )
-                status.content.setCategoryLaunch?.let { launch ->
+                status.content.editWordLaunch?.let { launch ->
                     key(launch.wordId) {
-                        SetCategorySheet(
+                        EditWordSheet(
                             launch = launch,
-                            onDismiss = { viewModel.sendIntent(WordsIntent.SetCategoryDismissed) },
-                            onSaved = { _, _, _ ->
-                                viewModel.sendIntent(WordsIntent.SetCategoryDismissed)
-                            },
+                            onDismiss = { viewModel.sendIntent(WordsIntent.EditWordDismissed) },
+                            onSaved = { viewModel.sendIntent(WordsIntent.EditWordDismissed) },
                         )
                     }
                 }

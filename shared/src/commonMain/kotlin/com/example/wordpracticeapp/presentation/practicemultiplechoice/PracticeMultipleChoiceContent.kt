@@ -36,6 +36,7 @@ import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.pageQuestions
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.progressCurrent
 import com.example.wordpracticeapp.presentation.root.screenHeaderTop
+import com.example.wordpracticeapp.domain.practice.PRACTICE_MC_PAGE_SIZE
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.wordCard
@@ -87,7 +88,7 @@ fun PracticeMultipleChoiceContent(
             verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space4),
         ) {
             pageQuestions.forEachIndexed { offset, question ->
-                val displayIndex = content.pageIndex * WordPracticeDimens.PRACTICE_MC_PAGE_SIZE + offset + 1
+                val displayIndex = content.pageIndex * PRACTICE_MC_PAGE_SIZE + offset + 1
                 PracticeMultipleChoiceQuestionCard(
                     displayIndex = displayIndex,
                     question = question,

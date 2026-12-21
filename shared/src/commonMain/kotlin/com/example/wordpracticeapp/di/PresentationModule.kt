@@ -8,9 +8,9 @@ import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterReduc
 import com.example.wordpracticeapp.presentation.register.viewmodel.RegisterViewModel
 import com.example.wordpracticeapp.presentation.addcategory.viewmodel.AddCategoryReducer
 import com.example.wordpracticeapp.presentation.addcategory.viewmodel.AddCategoryViewModel
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryReducer
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryViewModel
+import com.example.wordpracticeapp.presentation.editword.viewmodel.EditWordLaunch
+import com.example.wordpracticeapp.presentation.editword.viewmodel.EditWordReducer
+import com.example.wordpracticeapp.presentation.editword.viewmodel.EditWordViewModel
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordReducer
 import com.example.wordpracticeapp.presentation.addword.viewmodel.AddWordViewModel
 import com.example.wordpracticeapp.presentation.editcategories.viewmodel.EditCategoriesReducer
@@ -106,6 +106,7 @@ val presentationModule = module {
         EditCategoriesViewModel(
             loadEditCategories = get(),
             deleteUserCategory = get(),
+            updateCategoryName = get(),
             notifyUserWordsChanged = get(),
             reducer = get(),
         )
@@ -183,12 +184,13 @@ val presentationModule = module {
             reducer = get(),
         )
     }
-    factory { SetCategoryReducer() }
-    viewModel { (launch: SetCategoryLaunch) ->
-        SetCategoryViewModel(
+    factory { EditWordReducer() }
+    viewModel { (launch: EditWordLaunch) ->
+        EditWordViewModel(
             launch = launch,
             listCategories = get(),
             updateWordCategory = get(),
+            updateWordNote = get(),
             notifyUserWordsChanged = get(),
             reducer = get(),
         )

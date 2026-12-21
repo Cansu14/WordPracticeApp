@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.home.HomeLoadError
 import com.example.wordpracticeapp.domain.home.HomeSummary
+
 @Immutable
 sealed class HomeIntent : Reducer.Intent {
     data object Opened : HomeIntent()
@@ -28,5 +29,5 @@ sealed class HomeIntent : Reducer.Intent {
 
     data class WordCardClicked(val wordId: String) : HomeIntent()
 
-    data object SetCategoryDismissed : HomeIntent()
+    data object EditWordDismissed : HomeIntent()
 }

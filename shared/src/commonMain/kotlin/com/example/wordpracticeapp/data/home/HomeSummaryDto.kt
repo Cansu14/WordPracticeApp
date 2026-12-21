@@ -28,6 +28,8 @@ internal data class UserWordDto(
     val translation: String,
     @SerialName("category_id") val categoryId: String? = null,
     @SerialName("category_name") val categoryName: String? = null,
+    val note: String? = null,
+    @SerialName("mastery_score") val masteryScore: Double = 0.0,
     @SerialName("source_pool_word_id") val sourcePoolWordId: String? = null,
     @SerialName("created_at") val createdAt: String? = null,
 )
@@ -50,6 +52,8 @@ internal fun HomeSummaryDto.toDomain() = com.example.wordpracticeapp.domain.home
                 translation = word.translation,
                 categoryId = word.categoryId,
                 categoryName = word.categoryName,
+                note = word.note?.takeIf { it.isNotBlank() },
+                masteryScore = word.masteryScore.coerceIn(0.0, 100.0),
                 sourcePoolWordId = word.sourcePoolWordId,
             )
         },

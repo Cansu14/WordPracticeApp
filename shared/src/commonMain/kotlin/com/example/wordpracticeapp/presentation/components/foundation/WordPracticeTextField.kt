@@ -52,6 +52,7 @@ fun WordPracticeTextField(
         isFocused -> colors.primary
         else -> colors.border
     }
+    val (fieldValue, onFieldValueChange) = rememberImeSafeTextFieldValue(value, onValueChange)
     Column(modifier = modifier.fillMaxWidth()) {
         if (label != null) {
             WordPracticeFieldLabel(
@@ -73,8 +74,8 @@ fun WordPracticeTextField(
                 )
             }
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
+                value = fieldValue,
+                onValueChange = onFieldValueChange,
                 enabled = enabled,
                 singleLine = singleLine,
                 textStyle = WordPracticeTypography.fieldInput.copy(color = colors.text1),
@@ -93,7 +94,7 @@ fun WordPracticeTextField(
                     .padding(horizontal = WordPracticeDimens.fieldHorizontalPadding),
                 decorationBox = { innerTextField ->
                     Box(contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty() && placeholder != null) {
+                        if (fieldValue.text.isEmpty() && placeholder != null) {
                             Text(
                                 text = placeholder,
                                 style = WordPracticeTypography.fieldInput,

@@ -35,6 +35,7 @@ fun EditCategoriesContent(
     content: EditCategoriesReadyContent,
     onBackClick: () -> Unit,
     onAddCategoryClick: () -> Unit,
+    onCategoryClick: (String) -> Unit,
     onDeleteCategoryClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -83,7 +84,9 @@ fun EditCategoriesContent(
                                 wordCount = category.wordCount,
                                 deleteContentDescription = strings.editCategoriesDeleteCategoryLabel,
                                 deleteInFlight = category.id in content.deletingCategoryIds,
-                                deleteEnabled = category.id !in content.deletingCategoryIds,
+                                deleteEnabled = category.id !in content.deletingCategoryIds &&
+                                    !content.editCategoryVisible,
+                                onCategoryClick = { onCategoryClick(category.id) },
                                 onDeleteClick = { onDeleteCategoryClick(category.id) },
                             )
                         }
@@ -147,6 +150,7 @@ private fun EditCategoriesContentPreviewLight() {
             ),
             onBackClick = {},
             onAddCategoryClick = {},
+            onCategoryClick = {},
             onDeleteCategoryClick = {},
         )
     }
@@ -171,6 +175,7 @@ private fun EditCategoriesContentPreviewDark() {
             ),
             onBackClick = {},
             onAddCategoryClick = {},
+            onCategoryClick = {},
             onDeleteCategoryClick = {},
         )
     }
@@ -195,6 +200,7 @@ private fun EditCategoriesContentDeleteErrorPreviewLight() {
             ),
             onBackClick = {},
             onAddCategoryClick = {},
+            onCategoryClick = {},
             onDeleteCategoryClick = {},
         )
     }

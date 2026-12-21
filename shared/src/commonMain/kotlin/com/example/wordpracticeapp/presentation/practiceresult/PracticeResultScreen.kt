@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordpracticeapp.domain.practice.PracticeSessionResult
+import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayErrorContent
 import com.example.wordpracticeapp.presentation.practiceresult.viewmodel.PracticeResultEffect
 import com.example.wordpracticeapp.presentation.practiceresult.viewmodel.PracticeResultIntent
 import com.example.wordpracticeapp.presentation.practiceresult.viewmodel.PracticeResultStatus
@@ -88,7 +89,7 @@ fun PracticeResultScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
 
-                is PracticeResultStatus.Error -> PracticeResultError(
+                is PracticeResultStatus.Error -> PracticeGameplayErrorContent(
                     error = status.error,
                     onBackClick = { viewModel.sendIntent(PracticeResultIntent.DoneClicked) },
                     onRetryClick = { viewModel.sendIntent(PracticeResultIntent.Opened) },

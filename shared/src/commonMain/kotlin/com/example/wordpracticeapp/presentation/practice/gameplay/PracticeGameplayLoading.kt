@@ -30,6 +30,8 @@ import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PRE
 import com.example.wordpracticeapp.presentation.practice.composable.PRACTICE_PREVIEW_WIDTH_DP
 import com.example.wordpracticeapp.presentation.practice.composable.PracticePreviewTheme
 import com.example.wordpracticeapp.presentation.root.screenHeaderTop
+import com.example.wordpracticeapp.domain.practice.PRACTICE_CARD_ONLY_PAGE_SIZE
+import com.example.wordpracticeapp.domain.practice.PRACTICE_MC_PAGE_SIZE
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
@@ -75,7 +77,7 @@ fun PracticeGameplayLoading(
                         PracticeGameplayHeaderLoading()
                         when (layout) {
                             PracticeGameplayLoadingLayout.MultipleChoice -> {
-                                repeat(WordPracticeDimens.PRACTICE_MC_PAGE_SIZE) {
+                                repeat(PRACTICE_MC_PAGE_SIZE) {
                                     WordPracticeGameplayQuestionCardLoading()
                                 }
                             }
@@ -83,7 +85,7 @@ fun PracticeGameplayLoading(
                                 WordPracticeGameplayWritingCardLoading()
                             }
                             PracticeGameplayLoadingLayout.CardOnly -> {
-                                repeat(WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE) {
+                                repeat(PRACTICE_CARD_ONLY_PAGE_SIZE) {
                                     WordPracticeGameplayCardOnlyCardLoading()
                                 }
                             }

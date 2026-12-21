@@ -20,6 +20,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -84,6 +85,8 @@ class AppRootViewModelTest {
                     sessionChecks += 1
                     return false
                 }
+
+                override fun observeBecameAuthenticated() = emptyFlow<Unit>()
 
                 override suspend fun signOut() = Unit
             },
@@ -157,6 +160,7 @@ class AppRootViewModelTest {
             hasActiveSession = HasActiveSessionUseCaseImpl(authRepository, testDispatcher),
             observeAuthSessionRestored = ObserveAuthSessionRestoredUseCaseImpl(
                 FakeAuthSessionRestoredNotifier(),
+                authRepository,
                 testDispatcher,
             ),
             getUiLanguage = GetUiLanguageUseCaseImpl(uiLanguageRepository, testDispatcher),
@@ -205,6 +209,8 @@ class AppRootViewModelTest {
         ): SignUpResult = error("unused")
 
         override suspend fun hasActiveSession(): Boolean = hasSession
+
+        override fun observeBecameAuthenticated() = emptyFlow<Unit>()
 
         override suspend fun signOut() = Unit
     }

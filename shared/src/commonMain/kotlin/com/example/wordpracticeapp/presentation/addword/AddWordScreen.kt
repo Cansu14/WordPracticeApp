@@ -71,6 +71,7 @@ fun AddWordScreen(
                     content = content,
                     onBackClick = { viewModel.sendIntent(AddWordIntent.BackClicked) },
                     onTermChange = { viewModel.sendIntent(AddWordIntent.TermChanged(it)) },
+                    onNoteChange = { viewModel.sendIntent(AddWordIntent.NoteChanged(it)) },
                     onCategoryToggle = { viewModel.sendIntent(AddWordIntent.CategoryToggled(it)) },
                     onAddCategoryClick = { viewModel.sendIntent(AddWordIntent.AddCategoryClicked) },
                     onSaveClick = { viewModel.sendIntent(AddWordIntent.SaveClicked) },

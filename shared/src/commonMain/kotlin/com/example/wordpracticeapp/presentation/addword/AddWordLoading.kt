@@ -19,21 +19,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.language.UiLanguage
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeLabeledFieldLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionStyle
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeLabeledFieldLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenTitleLoading
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScrollContentFade
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerChipLoading
-import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerLineLoading
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerHost
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeShimmerLineLoading
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.uiStrings
 import com.example.wordpracticeapp.presentation.root.screenHeaderTop
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeSpacing
 import com.example.wordpracticeapp.presentation.theme.WordPracticeTheme
-import com.example.wordpracticeapp.presentation.theme.WordPracticeTypography
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -47,47 +47,74 @@ fun AddWordLoading(
     val headerTop = screenHeaderTop(WordPracticeDimens.addWordHeaderTop)
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
+    val listFadeHeight = WordPracticeDimens.editCategoriesListFadeHeight
     WordPracticeShimmerHost {
         Box(
             modifier = modifier
                 .fillMaxSize()
                 .background(colors.bg),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = horizontal)
-                    .padding(top = scrollTopInset),
-            ) {
-                WordPracticeScreenTitleLoading(
-                    width = WordPracticeDimens.addWordLoadingScreenTitleWidth,
-                )
-                WordPracticeLabeledFieldLoading(
-                    modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
-                )
-                WordPracticeLabeledFieldLoading(
-                    modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
-                )
-                WordPracticeShimmerLineLoading(
-                    width = WordPracticeDimens.addWordLoadingLabelWidth,
-                    height = WordPracticeDimens.addWordLoadingLabelHeight,
-                    modifier = Modifier.padding(top = WordPracticeDimens.addWordCategorySectionTop),
-                )
-                FlowRow(
+            Column(modifier = Modifier.fillMaxSize()) {
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = WordPracticeDimens.labelFieldGap),
-                    horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
-                    verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                        .weight(1f)
+                        .fillMaxWidth(),
                 ) {
-                    WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthMedium)
-                    WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthLong)
-                    WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthShort)
-                    WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthLong)
-                    WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthMedium)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = horizontal)
+                            .padding(top = scrollTopInset),
+                    ) {
+                        WordPracticeScreenTitleLoading(
+                            width = WordPracticeDimens.addWordLoadingScreenTitleWidth,
+                        )
+                        WordPracticeLabeledFieldLoading(
+                            modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
+                        )
+                        WordPracticeLabeledFieldLoading(
+                            modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
+                        )
+                        WordPracticeShimmerLineLoading(
+                            width = WordPracticeDimens.addWordLoadingLabelWidth,
+                            height = WordPracticeDimens.addWordLoadingLabelHeight,
+                            modifier = Modifier.padding(top = WordPracticeDimens.addWordCategorySectionTop),
+                        )
+                        WordPracticeLabeledFieldLoading(
+                            modifier = Modifier.padding(top = WordPracticeDimens.labelFieldGap),
+                        )
+                        WordPracticeShimmerLineLoading(
+                            width = WordPracticeDimens.addWordLoadingLabelWidth,
+                            height = WordPracticeDimens.addWordLoadingLabelHeight,
+                            modifier = Modifier.padding(top = WordPracticeDimens.addWordCategorySectionTop),
+                        )
+                        FlowRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = WordPracticeDimens.labelFieldGap),
+                            horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                            verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                        ) {
+                            WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthMedium)
+                            WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthLong)
+                            WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthShort)
+                            WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthLong)
+                            WordPracticeShimmerChipLoading(WordPracticeDimens.addWordLoadingChipWidthMedium)
+                        }
+                        Spacer(
+                            Modifier.height(listFadeHeight + WordPracticeSpacing.space3),
+                        )
+                    }
+                    WordPracticeScrollContentFade(
+                        fadeColor = colors.bg,
+                        height = listFadeHeight,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                    )
                 }
-                Spacer(Modifier.height(WordPracticeDimens.addWordScrollBottomInset))
+                WordPracticeScreenBottomActionLoading(
+                    style = WordPracticeScreenBottomActionStyle.Primary,
+                )
             }
             WordPracticeScreenBackButton(
                 contentDescription = strings.navigateBackContentDescription,
@@ -97,12 +124,22 @@ fun AddWordLoading(
                     .padding(horizontal = horizontal)
                     .padding(top = headerTop),
             )
-            WordPracticeScreenBottomActionLoading(
-                style = WordPracticeScreenBottomActionStyle.Primary,
-                modifier = Modifier.align(Alignment.BottomCenter),
-            )
         }
     }
 }
 
-
+@Preview(
+    name = "Add word loading — light",
+    widthDp = 390,
+    heightDp = 844,
+    showBackground = true,
+    backgroundColor = 0xFFFFF7F2,
+)
+@Composable
+private fun AddWordLoadingPreviewLight() {
+    WordPracticeTheme {
+        CompositionLocalProvider(LocalUiStrings provides uiStrings(UiLanguage.English)) {
+            AddWordLoading(onBackClick = {})
+        }
+    }
+}

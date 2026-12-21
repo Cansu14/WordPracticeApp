@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayErrorContent
 import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingEffect
 import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingIntent
 import com.example.wordpracticeapp.presentation.practicewriting.viewmodel.PracticeWritingStatus
@@ -43,7 +44,7 @@ fun PracticeWritingScreen(
             modifier = modifier.fillMaxSize(),
         )
 
-        is PracticeWritingStatus.Error -> PracticeWritingError(
+        is PracticeWritingStatus.Error -> PracticeGameplayErrorContent(
             error = status.error,
             onBackClick = onBackClick,
             onRetryClick = { viewModel.sendIntent(PracticeWritingIntent.Opened) },

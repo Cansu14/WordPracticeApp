@@ -6,6 +6,9 @@ interface HomeRepository {
     /** Demo seed only — not part of routine refresh (avoids re-adding removed words). */
     suspend fun ensureDemoPreviewData()
 
+    /** Ensures and returns WOTD for a UTC practice date (`YYYY-MM-DD`). */
+    suspend fun getWordOfTheDay(practiceDate: String): WordOfTheDay
+
     suspend fun addTodayWotdToMyWords()
 
     suspend fun removeTodayWotdFromMyWords()

@@ -17,8 +17,10 @@ import com.example.wordpracticeapp.domain.language.GetUiLanguageUseCaseImpl
 import com.example.wordpracticeapp.domain.editcategories.CreateUserCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.editcategories.DeleteUserCategoryUseCaseImpl
 import com.example.wordpracticeapp.domain.editcategories.LoadEditCategoriesUseCaseImpl
+import com.example.wordpracticeapp.domain.editcategories.UpdateCategoryNameUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.ListUserCategoriesUseCaseImpl
 import com.example.wordpracticeapp.domain.setcategory.UpdateWordCategoryUseCaseImpl
+import com.example.wordpracticeapp.domain.setnote.UpdateWordNoteUseCaseImpl
 import com.example.wordpracticeapp.domain.library.NotifyUserWordsChangedUseCaseImpl
 import com.example.wordpracticeapp.domain.library.ObserveUserWordsChangesUseCaseImpl
 import com.example.wordpracticeapp.domain.addword.CreateUserWordUseCaseImpl
@@ -51,9 +53,9 @@ val domainModule = module {
     factory { SaveUiLanguageUseCaseImpl(get()) }
     factory { GetNotificationPreferencesUseCaseImpl(get()) }
     factory { SetNotificationPreferencesUseCaseImpl(get()) }
-    factory { SyncPracticeNotificationsUseCaseImpl(get()) }
+    factory { SyncPracticeNotificationsUseCaseImpl(get(), get()) }
     factory { HasActiveSessionUseCaseImpl(get()) }
-    factory { ObserveAuthSessionRestoredUseCaseImpl(get()) }
+    factory { ObserveAuthSessionRestoredUseCaseImpl(get(), get()) }
     factory { SignInUseCaseImpl(get()) }
     factory { SignOutUseCaseImpl(get(), get()) }
     factory { SignUpUseCaseImpl(get(), get()) }
@@ -67,7 +69,9 @@ val domainModule = module {
     factory { LoadEditCategoriesUseCaseImpl(get()) }
     factory { CreateUserCategoryUseCaseImpl(get()) }
     factory { DeleteUserCategoryUseCaseImpl(get()) }
+    factory { UpdateCategoryNameUseCaseImpl(get()) }
     factory { UpdateWordCategoryUseCaseImpl(get()) }
+    factory { UpdateWordNoteUseCaseImpl(get()) }
     factory { GetLibraryCategoriesUseCaseImpl(get()) }
     factory { GetWordsLibraryUseCaseImpl(get()) }
     factory { CreateUserWordUseCaseImpl(get()) }
@@ -85,6 +89,6 @@ val domainModule = module {
     factory { GetPendingPracticeResultUseCaseImpl(get()) }
     factory { SavePendingPracticeResultUseCaseImpl(get()) }
     factory { FinishPracticeSessionUseCaseImpl(get(), get(), get()) }
-    factory { RecordPracticeAnswersUseCaseImpl(get(), get()) }
+    factory { RecordPracticeAnswersUseCaseImpl(get(), get(), get(), get()) }
     factory { ObservePracticeStatsChangesUseCaseImpl(get()) }
 }

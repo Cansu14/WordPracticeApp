@@ -13,6 +13,8 @@ sealed class AddWordIntent : Reducer.Intent {
 
     data class TermChanged(val value: String) : AddWordIntent()
 
+    data class NoteChanged(val value: String) : AddWordIntent()
+
     data class TranslationPreviewLoading(val forTerm: String) : AddWordIntent()
 
     data class TranslationPreviewResolved(

@@ -17,6 +17,11 @@ data class EditCategoriesReadyContent(
     val categories: List<EditCategoryRow>,
     val deletingCategoryIds: Set<String> = emptySet(),
     val addCategorySheetOpen: Boolean = false,
+    val editCategoryVisible: Boolean = false,
+    val editCategoryId: String? = null,
+    val editCategoryDraft: String = "",
+    val editCategorySaving: Boolean = false,
+    val editCategoryError: EditCategoryNameError? = null,
     val actionError: WordActionError? = null,
 )
 
@@ -26,3 +31,9 @@ data class EditCategoryRow(
     val name: String,
     val wordCount: Int,
 )
+
+enum class EditCategoryNameError {
+    Empty,
+    Duplicate,
+    SaveFailed,
+}

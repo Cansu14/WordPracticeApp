@@ -2,14 +2,15 @@ package com.example.wordpracticeapp.presentation.practicewriting.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.example.wordpracticeapp.common.base.BaseViewModel
+import com.example.wordpracticeapp.domain.mastery.WordMasteryGrade
 import com.example.wordpracticeapp.domain.practice.FinishPracticeSessionUseCaseImpl
 import com.example.wordpracticeapp.domain.practice.GetPendingPracticeDeckUseCaseImpl
+import com.example.wordpracticeapp.domain.practice.PracticeAnswerOutcome
 import com.example.wordpracticeapp.domain.practice.PracticeChallengeMode
 import com.example.wordpracticeapp.domain.practice.RecordPracticeAnswersParams
 import com.example.wordpracticeapp.domain.practice.RecordPracticeAnswersUseCaseImpl
-import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeAnswerOutcome
+import com.example.wordpracticeapp.domain.practice.scoredPracticeResult
 import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayError
-import com.example.wordpracticeapp.presentation.practice.gameplay.scoredPracticeResult
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -31,22 +32,27 @@ class PracticeWritingViewModel(
 
             PracticeWritingIntent.CheckClicked -> {
                 val before = state.value.status as? PracticeWritingStatus.Ready
-                if (before?.content?.graded == true || before?.content?.usedFullHint == true) {
-                    return
-                }
                 super.sendIntent(event)
-                recordCheckedAnswer()
+                val after = state.value.status as? PracticeWritingStatus.Ready
+                // Reducer no-ops if already graded; only record when grading happened now.
+                if (before?.content?.graded != true && after?.content?.graded == true) {
+                    recordCheckedAnswer()
+                }
             }
 
             PracticeWritingIntent.NextClicked -> {
-                val ready = state.value.status as? PracticeWritingStatus.Ready
-                val finishAfter = ready?.content?.isLastQuestion == true &&
-                    (ready.content.graded || ready.content.usedFullHint)
+                val before = state.value.status as? PracticeWritingStatus.Ready
+                val shouldFinish = before != null &&
+                    before.content.isLastQuestion &&
+                    (before.content.graded || before.content.usedFullHint)
                 super.sendIntent(event)
-                if (finishAfter) finishPractice()
+                if (shouldFinish) sendIntent(PracticeWritingIntent.FinishClicked)
             }
 
-            PracticeWritingIntent.FinishClicked -> finishPractice()
+            PracticeWritingIntent.FinishClicked -> {
+                super.sendIntent(event)
+                doFinishPracticeAsync()
+            }
 
             else -> super.sendIntent(event)
         }
@@ -74,23 +80,32 @@ class PracticeWritingViewModel(
         val outcome = ready.content.latestOutcome() ?: return
         val correct = if (outcome == PracticeAnswerOutcome.Correct) 1 else 0
         val wrong = if (outcome == PracticeAnswerOutcome.Wrong) 1 else 0
+        val masteryGrades = when (outcome) {
+            PracticeAnswerOutcome.Correct -> listOf(
+                WordMasteryGrade(ready.content.currentQuestion.wordId, correct = true),
+            )
+            PracticeAnswerOutcome.Wrong -> listOf(
+                WordMasteryGrade(ready.content.currentQuestion.wordId, correct = false),
+            )
+            PracticeAnswerOutcome.NotAnswered -> emptyList()
+        }
         viewModelScope.launch {
             runCatching {
                 recordPracticeAnswers(
                     RecordPracticeAnswersParams(
                         correctCount = correct,
                         wrongCount = wrong,
+                        masteryGrades = masteryGrades,
                     ),
                 ).first()
             }
         }
     }
 
-    private fun finishPractice() {
+    private fun doFinishPracticeAsync() {
         val ready = state.value.status as? PracticeWritingStatus.Ready ?: return
-        super.sendIntent(PracticeWritingIntent.FinishClicked)
         viewModelScope.launch {
-            val content = (state.value.status as? PracticeWritingStatus.Ready)?.content ?: ready.content
+            val content = ready.content
             val outcomes = buildList {
                 addAll(content.outcomes)
                 repeat((content.questions.size - content.outcomes.size).coerceAtLeast(0)) {

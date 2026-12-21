@@ -54,6 +54,28 @@ class SupabaseEditCategoriesRepository(
         )
     }
 
+    override suspend fun updateCategoryName(categoryId: String, name: String): UserCategoryWithWordCount {
+        val trimmed = name.trim()
+        val updated = client.postgrest.from(USER_CATEGORIES_TABLE).update(
+            update = {
+                set("name", trimmed)
+            },
+            request = {
+                filter {
+                    eq("id", categoryId)
+                }
+                select(Columns.list("id", "name"))
+            },
+        ).decodeList<UserCategoryDto>()
+        val row = updated.firstOrNull()
+            ?: error("user_categories update matched 0 rows for id=$categoryId")
+        return UserCategoryWithWordCount(
+            id = row.id,
+            name = row.name,
+            wordCount = 0,
+        )
+    }
+
     override suspend fun deleteCategory(categoryId: String) {
         val deleted = client.postgrest.from(USER_CATEGORIES_TABLE).delete {
             filter {

@@ -31,6 +31,5 @@ sealed class WordsIntent : Reducer.Intent {
 
     data class WordCardClicked(val wordId: String) : WordsIntent()
 
-    data object SetCategoryDismissed : WordsIntent()
-
+    data object EditWordDismissed : WordsIntent()
 }

@@ -20,11 +20,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,16 +28,15 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordpracticeapp.domain.practice.PracticeChallengeMode
 import com.example.wordpracticeapp.domain.practice.PracticeLanguageDirection
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeProfileCheckIcon
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeProfileCrossIcon
+import com.example.wordpracticeapp.presentation.components.foundation.rememberImeSafeTextFieldValue
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.practiceChallengeModeLabel
 import com.example.wordpracticeapp.presentation.i18n.practiceGameplayProgressLabel
@@ -127,14 +122,11 @@ fun PracticeWritingContent(
                         correct = true,
                     )
                 }
-                // Full hint reveal: Correct look, scored as Not answered.
+                // Full hint: locked gray field; scored as Not answered (no mastery).
                 content.graded &&
                     outcome == PracticeAnswerOutcome.NotAnswered &&
                     content.usedFullHint -> {
-                    PracticeWritingFeedbackField(
-                        value = content.typedAnswer,
-                        correct = true,
-                    )
+                    PracticeWritingHintLockedField(value = content.typedAnswer)
                 }
                 content.graded && outcome == PracticeAnswerOutcome.Wrong -> {
                     Column(
@@ -240,15 +232,7 @@ private fun PracticeWritingAnswerField(
     val shape = RoundedCornerShape(WordPracticeRadii.lg)
     val interactionSource = remember { MutableInteractionSource() }
     val answerTextStyle = WordPracticeTypography.fieldInput
-    // Keep TextFieldValue locally so IME composition (ı, ü, ş, …) is not dropped on each MVI update.
-    var fieldValue by remember {
-        mutableStateOf(TextFieldValue(text = value, selection = TextRange(value.length)))
-    }
-    LaunchedEffect(value) {
-        if (value != fieldValue.text) {
-            fieldValue = TextFieldValue(text = value, selection = TextRange(value.length))
-        }
-    }
+    val (fieldValue, onFieldValueChange) = rememberImeSafeTextFieldValue(value, onValueChange)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -277,10 +261,7 @@ private fun PracticeWritingAnswerField(
                 }
                 BasicTextField(
                     value = fieldValue,
-                    onValueChange = { next ->
-                        fieldValue = next
-                        onValueChange(next.text)
-                    },
+                    onValueChange = onFieldValueChange,
                     singleLine = true,
                     textStyle = answerTextStyle.copy(color = colors.text1),
                     cursorBrush = SolidColor(colors.primary),
@@ -319,6 +300,32 @@ private fun PracticeWritingAnswerField(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun PracticeWritingHintLockedField(value: String) {
+    val strings = LocalUiStrings.current
+    val colors = WordPracticeTheme.colors
+    val shape = RoundedCornerShape(WordPracticeRadii.lg)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.surfaceAlt, shape)
+            .border(WordPracticeDimens.fieldBorderWidth, colors.border, shape)
+            .padding(WordPracticeSpacing.space4),
+        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+    ) {
+        Text(
+            text = strings.practiceGameplayYourAnswerEyebrow,
+            style = WordPracticeTypography.homeWotdEyebrow,
+            color = colors.text3,
+        )
+        Text(
+            text = value,
+            style = WordPracticeTypography.homeSectionTitle,
+            color = colors.text3,
+        )
     }
 }
 

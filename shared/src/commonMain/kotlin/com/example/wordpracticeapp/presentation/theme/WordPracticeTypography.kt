@@ -374,6 +374,18 @@ object WordPracticeTypography {
             ).uiTrimmed()
         }
 
+    val wordCardNote: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.Medium,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                color = colors.invSub.copy(alpha = WordPracticeOpacities.wordCardNote),
+            ).uiTrimmed()
+        }
+
     val wordsScreenTitle: TextStyle
         @Composable get() = loginTitle
 
@@ -459,6 +471,18 @@ object WordPracticeTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
+                color = colors.invText,
+            ).uiTrimmed()
+        }
+
+    val wordCardMasteryPercent: TextStyle
+        @Composable get() {
+            val colors = WordPracticeTheme.colors
+            return TextStyle(
+                fontFamily = WordPracticeFontFamily.nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 10.sp,
+                lineHeight = 12.sp,
                 color = colors.invText,
             ).uiTrimmed()
         }

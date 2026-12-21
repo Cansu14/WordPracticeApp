@@ -62,6 +62,7 @@ fun WordPracticeIconTextField(
     } else {
         VisualTransformation.None
     }
+    val (fieldValue, onFieldValueChange) = rememberImeSafeTextFieldValue(value, onValueChange)
     Column(modifier = modifier.fillMaxWidth()) {
         WordPracticeFieldLabel(
             text = label,
@@ -100,8 +101,8 @@ fun WordPracticeIconTextField(
             ) {
                 leadingIcon(colors.text2)
                 BasicTextField(
-                    value = value,
-                    onValueChange = onValueChange,
+                    value = fieldValue,
+                    onValueChange = onFieldValueChange,
                     enabled = enabled,
                     singleLine = true,
                     textStyle = WordPracticeTypography.fieldInput.copy(color = colors.text1),
@@ -116,7 +117,7 @@ fun WordPracticeIconTextField(
                         .heightIn(min = WordPracticeDimens.touchMin),
                     decorationBox = { innerTextField ->
                         Box(contentAlignment = Alignment.CenterStart) {
-                            if (value.isEmpty()) {
+                            if (fieldValue.text.isEmpty()) {
                                 Text(
                                     text = placeholder,
                                     style = WordPracticeTypography.fieldInput,

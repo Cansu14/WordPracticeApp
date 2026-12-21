@@ -43,6 +43,7 @@ import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.isLas
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.pageCards
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.progressCurrent
 import com.example.wordpracticeapp.presentation.root.screenHeaderTop
+import com.example.wordpracticeapp.domain.practice.PRACTICE_CARD_ONLY_PAGE_SIZE
 import com.example.wordpracticeapp.presentation.theme.WordPracticeDimens
 import com.example.wordpracticeapp.presentation.theme.WordPracticeRadii
 import com.example.wordpracticeapp.presentation.theme.WordPracticeShadows.wordCard
@@ -87,7 +88,7 @@ fun PracticeCardOnlyContent(
         ) {
             content.pageCards().forEachIndexed { offset, card ->
                 val displayIndex =
-                    content.pageIndex * WordPracticeDimens.PRACTICE_CARD_ONLY_PAGE_SIZE + offset + 1
+                    content.pageIndex * PRACTICE_CARD_ONLY_PAGE_SIZE + offset + 1
                 PracticeCardOnlyCardItem(
                     displayIndex = displayIndex,
                     card = card,

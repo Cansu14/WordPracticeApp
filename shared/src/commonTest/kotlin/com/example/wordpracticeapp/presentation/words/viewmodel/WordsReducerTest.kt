@@ -6,7 +6,6 @@ import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.LibraryWord
 import com.example.wordpracticeapp.domain.words.WordsLibrary
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertEquals
@@ -33,6 +32,33 @@ class WordsReducerTest {
         assertTrue(ready.content.categoryFilter is LibraryCategoryFilter.All)
         assertEquals(2, ready.content.visibleWords.size)
         assertEquals(listOf("practice", "world"), ready.content.visibleWords.map { it.term })
+    }
+
+    @Test
+    fun loadSucceeded_preservesCategoryFilter() {
+        val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
+        val filtered = reducer.reduce(loaded, WordsIntent.CategoryChipClicked("c1")).first
+        val (next, _) = reducer.reduce(filtered, WordsIntent.LoadSucceeded(library))
+        val ready = next.status as WordsStatus.Ready
+        assertEquals(LibraryCategoryFilter.Categories(setOf("c1")), ready.content.categoryFilter)
+        assertEquals(1, ready.content.visibleWords.size)
+        assertEquals("w1", ready.content.visibleWords.single().id)
+    }
+
+    @Test
+    fun loadSucceeded_usesRetainedFilterWhenNotReady() {
+        val state = WordsState(
+            status = WordsStatus.Loading,
+            retainedCategoryFilter = LibraryCategoryFilter.Categories(setOf("c1")),
+            retainedSearchQuery = "wor",
+        )
+        val (next, _) = reducer.reduce(state, WordsIntent.LoadSucceeded(library))
+        val ready = next.status as WordsStatus.Ready
+        assertEquals(LibraryCategoryFilter.Categories(setOf("c1")), ready.content.categoryFilter)
+        assertEquals("wor", ready.content.searchQuery)
+        assertEquals(1, ready.content.visibleWords.size)
+        assertEquals("w1", ready.content.visibleWords.single().id)
+        assertEquals(LibraryCategoryFilter.Categories(setOf("c1")), next.retainedCategoryFilter)
     }
 
     @Test
@@ -63,11 +89,11 @@ class WordsReducerTest {
     }
 
     @Test
-    fun wordCardClicked_opensSetCategorySheet() {
+    fun wordCardClicked_opensEditWordSheet() {
         val loaded = reducer.reduce(WordsState(), WordsIntent.LoadSucceeded(library)).first
         val (next, _) = reducer.reduce(loaded, WordsIntent.WordCardClicked("w1"))
         val ready = next.status as WordsStatus.Ready
-        val launch = ready.content.setCategoryLaunch
+        val launch = ready.content.editWordLaunch
         assertNotNull(launch)
         assertEquals("w1", launch.wordId)
         assertEquals("c1", launch.categoryId)

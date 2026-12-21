@@ -57,30 +57,30 @@ class ProfileViewModel(
     override fun sendIntent(event: ProfileIntent) {
         when (event) {
             ProfileIntent.LogOutClicked -> {
-                val ready = state.value.status as? ProfileStatus.Ready ?: return
-                if (ready.content.logOutInFlight) return
+                // Reducer already no-ops if logOutInFlight; just route through.
                 super.sendIntent(event)
             }
 
             ProfileIntent.LogOutConfirmed -> {
-                val ready = state.value.status as? ProfileStatus.Ready ?: return
-                if (ready.content.logOutInFlight) return
+                // Reducer no-ops if logOutInFlight; use before/after to detect real confirmation.
+                val beforeInFlight = (state.value.status as? ProfileStatus.Ready)?.content?.logOutInFlight == true
                 super.sendIntent(event)
-                performSignOut()
+                val afterInFlight = (state.value.status as? ProfileStatus.Ready)?.content?.logOutInFlight == true
+                if (!beforeInFlight && afterInFlight) performSignOut()
             }
 
             ProfileIntent.EditNameSaveClicked -> {
-                val ready = state.value.status as? ProfileStatus.Ready ?: return
-                if (!ready.content.editNameVisible || ready.content.editNameSaving) return
+                // Reducer handles empty-draft validation and saving guard as no-ops.
+                val beforeSaving = (state.value.status as? ProfileStatus.Ready)?.content?.editNameSaving == true
                 super.sendIntent(event)
-                val draft = ready.content.editNameDraft.trim()
-                if (draft.isEmpty()) return
-                saveDisplayName(draft)
+                val afterContent = (state.value.status as? ProfileStatus.Ready)?.content
+                if (!beforeSaving && afterContent?.editNameSaving == true) {
+                    saveDisplayName(afterContent.editNameDraft.trim())
+                }
             }
 
             ProfileIntent.EditNameDismissed -> {
-                val ready = state.value.status as? ProfileStatus.Ready ?: return
-                if (ready.content.editNameSaving) return
+                // Reducer already no-ops if editNameSaving; just route through.
                 super.sendIntent(event)
             }
 
@@ -150,7 +150,6 @@ class ProfileViewModel(
                     syncPracticeNotifications(
                         SyncPracticeNotificationsParams(
                             enabled = false,
-                            wotdTerm = null,
                             dailyPracticeCount = 0,
                             dailyGoal = DailyPracticeGoal.TARGET_SESSIONS,
                             copy = copy,
@@ -164,7 +163,6 @@ class ProfileViewModel(
                 syncPracticeNotifications(
                     SyncPracticeNotificationsParams(
                         enabled = true,
-                        wotdTerm = home?.wordOfTheDay?.term,
                         dailyPracticeCount = home?.dailyPracticeCount ?: 0,
                         dailyGoal = DailyPracticeGoal.TARGET_SESSIONS,
                         copy = copy,

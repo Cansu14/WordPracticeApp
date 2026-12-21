@@ -14,6 +14,9 @@ object WordPracticeOpacities {
 
     const val sheetDragHandle = 0.35f
 
+    /** Word card personal note — soft label on inverted card. */
+    const val wordCardNote = 0.72f
+
     const val butterButtonPressedOverlay = 0.10f
 
     /** Profile stat cards — soft primary glow (light theme). */

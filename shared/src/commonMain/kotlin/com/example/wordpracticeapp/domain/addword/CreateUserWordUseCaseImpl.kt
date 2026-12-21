@@ -12,6 +12,7 @@ data class CreateUserWordParams(
     val translation: String?,
     val categoryId: String?,
     val sourcePoolWordId: String?,
+    val note: String? = null,
 )
 
 class CreateUserWordUseCaseImpl(
@@ -25,6 +26,7 @@ class CreateUserWordUseCaseImpl(
                 translation = params.translation,
                 categoryId = params.categoryId,
                 sourcePoolWordId = params.sourcePoolWordId,
+                note = params.note,
             ),
         )
     }

@@ -6,14 +6,30 @@ import com.example.wordpracticeapp.domain.auth.SignUpResult
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.auth.status.SessionStatus
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 class SupabaseAuthRepository(
     private val client: SupabaseClient,
 ) : AuthRepository {
-    override suspend fun hasActiveSession(): Boolean =
-        client.auth.currentSessionOrNull() != null
+    override suspend fun hasActiveSession(): Boolean {
+        // Auth loads the Keychain/EncryptedPrefs session asynchronously on cold start.
+        // Gate Login/Home only after that restore finishes, or iOS can flash Login while signed in.
+        client.auth.awaitInitialization()
+        return client.auth.currentSessionOrNull() != null
+    }
+
+    override fun observeBecameAuthenticated(): Flow<Unit> =
+        client.auth.sessionStatus
+            .map { status -> status is SessionStatus.Authenticated }
+            .distinctUntilChanged()
+            .filter { authenticated -> authenticated }
+            .map { }
 
     override suspend fun signOut() {
         client.auth.signOut()

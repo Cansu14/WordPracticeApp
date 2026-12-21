@@ -46,6 +46,7 @@ fun WordPracticeSearchField(
     val isFocused by interactionSource.collectIsFocusedAsState()
     val shape = RoundedCornerShape(WordPracticeRadii.pill)
     val borderColor = if (isFocused) colors.primary else colors.border
+    val (fieldValue, onFieldValueChange) = rememberImeSafeTextFieldValue(value, onValueChange)
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -74,11 +75,11 @@ fun WordPracticeSearchField(
                 modifier = Modifier.size(WordPracticeDimens.wordsSearchIconSize),
             )
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
+                value = fieldValue,
+                onValueChange = onFieldValueChange,
                 enabled = enabled,
                 singleLine = true,
-                textStyle = if (value.isNotEmpty()) {
+                textStyle = if (fieldValue.text.isNotEmpty()) {
                     WordPracticeTypography.wordsSearchQuery
                 } else {
                     WordPracticeTypography.fieldInput.copy(color = colors.text1)
@@ -93,7 +94,7 @@ fun WordPracticeSearchField(
                     .semantics { contentDescription = searchContentDescription },
                 decorationBox = { innerTextField ->
                     Box(contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty()) {
+                        if (fieldValue.text.isEmpty()) {
                             Text(
                                 text = placeholder,
                                 style = WordPracticeTypography.fieldInput,

@@ -19,6 +19,18 @@ sealed class EditCategoriesIntent : Reducer.Intent {
 
     data class CategoryCreatedFromSheet(val category: UserCategoryWithWordCount) : EditCategoriesIntent()
 
+    data class CategoryClicked(val categoryId: String) : EditCategoriesIntent()
+
+    data object EditCategoryDismissed : EditCategoriesIntent()
+
+    data class EditCategoryChanged(val value: String) : EditCategoriesIntent()
+
+    data object EditCategorySaveClicked : EditCategoriesIntent()
+
+    data class EditCategorySaveSucceeded(val category: UserCategoryWithWordCount) : EditCategoriesIntent()
+
+    data class EditCategorySaveFailed(val duplicate: Boolean) : EditCategoriesIntent()
+
     data class DeleteCategoryClicked(val categoryId: String) : EditCategoriesIntent()
 
     data class DeleteCategoryFailed(val categoryId: String) : EditCategoriesIntent()

@@ -3,9 +3,10 @@ package com.example.wordpracticeapp.presentation.words.viewmodel
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.WordsLibrary
+import com.example.wordpracticeapp.domain.words.prunedTo
 import com.example.wordpracticeapp.domain.words.toggled
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
+import com.example.wordpracticeapp.presentation.editword.viewmodel.EditWordLaunch
 
 class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
     override fun reduce(
@@ -25,8 +26,14 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
             val previous = state.status as? WordsStatus.Ready
             val content = intent.library.toReadyContent(
                 preserveFrom = previous?.content,
+                retainedCategoryFilter = state.retainedCategoryFilter,
+                retainedSearchQuery = state.retainedSearchQuery,
             )
-            state.copy(status = WordsStatus.Ready(content)) to null
+            state.copy(
+                status = WordsStatus.Ready(content),
+                retainedCategoryFilter = content.categoryFilter,
+                retainedSearchQuery = content.searchQuery,
+            ) to null
         }
 
         is WordsIntent.LoadFailed -> state.copy(
@@ -41,12 +48,16 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
             content.withCategoryChipToggled(intent.categoryId)
         } to null
 
-        is WordsIntent.DeleteWordClicked -> updateReady(state) { content ->
-            content.copy(
-                deletingWordIds = content.deletingWordIds + intent.wordId,
-                actionError = null,
-            )
-        } to null
+        is WordsIntent.DeleteWordClicked -> {
+            val ready = state.status as? WordsStatus.Ready ?: return state to null
+            if (intent.wordId in ready.content.deletingWordIds) return state to null
+            updateReady(state) { content ->
+                content.copy(
+                    deletingWordIds = content.deletingWordIds + intent.wordId,
+                    actionError = null,
+                )
+            } to null
+        }
 
         is WordsIntent.DeleteWordFailed -> updateReady(state) { content ->
             content.copy(
@@ -66,20 +77,20 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         is WordsIntent.WordCardClicked -> updateReady(state) { content ->
             val word = content.allWords.find { it.id == intent.wordId } ?: return@updateReady content
             content.copy(
-                setCategoryLaunch = SetCategoryLaunch(
+                editWordLaunch = EditWordLaunch(
                     wordId = word.id,
                     term = word.term,
                     translation = word.translation,
                     categoryId = word.categoryId,
                     categoryName = word.categoryName,
+                    note = word.note,
                 ),
             )
         } to null
 
-        WordsIntent.SetCategoryDismissed -> updateReady(state) { content ->
-            content.copy(setCategoryLaunch = null)
+        WordsIntent.EditWordDismissed -> updateReady(state) { content ->
+            content.copy(editWordLaunch = null)
         } to null
-
     }
 
     private fun updateReady(
@@ -87,22 +98,32 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         transform: (WordsReadyContent) -> WordsReadyContent,
     ): WordsState {
         val ready = state.status as? WordsStatus.Ready ?: return state
-        return state.copy(status = WordsStatus.Ready(transform(ready.content)))
+        val nextContent = transform(ready.content)
+        return state.copy(
+            status = WordsStatus.Ready(nextContent),
+            retainedCategoryFilter = nextContent.categoryFilter,
+            retainedSearchQuery = nextContent.searchQuery,
+        )
     }
 
     private fun WordsLibrary.toReadyContent(
         preserveFrom: WordsReadyContent? = null,
+        retainedCategoryFilter: LibraryCategoryFilter = LibraryCategoryFilter.All,
+        retainedSearchQuery: String = "",
     ): WordsReadyContent {
         val listWords = words.map { it.toListWord() }
         val categoryOptions = categories.map { WordsCategoryOption(id = it.id, name = it.name) }
+        val availableIds = categoryOptions.map { it.id }.toSet()
+        val categoryFilter = (preserveFrom?.categoryFilter ?: retainedCategoryFilter)
+            .prunedTo(availableIds)
         val base = WordsReadyContent(
             allWords = listWords,
             categories = categoryOptions,
-            searchQuery = preserveFrom?.searchQuery ?: "",
-            categoryFilter = preserveFrom?.categoryFilter ?: LibraryCategoryFilter.All,
+            searchQuery = preserveFrom?.searchQuery ?: retainedSearchQuery,
+            categoryFilter = categoryFilter,
             visibleWords = emptyList(),
             deletingWordIds = emptySet(),
-            setCategoryLaunch = null,
+            editWordLaunch = null,
             actionError = preserveFrom?.actionError,
         )
         return base.rebuild()
@@ -120,7 +141,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         searchQuery: String = this.searchQuery,
         categoryFilter: LibraryCategoryFilter = this.categoryFilter,
         deletingWordIds: Set<String> = this.deletingWordIds,
-        setCategoryLaunch: SetCategoryLaunch? = this.setCategoryLaunch,
+        editWordLaunch: EditWordLaunch? = this.editWordLaunch,
         actionError: WordActionError? = this.actionError,
     ): WordsReadyContent = copy(
         allWords = allWords,
@@ -129,8 +150,7 @@ class WordsReducer : Reducer<WordsIntent, WordsState, WordsEffect> {
         categoryFilter = categoryFilter,
         visibleWords = filterLibraryWords(allWords, searchQuery, categoryFilter),
         deletingWordIds = deletingWordIds,
-        setCategoryLaunch = setCategoryLaunch,
+        editWordLaunch = editWordLaunch,
         actionError = actionError,
     )
-
 }

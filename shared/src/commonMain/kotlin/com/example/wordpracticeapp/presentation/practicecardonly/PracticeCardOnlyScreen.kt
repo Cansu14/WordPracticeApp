@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayErrorContent
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.PracticeCardOnlyEffect
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.PracticeCardOnlyIntent
 import com.example.wordpracticeapp.presentation.practicecardonly.viewmodel.PracticeCardOnlyStatus
@@ -43,7 +44,7 @@ fun PracticeCardOnlyScreen(
             modifier = modifier.fillMaxSize(),
         )
 
-        is PracticeCardOnlyStatus.Error -> PracticeCardOnlyError(
+        is PracticeCardOnlyStatus.Error -> PracticeGameplayErrorContent(
             error = status.error,
             onBackClick = onBackClick,
             onRetryClick = { viewModel.sendIntent(PracticeCardOnlyIntent.Opened) },

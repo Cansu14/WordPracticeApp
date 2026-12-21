@@ -15,7 +15,7 @@ import com.example.wordpracticeapp.presentation.theme.WordPracticePreview
 )
 @Composable
 internal fun ProfileContentLightPreview() {
-    profileContentPreview(dark = false)
+    ProfileContentPreview(dark = false)
 }
 
 @Preview(
@@ -27,11 +27,11 @@ internal fun ProfileContentLightPreview() {
 )
 @Composable
 internal fun ProfileContentDarkPreview() {
-    profileContentPreview(dark = true)
+    ProfileContentPreview(dark = true)
 }
 
 @Composable
-private fun profileContentPreview(dark: Boolean) {
+private fun ProfileContentPreview(dark: Boolean) {
     ProfilePreviewTheme(dark = dark) {
         ProfileContent(
             content = ProfileReadyContent(

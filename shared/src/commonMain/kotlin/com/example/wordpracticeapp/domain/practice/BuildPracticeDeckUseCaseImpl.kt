@@ -5,6 +5,7 @@ import com.example.wordpracticeapp.domain.cache.CachedFetchParams
 import com.example.wordpracticeapp.domain.words.GetWordsLibraryUseCaseImpl
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.LibraryWord
+import com.example.wordpracticeapp.domain.words.matchesWordCategory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -62,12 +63,7 @@ class BuildPracticeDeckUseCaseImpl(
 }
 
 private fun List<LibraryWord>.filterByCategory(filter: LibraryCategoryFilter): List<LibraryWord> =
-    when (filter) {
-        LibraryCategoryFilter.All -> this
-        is LibraryCategoryFilter.Categories -> filter { word ->
-            word.categoryId != null && word.categoryId in filter.ids
-        }
-    }
+    filter { word -> filter.matchesWordCategory(word.categoryId) }
 
 private fun LibraryWord.toPromptItem(direction: PracticeLanguageDirection): PracticePromptItem =
     when (direction) {

@@ -2,6 +2,7 @@ package com.example.wordpracticeapp.presentation.addword.viewmodel
 
 import com.example.wordpracticeapp.common.base.Reducer
 import com.example.wordpracticeapp.domain.setcategory.UserCategory
+import com.example.wordpracticeapp.domain.setnote.WordNoteLimits
 
 class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
     override fun reduce(
@@ -16,6 +17,7 @@ class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
                 status = AddWordStatus.Ready(
                     AddWordReadyContent(
                         term = previous?.content?.term.orEmpty(),
+                        note = previous?.content?.note.orEmpty(),
                         categories = intent.categories.toOptions(),
                         selectedCategoryId = previous?.content?.selectedCategoryId,
                         saving = false,
@@ -47,6 +49,10 @@ class AddWordReducer : Reducer<AddWordIntent, AddWordState, AddWordEffect> {
                     TranslationPreviewState.Loading
                 },
             )
+        } to null
+
+        is AddWordIntent.NoteChanged -> updateReady(state) { content ->
+            content.copy(note = intent.value.take(WordNoteLimits.MAX_LENGTH))
         } to null
 
         is AddWordIntent.TranslationPreviewLoading -> updateReady(state) { content ->

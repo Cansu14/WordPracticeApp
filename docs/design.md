@@ -35,7 +35,6 @@ Use `presentation/components/foundation/` for product UI — do not restyle Mate
 
 | Component | Use |
 | --- | --- |
-| `WordPracticeScreenScaffold` | Cream/plum screen background + horizontal inset |
 | `WordPracticeTextField` + `WordPracticeFieldLabel` | Login/register and forms (52 dp pill, focus ring) |
 | `WordPracticePrimaryButton` | Grape filled actions (52 dp) |
 | `WordPracticeButterButton` | Primary save / hero CTA (56 dp butter) |

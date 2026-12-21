@@ -31,6 +31,7 @@ import com.example.wordpracticeapp.presentation.components.foundation.WordPracti
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBackButton
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomAction
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScreenBottomActionStyle
+import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeScrollContentFade
 import com.example.wordpracticeapp.presentation.components.foundation.WordPracticeTextField
 import com.example.wordpracticeapp.presentation.i18n.LocalUiStrings
 import com.example.wordpracticeapp.presentation.i18n.addWordSaveErrorMessage
@@ -48,6 +49,7 @@ fun AddWordContent(
     content: AddWordReadyContent,
     onBackClick: () -> Unit,
     onTermChange: (String) -> Unit,
+    onNoteChange: (String) -> Unit,
     onCategoryToggle: (String) -> Unit,
     onAddCategoryClick: () -> Unit,
     onSaveClick: () -> Unit,
@@ -59,6 +61,7 @@ fun AddWordContent(
     val headerTop = screenHeaderTop(WordPracticeDimens.addWordHeaderTop)
     val scrollTopInset =
         headerTop + WordPracticeDimens.screenBackButtonTouchSize + WordPracticeSpacing.space3
+    val listFadeHeight = WordPracticeDimens.editCategoriesListFadeHeight
     val termFieldError = content.saveError.takeIf {
         it == CreateWordError.AlreadyInLibrary || it == CreateWordError.EmptyTerm
     }
@@ -74,68 +77,101 @@ fun AddWordContent(
             .fillMaxSize()
             .background(colors.bg),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = horizontal)
-                .padding(top = scrollTopInset),
-        ) {
-            Text(
-                text = strings.addWordScreenTitle,
-                style = WordPracticeTypography.loginTitle,
-            )
-            WordPracticeTextField(
-                value = content.term,
-                onValueChange = onTermChange,
-                label = strings.addWordTermLabel,
-                placeholder = strings.addWordTermPlaceholder,
-                enabled = !content.saving,
-                isError = termFieldError != null,
-                errorMessage = termFieldErrorMessage,
-                modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
-            )
-            WordPracticeTextField(
-                value = content.translationField.value,
-                onValueChange = {},
-                label = strings.addWordTranslationLabel,
-                placeholder = translationPlaceholder,
-                enabled = false,
-                modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
-            )
-            WordPracticeFieldLabel(
-                text = strings.addWordCategoryLabel,
-                modifier = Modifier.padding(top = WordPracticeDimens.addWordCategorySectionTop),
-            )
-            FlowRow(
+        Column(modifier = Modifier.fillMaxSize()) {
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = WordPracticeDimens.labelFieldGap),
-                horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
-                verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                    .weight(1f)
+                    .fillMaxWidth(),
             ) {
-                content.categories.forEach { category ->
-                    WordPracticeCategoryChip(
-                        label = category.name,
-                        selected = category.id == content.selectedCategoryId,
-                        onClick = { onCategoryToggle(category.id) },
-                        unselectedLabelTone = WordPracticeCategoryChipLabelTone.Prominent,
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = horizontal)
+                        .padding(top = scrollTopInset),
+                ) {
+                    Text(
+                        text = strings.addWordScreenTitle,
+                        style = WordPracticeTypography.loginTitle,
+                    )
+                    WordPracticeTextField(
+                        value = content.term,
+                        onValueChange = onTermChange,
+                        label = strings.addWordTermLabel,
+                        placeholder = strings.addWordTermPlaceholder,
+                        enabled = !content.saving,
+                        isError = termFieldError != null,
+                        errorMessage = termFieldErrorMessage,
+                        modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
+                    )
+                    WordPracticeTextField(
+                        value = content.translationField.value,
+                        onValueChange = {},
+                        label = strings.addWordTranslationLabel,
+                        placeholder = translationPlaceholder,
+                        enabled = false,
+                        modifier = Modifier.padding(top = WordPracticeDimens.addWordFieldGap),
+                    )
+                    WordPracticeFieldLabel(
+                        text = strings.editWordAddNotesSection,
+                        modifier = Modifier.padding(top = WordPracticeDimens.addWordCategorySectionTop),
+                    )
+                    WordPracticeTextField(
+                        value = content.note,
+                        onValueChange = onNoteChange,
+                        placeholder = strings.setNotePlaceholder,
+                        enabled = !content.saving,
+                        modifier = Modifier.padding(top = WordPracticeDimens.labelFieldGap),
+                    )
+                    WordPracticeFieldLabel(
+                        text = strings.addWordCategoryLabel,
+                        modifier = Modifier.padding(top = WordPracticeDimens.addWordCategorySectionTop),
+                    )
+                    FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = WordPracticeDimens.labelFieldGap),
+                        horizontalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                        verticalArrangement = Arrangement.spacedBy(WordPracticeSpacing.space2),
+                    ) {
+                        content.categories.forEach { category ->
+                            WordPracticeCategoryChip(
+                                label = category.name,
+                                selected = category.id == content.selectedCategoryId,
+                                onClick = { onCategoryToggle(category.id) },
+                                unselectedLabelTone = WordPracticeCategoryChipLabelTone.Prominent,
+                            )
+                        }
+                        WordPracticeAddCategoryChip(
+                            label = strings.addWordAddCategoryLabel,
+                            onClick = onAddCategoryClick,
+                        )
+                    }
+                    if (otherSaveErrorMessage != null) {
+                        Text(
+                            text = otherSaveErrorMessage,
+                            modifier = Modifier.padding(top = WordPracticeSpacing.space4),
+                            style = WordPracticeTypography.fieldLabel,
+                            color = colors.favorite,
+                        )
+                    }
+                    Spacer(
+                        Modifier.height(listFadeHeight + WordPracticeSpacing.space3),
                     )
                 }
-                WordPracticeAddCategoryChip(
-                    label = strings.addWordAddCategoryLabel,
-                    onClick = onAddCategoryClick,
+                WordPracticeScrollContentFade(
+                    fadeColor = colors.bg,
+                    height = listFadeHeight,
+                    modifier = Modifier.align(Alignment.BottomCenter),
                 )
             }
-            if (otherSaveErrorMessage != null) {
-                Text(
-                    text = otherSaveErrorMessage,
-                    modifier = Modifier.padding(top = WordPracticeSpacing.space4),
-                    style = WordPracticeTypography.fieldLabel,
-                    color = colors.favorite,
-                )
-            }
-            Spacer(Modifier.height(WordPracticeDimens.addWordScrollBottomInset))
+            WordPracticeScreenBottomAction(
+                text = strings.addWordSaveLabel,
+                onClick = onSaveClick,
+                enabled = content.saveEnabled,
+                loading = content.saving,
+                style = WordPracticeScreenBottomActionStyle.Primary,
+            )
         }
         WordPracticeScreenBackButton(
             contentDescription = strings.navigateBackContentDescription,
@@ -144,14 +180,6 @@ fun AddWordContent(
                 .align(Alignment.TopStart)
                 .padding(horizontal = horizontal)
                 .padding(top = headerTop),
-        )
-        WordPracticeScreenBottomAction(
-            text = strings.addWordSaveLabel,
-            onClick = onSaveClick,
-            enabled = content.saveEnabled,
-            loading = content.saving,
-            style = WordPracticeScreenBottomActionStyle.Primary,
-            modifier = Modifier.align(Alignment.BottomCenter),
         )
     }
 }
@@ -164,9 +192,16 @@ private fun AddWordContentPreview() {
             AddWordContent(
                 content = AddWordReadyContent(
                     term = "Wanderlust",
+                    note = "heard in a podcast",
                     categories = listOf(
                         AddWordCategoryOption("1", "Time"),
                         AddWordCategoryOption("2", "Nature"),
+                        AddWordCategoryOption("3", "Communication"),
+                        AddWordCategoryOption("4", "Emotions"),
+                        AddWordCategoryOption("5", "Travel"),
+                        AddWordCategoryOption("6", "Food"),
+                        AddWordCategoryOption("7", "Work"),
+                        AddWordCategoryOption("8", "Personality"),
                     ),
                     translationPreview = TranslationPreviewState.Resolved(
                         forTerm = "Wanderlust",
@@ -176,6 +211,7 @@ private fun AddWordContentPreview() {
                 ),
                 onBackClick = {},
                 onTermChange = {},
+                onNoteChange = {},
                 onCategoryToggle = {},
                 onAddCategoryClick = {},
                 onSaveClick = {},

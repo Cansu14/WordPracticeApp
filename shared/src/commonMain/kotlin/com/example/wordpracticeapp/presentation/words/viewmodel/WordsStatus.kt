@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.example.wordpracticeapp.domain.words.LibraryCategoryFilter
 import com.example.wordpracticeapp.domain.words.WordsLoadError
 import com.example.wordpracticeapp.presentation.components.foundation.WordActionError
-import com.example.wordpracticeapp.presentation.setcategory.viewmodel.SetCategoryLaunch
+import com.example.wordpracticeapp.presentation.editword.viewmodel.EditWordLaunch
 
 @Immutable
 sealed interface WordsStatus {
@@ -23,11 +23,11 @@ data class WordsReadyContent(
     val categoryFilter: LibraryCategoryFilter,
     val visibleWords: List<WordsListWord>,
     val deletingWordIds: Set<String> = emptySet(),
-    val setCategoryLaunch: SetCategoryLaunch? = null,
+    val editWordLaunch: EditWordLaunch? = null,
     val actionError: WordActionError? = null,
 ) {
     val overlayBlocksWordActions: Boolean
-        get() = setCategoryLaunch != null
+        get() = editWordLaunch != null
 }
 
 @Immutable

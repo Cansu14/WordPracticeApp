@@ -40,12 +40,14 @@ internal class CachingWordsRepository(
         translation: String?,
         categoryId: String?,
         sourcePoolWordId: String?,
+        note: String?,
     ): CreatedUserWord {
         val created = delegate.createUserWord(
             term = term,
             translation = translation,
             categoryId = categoryId,
             sourcePoolWordId = sourcePoolWordId,
+            note = note,
         )
         cache.clearTabCaches()
         return created

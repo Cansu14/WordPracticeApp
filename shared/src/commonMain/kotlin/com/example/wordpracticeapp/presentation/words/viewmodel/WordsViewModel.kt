@@ -39,25 +39,29 @@ class WordsViewModel(
             hydrateFromLocalCache()
         }
     }
+
     override fun sendIntent(event: WordsIntent) {
+        val deletingBefore = (state.value.status as? WordsStatus.Ready)
+            ?.content
+            ?.deletingWordIds
+            .orEmpty()
+        super.sendIntent(event)
         when (event) {
             is WordsIntent.DeleteWordClicked -> {
-                val ready = state.value.status as? WordsStatus.Ready ?: return
-                if (ready.content.deletingWordIds.contains(event.wordId)) return
-                cancelActionErrorDismiss()
-                super.sendIntent(event)
-                deleteWord(event.wordId)
-            }
-
-            else -> {
-                super.sendIntent(event)
-                when (event) {
-                    WordsIntent.Opened -> loadInitialLibrary()
-                    WordsIntent.ScreenResumed -> refreshIfStale()
-                    is WordsIntent.DeleteWordFailed -> scheduleActionErrorDismiss()
-                    else -> Unit
+                val deletingAfter = (state.value.status as? WordsStatus.Ready)
+                    ?.content
+                    ?.deletingWordIds
+                    .orEmpty()
+                if (event.wordId in deletingAfter && event.wordId !in deletingBefore) {
+                    cancelActionErrorDismiss()
+                    deleteWord(event.wordId)
                 }
             }
+
+            WordsIntent.Opened -> loadInitialLibrary()
+            WordsIntent.ScreenResumed -> refreshIfStale()
+            is WordsIntent.DeleteWordFailed -> scheduleActionErrorDismiss()
+            else -> Unit
         }
     }
 

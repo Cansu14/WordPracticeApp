@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.wordpracticeapp.presentation.practice.gameplay.PracticeGameplayErrorContent
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.PracticeMultipleChoiceEffect
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.PracticeMultipleChoiceIntent
 import com.example.wordpracticeapp.presentation.practicemultiplechoice.viewmodel.PracticeMultipleChoiceStatus
@@ -43,7 +44,7 @@ fun PracticeMultipleChoiceScreen(
             modifier = modifier.fillMaxSize(),
         )
 
-        is PracticeMultipleChoiceStatus.Error -> PracticeMultipleChoiceError(
+        is PracticeMultipleChoiceStatus.Error -> PracticeGameplayErrorContent(
             error = status.error,
             onBackClick = onBackClick,
             onRetryClick = { viewModel.sendIntent(PracticeMultipleChoiceIntent.Opened) },
